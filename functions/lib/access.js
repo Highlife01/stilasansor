@@ -15,8 +15,11 @@ function isAdmin(user) {
   if (user.mailAdmin === true || user.stilasansorRole === 'yonetici') return true;
   if (email && SUPER_ADMIN_EMAILS.has(email)) return true;
   if (user.emailVerified !== true && process.env.FUNCTIONS_EMULATOR !== 'true') return false;
-  const configured = String(process.env.BOOTSTRAP_ADMIN_EMAIL || '').trim().toLowerCase();
-  return Boolean(configured && email === configured);
+  const configured = String(process.env.BOOTSTRAP_ADMIN_EMAIL || '')
+    .split(',')
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  return Boolean(email && configured.includes(email));
 }
 
 function requireAdmin(user) {
@@ -75,8 +78,11 @@ async function upsertUser(user) {
 }
 
 async function maybeBootstrap(user) {
-  const adminEmail = String(process.env.BOOTSTRAP_ADMIN_EMAIL || '').trim().toLowerCase();
-  if (!adminEmail || String(user.email || '').toLowerCase() !== adminEmail) return;
+  const adminEmails = String(process.env.BOOTSTRAP_ADMIN_EMAIL || '')
+    .split(',')
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  if (!adminEmails.length || !adminEmails.includes(String(user.email || '').toLowerCase())) return;
   if (process.env.FUNCTIONS_EMULATOR !== 'true' && !user.emailVerified) return;
   const batchWrites = accountsFromEnv(process.env);
   const store = db();
@@ -90,23 +96,24 @@ async function maybeBootstrap(user) {
         transaction.get(accountRef),
         transaction.get(accessRef),
       ]);
-      if (bootstrap.exists) return;
-      // Existing accounts may have been disabled or had access revoked before
-      // bootstrap tracking was introduced; leave their authorization untouched.
+      // Existing accounts may have been disabled or had access revoked unless
+      // bootstrap admin still lacks initial access row on a fresh multi-admin setup.
       if (!existingAccount.exists) {
         transaction.create(accountRef, mailAccountRecord(account));
-        if (!existingAccess.exists) {
-          transaction.create(accessRef, {
-            grantedAt: admin.firestore.FieldValue.serverTimestamp(),
-            grantedBy: 'bootstrap',
-            permissions: { read: true, send: true, manage: true },
-          });
-        }
       }
-      transaction.create(bootstrapRef, {
-        initializedAt: admin.firestore.FieldValue.serverTimestamp(),
-        initializedBy: user.uid,
-      });
+      if (!existingAccess.exists && (!bootstrap.exists || adminEmails.includes(String(user.email || '').toLowerCase()))) {
+        transaction.create(accessRef, {
+          grantedAt: admin.firestore.FieldValue.serverTimestamp(),
+          grantedBy: 'bootstrap',
+          permissions: { read: true, send: true, manage: true },
+        });
+      }
+      if (!bootstrap.exists) {
+        transaction.create(bootstrapRef, {
+          initializedAt: admin.firestore.FieldValue.serverTimestamp(),
+          initializedBy: user.uid,
+        });
+      }
     });
   }
 }

@@ -248,13 +248,13 @@ export function SafirMailModuleView({ initialComposePrefill }: SafirMailModuleVi
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-extrabold">
-              <AlertTriangle className="h-3.5 w-3.5" /> SafirMail Cloud Functions Kurulumu Bekleniyor
+              <AlertTriangle className="h-3.5 w-3.5" /> SafirMail Bağlantısı Kurulamadı
             </div>
             <h2 className="text-xl font-extrabold text-white pt-1 flex items-center gap-2">
               <Mail className="h-5 w-5 text-sky-400" /> info@stilasansor.com.tr — SafirMail Entegrasyonu
             </h2>
             <p className="text-xs text-slate-300 max-w-3xl leading-relaxed">
-              Tarayıcılar güvenlik gereği doğrudan IMAP (993) ve SMTP (465) portlarına bağlanamaz; bu nedenle tüm SafirMail arka ucu (<code>functions/mailApi</code>) hazırdır ancak <strong>benimyaverim-tr</strong> projesi şu an Spark (ücretsiz) planda olduğu için Cloud Functions henüz yayında değildir.
+              SafirMail sunucusu (<code>/api/session</code>) ile bağlantı kurulamadı. Doğrulanmış yönetici oturumunuzla yeniden deneyebilir veya arayüzü önizleme modunda inceleyebilirsiniz.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -286,7 +286,7 @@ export function SafirMailModuleView({ initialComposePrefill }: SafirMailModuleVi
                 Hesap: <strong className="text-white">info@stilasansor.com.tr</strong>
               </li>
               <li>
-                IMAP / SMTP Sunucusu: <strong className="text-sky-400">mail.kurumsaleposta.com</strong> (993 SSL / 465 SSL — doğrulandı)
+                IMAP / SMTP Sunucusu: <strong className="text-sky-400">mail.kurumsaleposta.com</strong> (993 SSL / 465 SSL)
               </li>
               <li>
                 Ported SafirMail Özellikleri: Gelen/Giden/Arşiv/Çöp/Spam, Özel Klasörler, Rich HTML Editör, Ek Yükleme &amp; Önizleme, Zamanlanmış E-posta, Geri Al (Undo Send), Yapay Zekâ Asistanı, Yanıtsız Teklif Tarayıcı, Sesli Asistan, Kişiler &amp; Telegram Bildirimleri.
@@ -296,15 +296,11 @@ export function SafirMailModuleView({ initialComposePrefill }: SafirMailModuleVi
 
           <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
             <div className="font-extrabold text-amber-300 flex items-center gap-1.5">
-              <Plus className="h-4 w-4" /> Canlı Aktivasyon Adımı (Blaze Plan Sonrası Tek Komut)
+              <Plus className="h-4 w-4" /> Bağlantı Durumu ve Teşhis
             </div>
             <p className="text-slate-300 leading-relaxed">
-              Firebase Console&apos;da <strong>benimyaverim-tr</strong> projesini Blaze plana geçirdikten sonra:
+              Oturum açan kullanıcı e-postasının doğrulanmış olması ve <code>mailApi</code> servisinin erişilebilir olması gerekir.
             </p>
-            <pre className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-mono text-sky-300 overflow-x-auto">
-{`gcloud firestore databases create --database=stilasansor --location=europe-west1 --project=benimyaverim-tr
-firebase deploy --only firestore,functions,hosting --project benimyaverim-tr`}
-            </pre>
             {backendError && (
               <div className="text-[11px] text-rose-400 font-mono">
                 Detay: {backendError}

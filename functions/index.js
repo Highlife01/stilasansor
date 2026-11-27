@@ -24,9 +24,11 @@ const { handleWebhook, scanAndNotify, ensureWebhook, webhookSecretFromToken } = 
 const telegramBotToken = defineSecret('TELEGRAM_BOT_TOKEN');
 const getTelegramBotToken = () => {
   try {
-    return telegramBotToken.value() || process.env.TELEGRAM_BOT_TOKEN || '';
+    const raw = telegramBotToken.value() || process.env.TELEGRAM_BOT_TOKEN || '';
+    return raw === 'unconfigured' ? '' : raw;
   } catch {
-    return process.env.TELEGRAM_BOT_TOKEN || '';
+    const raw = process.env.TELEGRAM_BOT_TOKEN || '';
+    return raw === 'unconfigured' ? '' : raw;
   }
 };
 const app = createApp({ getTelegramBotToken });
@@ -67,11 +69,13 @@ exports.telegramWebhook = onRequest({
   secrets: [...configuredMailSecrets(), telegramBotToken],
 }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).send('Method Not Allowed');
-  const expected = webhookSecretFromToken(telegramBotToken.value());
+  const token = getTelegramBotToken();
+  if (!token || !token.includes(':')) return res.status(503).send('Telegram bot unconfigured');
+  const expected = webhookSecretFromToken(token);
   const received = String(req.get('x-telegram-bot-api-secret-token') || '');
   if (!expected || !received || received !== expected) return res.status(401).send('Unauthorized');
   try {
-    await handleWebhook(telegramBotToken.value(), req.body || {});
+    await handleWebhook(token, req.body || {});
     return res.json({ ok: true });
   } catch (error) {
     logger.error('telegram_webhook_error', { code: (error && error.telegramCode) || (error && error.code) || 'ERR' });
@@ -91,7 +95,11 @@ exports.telegramMailScan = onSchedule({
   retryConfig: { retryCount: 1, maxRetrySeconds: 60 },
   secrets: [...configuredMailSecrets(), telegramBotToken],
 }, async () => {
-  const token = telegramBotToken.value();
+  const token = getTelegramBotToken();
+  if (!token || !token.includes(':')) {
+    logger.info('telegram_scan_skipped_unconfigured');
+    return;
+  }
   try {
     await ensureWebhook(token);
   } catch (error) {

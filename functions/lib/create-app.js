@@ -260,6 +260,7 @@ function createApp(options = {}) {
         name: decoded.name || '',
         emailVerified: Boolean(decoded.email_verified),
         mailAdmin: decoded.mailAdmin === true,
+        stilasansorRole: typeof decoded.stilasansorRole === 'string' ? decoded.stilasansorRole : '',
       };
       return next();
     } catch {
