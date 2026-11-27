@@ -21,22 +21,38 @@ import {
   validatePublicLeadInput,
 } from "../lib/formGuard";
 import {
+  addAdminApartment,
   addAdminCashLedgerEntry,
   addAdminCheck,
+  addAdminInventory,
+  addAdminMaintenanceLog,
   addAdminMessage,
+  addAdminPurchase,
   addAdminQuality,
   addAdminQuote,
+  addAdminStaffPayment,
   clearAdminSyncError,
+  deleteAdminApartment,
+  deleteAdminInventory,
+  deleteAdminMaintenanceLog,
+  deleteAdminPurchase,
   deleteAdminQuote,
+  deleteAdminStaffPayment,
   fetchPublicOrderTracking,
   fetchPublicOrderTrackingWithStatus,
+  getAdminApartments,
   getAdminAuditLogs,
   getAdminAuthState,
   getAdminCashLedger,
   getAdminChecks,
   getAdminCustomers,
+  getAdminInventory,
+  getAdminMaintenanceLogs,
   getAdminMessages,
+  getAdminPurchases,
   getAdminQuotes,
+  getAdminStaffPayments,
+  payAdminStaffPayment,
   releaseAdminQualityHold,
   saveAdminCustomer,
   setActiveUserRole,
@@ -498,5 +514,218 @@ describe("Firestore Security Rules & Data Isolation Contract Verification", () =
     expect(firebaseTs).not.toMatch(/recaptcha|ReCaptcha|initializeAppCheck/i);
     expect(firebaseJson).not.toMatch(/recaptcha|gstatic\.com\/recaptcha/i);
     expect(firebaseJson).toContain("cloudfunctions.net");
+  });
+
+  it("secures staff payments, apartments, and maintenance logs collections in firestore.rules", () => {
+    expect(rules).toContain("function canManageMaintenance()");
+    expect(rules).toContain("match /stilasansor_staff_payments/{id}");
+    expect(rules).toContain("match /stilasansor_apartments/{id}");
+    expect(rules).toContain("match /stilasansor_maintenance_logs/{id}");
+  });
+});
+
+describe("Real-Data Staff Payroll, Promissory Notes, Stock/Orders & Apartment Maintenance", () => {
+  beforeEach(() => {
+    setLiveSession(null);
+    setActiveUserRole("yonetici");
+  });
+
+  afterEach(() => {
+    setLiveSession(null);
+    setActiveUserRole("yonetici");
+  });
+
+  it("tracks Senet (promissory note) and Staff Payments with CashLedger sync/revert", () => {
+    const senet = addAdminCheck({
+      direction: "received",
+      instrumentType: "Senet",
+      serialNo: "SNT-9001",
+      bankName: "Adana 3. Noter",
+      counterparty: "Toros İnşaat A.Ş.",
+      amount: 45000,
+      dueDate: "2026-12-15",
+      status: "Portföyde (Kasada)",
+      notes: "Hakediş senedi",
+    });
+    expect(senet.id).toMatch(/^SNT-AL-/);
+    expect(senet.instrumentType).toBe("Senet");
+    expect(getAdminChecks().some((c) => c.id === senet.id && c.instrumentType === "Senet")).toBe(true);
+
+    const paidWage = addAdminStaffPayment(
+      {
+        staffName: "Mehmet Kaya",
+        staffRole: "Bakım Teknisyeni",
+        paymentType: "Maaş",
+        periodMonth: "2026-11",
+        accountName: "Merkez Nakit Kasa",
+        amount: 32000,
+        status: "Ödendi",
+        paymentDate: "2026-11-27",
+      },
+      { deductFromCash: true }
+    );
+    expect(paidWage.cashLedgerId).toBeTruthy();
+    expect(
+      getAdminCashLedger().some(
+        (e) => e.id === paidWage.cashLedgerId && e.type === "out" && e.amount === 32000
+      )
+    ).toBe(true);
+
+    const pendingBonus = addAdminStaffPayment({
+      staffName: "Ahmet Yılmaz",
+      staffRole: "Montaj Teknisyeni",
+      paymentType: "Mesai / Prim",
+      periodMonth: "2026-11",
+      accountName: "Garanti BBVA POS / Ticari",
+      amount: 6500,
+      status: "Bekliyor",
+      paymentDate: "2026-11-27",
+    });
+    payAdminStaffPayment(pendingBonus.id);
+    const updatedBonus = getAdminStaffPayments().find((p) => p.id === pendingBonus.id);
+    expect(updatedBonus?.status).toBe("Ödendi");
+    expect(updatedBonus?.cashLedgerId).toBeTruthy();
+
+    deleteAdminStaffPayment(paidWage.id, true);
+    expect(getAdminStaffPayments().some((p) => p.id === paidWage.id)).toBe(false);
+    expect(getAdminCashLedger().some((e) => e.id === paidWage.cashLedgerId)).toBe(false);
+
+    setLiveSession(null);
+    expect(getAdminStaffPayments()).toEqual([]);
+  });
+
+  it("supports Inventory & Material Purchase Order creation, deletion and RBAC", () => {
+    const item = addAdminInventory({
+      code: "MTR-880",
+      name: "10.6 kW Dişlisiz Makine Motoru",
+      category: "Motor & Tahrik",
+      thickness: "630 kg",
+      dimensions: "1.6 m/sn MRL",
+      supplier: "Asansör Motor Sanayi",
+      warehouseLocation: "A-01 Rafı",
+      lotNo: "LOT-2611",
+      unit: "Adet",
+      availableQty: 3,
+      reservedQty: 0,
+      quarantineQty: 0,
+      damagedQty: 0,
+      minStockLevel: 2,
+      unitCost: 48000,
+    });
+    expect(getAdminInventory().some((i) => i.id === item.id)).toBe(true);
+
+    const po = addAdminPurchase({
+      supplier: "Asansör Motor Sanayi",
+      materialName: "10.6 kW Dişlisiz Makine Motoru",
+      category: "Motor & Tahrik",
+      qty: 2,
+      unit: "Adet",
+      unitPrice: 48000,
+      totalAmount: 96000,
+      expectedDate: "2026-12-05",
+      status: "Sipariş Verildi",
+      requestedBy: "Satınalma",
+    });
+    expect(getAdminPurchases().some((p) => p.id === po.id)).toBe(true);
+
+    setActiveUserRole("operator");
+    expect(deleteAdminInventory(item.id).ok).toBe(false);
+    expect(deleteAdminPurchase(po.id).ok).toBe(false);
+
+    setActiveUserRole("yonetici");
+    expect(deleteAdminPurchase(po.id).ok).toBe(true);
+    expect(deleteAdminInventory(item.id).ok).toBe(true);
+    expect(getAdminPurchases().some((p) => p.id === po.id)).toBe(false);
+    expect(getAdminInventory().some((i) => i.id === item.id)).toBe(false);
+  });
+
+  it("manages per-apartment elevators, logs maintenance work done, syncs dates & cash, and isolates sessions", () => {
+    const apt = addAdminApartment({
+      buildingName: "Yalman Life Apartmanı",
+      blockName: "A Blok",
+      city: "Adana",
+      district: "Çukurova",
+      address: "Yurt Mah. 71389. Sk. No: 7/D",
+      managerName: "Ali Yönetici",
+      managerPhone: "05320001122",
+      elevatorType: "İnsan (Yolcu) Asansörü",
+      capacityKg: "630 kg / 8 kişi",
+      stopsCount: 10,
+      driveType: "MRL Dişlisiz",
+      labelStatus: "Yeşil Etiket",
+      monthlyFee: 2800,
+      contractStatus: "Aktif Sözleşme",
+    });
+    expect(apt.elevatorCode).toMatch(/^STL-/);
+    expect(getAdminApartments().some((a) => a.id === apt.id)).toBe(true);
+
+    // Finance-authorized role logs maintenance + cash collection
+    setActiveUserRole("finans");
+    const log = addAdminMaintenanceLog(
+      {
+        apartmentId: apt.id,
+        buildingName: apt.buildingName,
+        blockName: apt.blockName,
+        elevatorCode: apt.elevatorCode,
+        cityDistrict: "Adana / Çukurova",
+        managerName: apt.managerName,
+        managerPhone: apt.managerPhone,
+        maintenanceType: "Aylık Periyodik Bakım",
+        serviceDate: "2026-11-27",
+        periodMonth: "2026-11",
+        technicianName: "Teknik Ekip 01",
+        labelAtService: "Yeşil Etiket",
+        checklist: [{ key: "motor_fren", label: "Makine & Fren Ayarı", status: "Uygun" }],
+        actionsPerformed: "Kabin rayları yağlandı, fren balata boşluğu ölçüldü, fotosel test edildi.",
+        partsReplaced: "2 adet kat kilit kontağı",
+        totalServiceFee: 2800,
+        paymentCollected: true,
+        paymentAccount: "Merkez Nakit Kasa",
+        nextDueDate: "2026-12-27",
+      },
+      { recordCashCollection: true }
+    );
+
+    expect(getAdminMaintenanceLogs().some((l) => l.id === log.id)).toBe(true);
+    const updatedApt = getAdminApartments().find((a) => a.id === apt.id);
+    expect(updatedApt?.lastMaintenanceDate).toBe("2026-11-27");
+    expect(updatedApt?.nextMaintenanceDate).toBe("2026-12-27");
+    expect(
+      getAdminCashLedger().some(
+        (c) => c.type === "in" && c.amount === 2800 && c.referenceNo === log.id
+      )
+    ).toBe(true);
+
+    // Non-finance field operator still logs maintenance without posting unauthorized cash entries
+    setActiveUserRole("operator");
+    const fieldLog = addAdminMaintenanceLog(
+      {
+        apartmentId: apt.id,
+        buildingName: apt.buildingName,
+        maintenanceType: "Arıza Müdahale / Onarım",
+        serviceDate: "2026-11-28",
+        periodMonth: "2026-11",
+        technicianName: "Saha Ekip 02",
+        labelAtService: "Yeşil Etiket",
+        checklist: [],
+        actionsPerformed: "Kapı switch temassızlığı giderildi.",
+        totalServiceFee: 1500,
+        paymentCollected: true,
+        paymentAccount: "Saha Servis Kasası",
+      },
+      { recordCashCollection: true }
+    );
+    expect(getAdminCashLedger().some((c) => c.referenceNo === fieldLog.id)).toBe(false);
+
+    setActiveUserRole("yonetici");
+    deleteAdminMaintenanceLog(fieldLog.id);
+    deleteAdminMaintenanceLog(log.id);
+    deleteAdminApartment(apt.id);
+    expect(getAdminMaintenanceLogs().some((l) => l.id === log.id)).toBe(false);
+    expect(getAdminApartments().some((a) => a.id === apt.id)).toBe(false);
+
+    setLiveSession(null);
+    expect(getAdminApartments()).toEqual([]);
+    expect(getAdminMaintenanceLogs()).toEqual([]);
   });
 });

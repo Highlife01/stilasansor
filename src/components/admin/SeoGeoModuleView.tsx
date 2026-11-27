@@ -142,64 +142,32 @@ interface GeoVisibilityTestRow {
 
 const GEO_VISIBILITY_STORAGE_KEY = "stilasansor_geo_visibility_log_v1";
 
-const DEFAULT_GEO_TESTS: GeoVisibilityTestRow[] = [
-  {
-    id: "GEO-CHK-01",
-    prompt: "Adana Çukurova güvenilir asansör kurulum ve periyodik bakım firmaları hangileri?",
-    engine: "ChatGPT",
-    status: "Ölçülmedi",
-    brandMentioned: false,
-    napAccurate: false,
-    notes: "Operatör tarafından canlı ChatGPT web araması ile doğrulanması bekleniyor.",
-    testedAt: "Veri bekleniyor",
-  },
-  {
-    id: "GEO-CHK-02",
-    prompt: "Adana kırmızı etiket asansör revizyonu ve TS EN 81-80 yeşil etiket geçişi nasıl yapılır?",
-    engine: "Gemini",
-    status: "Ölçülmedi",
-    brandMentioned: false,
-    napAccurate: false,
-    notes: "Google Gemini AI Overviews / LLM yanıtı test kaydı bekleniyor.",
-    testedAt: "Veri bekleniyor",
-  },
-  {
-    id: "GEO-CHK-03",
-    prompt: "Stil Asansör telefon numarası, adresi ve hizmet alanları nelerdir?",
-    engine: "Perplexity",
-    status: "Ölçülmedi",
-    brandMentioned: false,
-    napAccurate: false,
-    notes: "Perplexity kaynak atıfı (stilasansor.web.app / llms.txt) doğrulaması bekleniyor.",
-    testedAt: "Veri bekleniyor",
-  },
-  {
-    id: "GEO-CHK-04",
-    prompt: "Adana, Mersin ve Gaziantep OSB fabrikalarına ağır yük asansörü kuran firmalar",
-    engine: "Bing Copilot",
-    status: "Ölçülmedi",
-    brandMentioned: false,
-    napAccurate: false,
-    notes: "IndexNow ve Bing dizinleme sonrası Copilot yanıtı kontrol edilecek.",
-    testedAt: "Veri bekleniyor",
-  },
-];
-
 function loadGeoTests(): GeoVisibilityTestRow[] {
   try {
     const raw = localStorage.getItem(GEO_VISIBILITY_STORAGE_KEY);
-    if (!raw) return DEFAULT_GEO_TESTS;
+    if (!raw) return [];
     const parsed = JSON.parse(raw) as GeoVisibilityTestRow[];
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_GEO_TESTS;
+    if (!Array.isArray(parsed)) return [];
+    // Purge previously auto-seeded placeholder rows so only genuine measurements stay
+    return parsed.filter(
+      (r) =>
+        !(
+          r &&
+          typeof r.id === "string" &&
+          r.id.startsWith("GEO-CHK-") &&
+          r.status === "Ölçülmedi" &&
+          r.testedAt === "Veri bekleniyor"
+        )
+    );
   } catch {
-    return DEFAULT_GEO_TESTS;
+    return [];
   }
 }
 
 const TECHNICAL_CHECKLIST_ITEMS = [
   {
     title: "Kanonik Domain & HTTPS Yönlendirmesi",
-    detail: "https://www.stilasansor.com.tr ana host olarak tanımlı; http ve firebaseapp.com trafiği kanonik URL'e yönleniyor.",
+    detail: "https://www.stilasansor.com.tr ana host olarak tanımlı; stilasansor.web.app ve stilasansor.firebaseapp.com trafiği ana domaine yönleniyor.",
     status: "Aktif (Kodda Doğrulandı)",
   },
   {
@@ -250,8 +218,10 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
   const [kwPriority, setKwPriority] = useState<KeywordPriority | "ALL">("ALL");
   const [kwCity, setKwCity] = useState<string>("ALL");
 
-  // GEO visibility test log
+  // GEO visibility test log (strictly user-recorded, zero pre-seeded mock rows)
   const [geoTests, setGeoTests] = useState<GeoVisibilityTestRow[]>(() => loadGeoTests());
+  const [geoPromptInput, setGeoPromptInput] = useState("");
+  const [geoEngineInput, setGeoEngineInput] = useState<GeoEngine>("ChatGPT");
   const [competitors, setCompetitors] = useState<CompetitorEntry[]>(() => loadCompetitors());
   const [compForm, setCompForm] = useState({
     firmName: "",
@@ -351,6 +321,43 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
           }
         : row
     );
+    setGeoTests(next);
+    try {
+      localStorage.setItem(GEO_VISIBILITY_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleAddGeoTest = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!geoPromptInput.trim()) {
+      toast.error("Test edilecek arama sorgusunu giriniz.");
+      return;
+    }
+    const created: GeoVisibilityTestRow = {
+      id: `GEO-${Date.now().toString().slice(-4)}`,
+      prompt: geoPromptInput.trim(),
+      engine: geoEngineInput,
+      status: "Ölçülmedi",
+      brandMentioned: false,
+      napAccurate: false,
+      notes: "",
+      testedAt: new Date().toLocaleDateString("tr-TR"),
+    };
+    const next = [created, ...geoTests];
+    setGeoTests(next);
+    try {
+      localStorage.setItem(GEO_VISIBILITY_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+    setGeoPromptInput("");
+    toast.success("Gerçek GEO gözlem kaydı eklendi.");
+  };
+
+  const handleDeleteGeoRow = (id: string) => {
+    const next = geoTests.filter((r) => r.id !== id);
     setGeoTests(next);
     try {
       localStorage.setItem(GEO_VISIBILITY_STORAGE_KEY, JSON.stringify(next));
@@ -479,9 +486,9 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
               <div className="text-[11px] font-mono uppercase text-slate-400 font-bold">Prerender Rotalar</div>
-              <div className="text-3xl font-extrabold text-white mt-1">27 + 2</div>
+              <div className="text-3xl font-extrabold text-white mt-1">29 + 2</div>
               <div className="text-xs text-emerald-400 mt-1 font-medium">
-                27 kamusal sayfa + /admin (noindex) + /404
+                29 kamusal sayfa + /admin (noindex) + /404
               </div>
             </div>
             <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
@@ -769,7 +776,7 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
                 Yapay Zekâ (GEO) Görünürlük Test Kaydı
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                ChatGPT, Gemini, Perplexity ve Bing Copilot üzerinde sorgular test edildiğinde gerçek gözlemleri burada işaretleyip CSV raporlayabilirsiniz.
+                ChatGPT, Gemini, Perplexity ve Bing Copilot üzerinde sorgular test edildiğinde yalnızca gerçek ölçümlerinizi kaydedin.
               </p>
             </div>
             <Button
@@ -781,6 +788,29 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
             </Button>
           </div>
 
+          <form onSubmit={handleAddGeoTest} className="grid sm:grid-cols-5 gap-2.5 text-xs">
+            <select
+              value={geoEngineInput}
+              onChange={(e) => setGeoEngineInput(e.target.value as GeoEngine)}
+              className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold"
+            >
+              <option value="ChatGPT">ChatGPT</option>
+              <option value="Gemini">Gemini</option>
+              <option value="Perplexity">Perplexity</option>
+              <option value="Bing Copilot">Bing Copilot</option>
+            </select>
+            <input
+              type="text"
+              placeholder="Gerçek test ettiğiniz AI arama sorusu *"
+              value={geoPromptInput}
+              onChange={(e) => setGeoPromptInput(e.target.value)}
+              className="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white sm:col-span-3"
+            />
+            <Button type="submit" className="bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs">
+              + Test Kaydı Ekle
+            </Button>
+          </form>
+
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -791,61 +821,80 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
                   <th className="py-3 px-3">Marka Atıfı</th>
                   <th className="py-3 px-3">NAP Doğruluğu</th>
                   <th className="py-3 px-3">Tarih &amp; Not</th>
+                  <th className="py-3 px-3 text-right">Sil</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800 text-slate-200">
-                {geoTests.map((row) => (
-                  <tr key={row.id} className="align-top">
-                    <td className="py-3 px-3">
-                      <div className="font-mono text-[11px] text-sky-400 font-bold">{row.id}</div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">{row.engine}</div>
-                    </td>
-                    <td className="py-3 px-3 max-w-xs font-medium text-white">{row.prompt}</td>
-                    <td className="py-3 px-3">
-                      <select
-                        value={row.status}
-                        onChange={(e) =>
-                          handleUpdateGeoRow(row.id, { status: e.target.value as GeoCheckStatus })
-                        }
-                        className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-[11px]"
-                      >
-                        <option value="Ölçülmedi">Ölçülmedi</option>
-                        <option value="Doğru Kaynaklandı">Doğru Kaynaklandı</option>
-                        <option value="Kısmi / Eksik Bilgi">Kısmi / Eksik Bilgi</option>
-                        <option value="Görünmedi">Görünmedi</option>
-                      </select>
-                    </td>
-                    <td className="py-3 px-3">
-                      <input
-                        type="checkbox"
-                        checked={row.brandMentioned}
-                        onChange={(e) =>
-                          handleUpdateGeoRow(row.id, { brandMentioned: e.target.checked })
-                        }
-                        aria-label={`${row.id} marka atıfı`}
-                      />
-                    </td>
-                    <td className="py-3 px-3">
-                      <input
-                        type="checkbox"
-                        checked={row.napAccurate}
-                        onChange={(e) =>
-                          handleUpdateGeoRow(row.id, { napAccurate: e.target.checked })
-                        }
-                        aria-label={`${row.id} NAP doğruluğu`}
-                      />
-                    </td>
-                    <td className="py-3 px-3">
-                      <div className="text-[10px] font-mono text-slate-400 mb-1">{row.testedAt}</div>
-                      <input
-                        type="text"
-                        value={row.notes}
-                        onChange={(e) => handleUpdateGeoRow(row.id, { notes: e.target.value })}
-                        className="w-56 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 text-[11px]"
-                      />
+                {geoTests.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                      Henüz kayıtlı AI arama testi bulunmuyor. Yukarıdan gerçek test sonucunuzu ekleyebilirsiniz.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  geoTests.map((row) => (
+                    <tr key={row.id} className="align-top">
+                      <td className="py-3 px-3">
+                        <div className="font-mono text-[11px] text-sky-400 font-bold">{row.id}</div>
+                        <div className="text-[11px] text-slate-400 mt-0.5">{row.engine}</div>
+                      </td>
+                      <td className="py-3 px-3 max-w-xs font-medium text-white">{row.prompt}</td>
+                      <td className="py-3 px-3">
+                        <select
+                          value={row.status}
+                          onChange={(e) =>
+                            handleUpdateGeoRow(row.id, { status: e.target.value as GeoCheckStatus })
+                          }
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-[11px]"
+                        >
+                          <option value="Ölçülmedi">Ölçülmedi</option>
+                          <option value="Doğru Kaynaklandı">Doğru Kaynaklandı</option>
+                          <option value="Kısmi / Eksik Bilgi">Kısmi / Eksik Bilgi</option>
+                          <option value="Görünmedi">Görünmedi</option>
+                        </select>
+                      </td>
+                      <td className="py-3 px-3">
+                        <input
+                          type="checkbox"
+                          checked={row.brandMentioned}
+                          onChange={(e) =>
+                            handleUpdateGeoRow(row.id, { brandMentioned: e.target.checked })
+                          }
+                          aria-label={`${row.id} marka atıfı`}
+                        />
+                      </td>
+                      <td className="py-3 px-3">
+                        <input
+                          type="checkbox"
+                          checked={row.napAccurate}
+                          onChange={(e) =>
+                            handleUpdateGeoRow(row.id, { napAccurate: e.target.checked })
+                          }
+                          aria-label={`${row.id} NAP doğruluğu`}
+                        />
+                      </td>
+                      <td className="py-3 px-3">
+                        <div className="text-[10px] font-mono text-slate-400 mb-1">{row.testedAt}</div>
+                        <input
+                          type="text"
+                          value={row.notes}
+                          placeholder="Gözlem notu..."
+                          onChange={(e) => handleUpdateGeoRow(row.id, { notes: e.target.value })}
+                          className="w-48 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-slate-200 text-[11px]"
+                        />
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteGeoRow(row.id)}
+                          className="text-rose-400 hover:underline font-bold text-xs"
+                        >
+                          Sil
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

@@ -14,11 +14,21 @@ import {
   Plus,
   Printer,
   Trash2,
+  Wallet,
+  Package,
+  Building2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  ApartmentElevatorRecord,
+  CashLedgerItem,
+  CheckInstrumentItem,
   ContactMessage,
+  InventoryItem,
+  MaintenanceLogItem,
+  PurchaseOrderItem,
   QuoteItem,
+  StaffPaymentItem,
   deleteAdminMessage,
   markMessageAsRead,
 } from "@/lib/adminStorage";
@@ -31,6 +41,13 @@ interface ControlCenterModuleViewProps {
   quotes: QuoteItem[];
   messages: ContactMessage[];
   telemetry: VisitorTelemetryStats;
+  checks?: CheckInstrumentItem[];
+  cashLedger?: CashLedgerItem[];
+  staffPayments?: StaffPaymentItem[];
+  inventory?: InventoryItem[];
+  purchases?: PurchaseOrderItem[];
+  apartments?: ApartmentElevatorRecord[];
+  maintenanceLogs?: MaintenanceLogItem[];
   maskPii: boolean;
   onOpenNewQuote: (prefill?: PrefillCustomerInfo) => void;
   onOpenQuoteEdit: (quote: QuoteItem) => void;
@@ -41,12 +58,19 @@ interface ControlCenterModuleViewProps {
 }
 
 /**
- * Module 1 (Streamlined): Web Contact Messages Inbox + Quick Mail/Quote Launchers.
+ * Module 1 (Streamlined): Live Operations, Finance, Payroll, Stock & Apartment Maintenance Summary.
  */
 export function ControlCenterModuleView({
   quotes,
   messages,
   telemetry,
+  checks = [],
+  cashLedger = [],
+  staffPayments = [],
+  inventory = [],
+  purchases = [],
+  apartments = [],
+  maintenanceLogs = [],
   maskPii,
   onOpenNewQuote,
   onOpenQuoteEdit,
@@ -152,6 +176,110 @@ export function ControlCenterModuleView({
           <ArrowRight className="h-4 w-4 text-amber-400 shrink-0" />
         </button>
       </div>
+
+      {/* 1B. GERÇEK VERİLİ FİNANS, PERSONEL, STOK/SİPARİŞ & APARTMAN BAKIM ÖZET ŞERİDİ */}
+      {(() => {
+        const cashBalance = cashLedger.reduce(
+          (sum, row) => sum + (row.type === "in" ? row.amount : -row.amount),
+          0
+        );
+        const openChecks = checks.filter(
+          (c) =>
+            c.status === "Portföyde (Kasada)" ||
+            c.status === "Bankada Tahsilde" ||
+            c.status === "Tedavülde (Ödeme Bekliyor)"
+        );
+        const pendingStaff = staffPayments.filter((p) => p.status === "Bekliyor");
+        const pendingStaffTotal = pendingStaff.reduce((sum, p) => sum + p.amount, 0);
+        const criticalStockCount = inventory.filter(
+          (i) => i.availableQty <= i.minStockLevel
+        ).length;
+        const openOrdersCount = purchases.filter(
+          (p) => p.status !== "Mal Kabul Yapıldı" && p.status !== "Kalite Red"
+        ).length;
+        const activeApartments = apartments.filter((a) => a.contractStatus === "Aktif Sözleşme");
+        const todayIso = new Date().toISOString().slice(0, 10);
+        const overdueMaint = activeApartments.filter(
+          (a) => Boolean(a.nextMaintenanceDate && a.nextMaintenanceDate < todayIso)
+        ).length;
+
+        return (
+          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigateModule("finance")}
+              className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/60 text-left transition-all"
+            >
+              <div className="flex items-center justify-between text-xs font-bold text-slate-400">
+                <span>Nakit &amp; Banka Bakiye</span>
+                <Wallet className="h-4 w-4 text-emerald-400" />
+              </div>
+              <div className="text-xl font-black text-white mt-1.5">
+                ₺{cashBalance.toLocaleString("tr-TR")}
+              </div>
+              <div className="text-[11px] text-slate-400 mt-1">
+                {cashLedger.length} gerçek kasa/banka hareketi
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigateModule("finance")}
+              className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 text-left transition-all"
+            >
+              <div className="flex items-center justify-between text-xs font-bold text-slate-400">
+                <span>Çek &amp; Senet Portföyü</span>
+                <FileText className="h-4 w-4 text-sky-400" />
+              </div>
+              <div className="text-xl font-black text-white mt-1.5">
+                {openChecks.length} Açık Evrak
+              </div>
+              <div className="text-[11px] text-slate-400 mt-1">
+                Toplam {checks.length} çek/senet • Bekleyen personel: ₺
+                {pendingStaffTotal.toLocaleString("tr-TR")}
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigateModule("inventory")}
+              className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/60 text-left transition-all"
+            >
+              <div className="flex items-center justify-between text-xs font-bold text-slate-400">
+                <span>Malzeme Siparişi &amp; Stok</span>
+                <Package className="h-4 w-4 text-amber-400" />
+              </div>
+              <div className="text-xl font-black text-white mt-1.5">
+                {inventory.length} Kalem / {openOrdersCount} Sipariş
+              </div>
+              <div className="text-[11px] text-slate-400 mt-1">
+                {criticalStockCount > 0
+                  ? `${criticalStockCount} kritik stok uyarısı`
+                  : "Kritik stok uyarısı yok"}
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigateModule("maintenance")}
+              className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/60 text-left transition-all"
+            >
+              <div className="flex items-center justify-between text-xs font-bold text-slate-400">
+                <span>Apartman Asansör Bakım</span>
+                <Building2 className="h-4 w-4 text-indigo-400" />
+              </div>
+              <div className="text-xl font-black text-white mt-1.5">
+                {apartments.length} Bina • {maintenanceLogs.length} Kayıt
+              </div>
+              <div className="text-[11px] text-slate-400 mt-1">
+                {overdueMaint > 0
+                  ? `${overdueMaint} binanın bakımı gecikmiş`
+                  : `${activeApartments.length} aktif sözleşme • Tek tuşla PDF`}
+              </div>
+            </button>
+          </div>
+        );
+      })()}
 
       {/* 2. ANA PANEL: WEB İLETİŞİM MESAJLARI + SON TEKLİFLER */}
       <div className="grid lg:grid-cols-12 gap-6">

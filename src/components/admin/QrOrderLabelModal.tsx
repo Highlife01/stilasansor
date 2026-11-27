@@ -52,10 +52,10 @@ export const QrOrderLabelModal: React.FC<QrOrderLabelModalProps> = ({ order, onC
             <strong>Ürün:</strong> {order.glassType} • {order.thickness}
           </div>
           <div>
-            <strong>Ölçü:</strong> {order.dimensions} ({order.totalArea} m²)
+            <strong>Ölçü:</strong> {order.dimensions} ({order.totalArea} adet)
           </div>
           <div>
-            <strong>Sehpa / Lot:</strong> {order.rackNo || "SHP-01"} •{" "}
+            <strong>Palet / Lot:</strong> {order.rackNo || "SHP-01"} •{" "}
             {order.reservedLotNo || "LOT-STD"}
           </div>
         </div>

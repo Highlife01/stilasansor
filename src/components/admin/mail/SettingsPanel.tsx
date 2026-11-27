@@ -1006,18 +1006,18 @@ export default function SettingsPanel(props: Props) {
         <p className="meta">Gelen iletileri gönderen, alıcı veya konuya göre otomatik etiketleyin, yıldızlayın veya klasörleyin.</p>
         <div className="template-add" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8, background: 'rgba(0,0,0,0.03)', padding: 12, borderRadius: 8 }}>
           <input value={newRuleName} onChange={(e) => setNewRuleName(e.target.value)} placeholder="Kural Adı" />
-          <select value={newRuleField} onChange={(e) => setNewRuleField(e.target.value as any)}>
+          <select value={newRuleField} onChange={(e) => setNewRuleField(e.target.value as typeof newRuleField)}>
             <option value="from">Gönderen</option>
             <option value="to">Alıcı</option>
             <option value="subject">Konu</option>
           </select>
-          <select value={newRuleCondition} onChange={(e) => setNewRuleCondition(e.target.value as any)}>
+          <select value={newRuleCondition} onChange={(e) => setNewRuleCondition(e.target.value as typeof newRuleCondition)}>
             <option value="contains">İçeriyorsa</option>
             <option value="equals">Tam Eşleşirse</option>
             <option value="starts">İle Başlıyorsa</option>
           </select>
           <input value={newRuleValue} onChange={(e) => setNewRuleValue(e.target.value)} placeholder="Eşleşecek Değer (Örn: @firma.com)" />
-          <select value={newRuleAction} onChange={(e) => setNewRuleAction(e.target.value as any)}>
+          <select value={newRuleAction} onChange={(e) => setNewRuleAction(e.target.value as typeof newRuleAction)}>
             <option value="label">Etiketle</option>
             <option value="star">Yıldızla</option>
             <option value="read">Okundu İşaretle</option>

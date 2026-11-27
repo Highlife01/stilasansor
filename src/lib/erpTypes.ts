@@ -453,6 +453,7 @@ export interface FactoryServiceItem {
 export interface CheckInstrumentItem {
   id: string;
   direction: "received" | "issued";
+  instrumentType?: "Çek" | "Senet";
   serialNo: string;
   counterparty: string;
   bankName: string;
@@ -493,14 +494,18 @@ export interface CashLedgerItem {
     | "Müşteri Sipariş Tahsilatı"
     | "Montaj / Revizyon Hak Edişi"
     | "Alınan Çek Tahsilatı"
+    | "Alınan Çek / Senet Tahsilatı"
     | "Kesilen Çek Ödemesi"
+    | "Kesilen Çek / Senet Ödemesi"
     | "Motor / Pano / Ekipman Alımı"
     | "Motor / Kumanda Panosu / Ekipman Alımı"
+    | "Malzeme Siparişi / Tedarikçi Ödemesi"
     | "Saha Servis Araç & Yakıt Gideri"
     | "Nakliye / Yakıt / Vinç Gideri"
     | "Personel / Teknisyen Ödemesi"
     | "Personel / İşçilik Ödemesi"
     | "Fabrika Genel Gider / Enerji"
+    | "Genel İşletme / Kira / Vergi"
     | "Diğer İşlem";
   counterparty: string;
   amount: number;
@@ -508,4 +513,100 @@ export interface CashLedgerItem {
   description: string;
   date: string;
   createdAt: number;
+}
+
+export interface StaffPaymentItem {
+  id: string;
+  staffName: string;
+  staffRole: string;
+  paymentType: "Maaş" | "Avans" | "Mesai / Prim" | "Yol / Yemek / Harcırah" | "SGK / Vergi";
+  periodMonth: string;
+  accountName: CashLedgerItem["accountName"];
+  amount: number;
+  status: "Ödendi" | "Bekliyor";
+  paymentDate: string;
+  notes?: string;
+  cashLedgerId?: string;
+  createdAt: number;
+  tenantId?: string;
+  createdByUid?: string;
+}
+
+export type ElevatorLabelColor =
+  | "Yeşil Etiket"
+  | "Mavi Etiket"
+  | "Sarı Etiket"
+  | "Kırmızı Etiket"
+  | "Belirsiz";
+
+export interface ApartmentElevatorRecord {
+  id: string;
+  buildingName: string;
+  blockName?: string;
+  elevatorCode: string;
+  officialIdentityNo?: string;
+  city: string;
+  district: string;
+  address?: string;
+  managerName: string;
+  managerPhone: string;
+  elevatorType:
+    | "İnsan (Yolcu) Asansörü"
+    | "Yük / Araç Asansörü"
+    | "Sedye / Hastane"
+    | "Panoramik Cam"
+    | "Villa / Engelli";
+  capacityKg: string;
+  stopsCount: number;
+  driveType: "MRL Dişlisiz" | "Dişlili Elektrikli" | "Hidrolik";
+  labelStatus: ElevatorLabelColor;
+  monthlyFee: number;
+  assignedTechnician?: string;
+  lastMaintenanceDate?: string;
+  nextMaintenanceDate?: string;
+  annualInspectionDate?: string;
+  contractStatus: "Aktif Sözleşme" | "Teklif Aşamasında" | "Pasif / Arşiv";
+  notes?: string;
+  createdAt: number;
+  updatedAt: number;
+  tenantId?: string;
+  createdByUid?: string;
+}
+
+export interface MaintenanceChecklistEntry {
+  key: string;
+  label: string;
+  status: "Uygun" | "Kusurlu / Müdahale Edildi" | "Değişim Gerekli" | "Uygulanamaz";
+}
+
+export interface MaintenanceLogItem {
+  id: string;
+  apartmentId: string;
+  buildingName: string;
+  blockName?: string;
+  elevatorCode?: string;
+  cityDistrict?: string;
+  managerName?: string;
+  managerPhone?: string;
+  maintenanceType:
+    | "Aylık Periyodik Bakım"
+    | "Arıza Müdahale / Onarım"
+    | "Revizyon / Parça Değişimi"
+    | "Yıllık Muayene Hazırlığı";
+  serviceDate: string;
+  periodMonth: string;
+  technicianName: string;
+  labelAtService: ElevatorLabelColor;
+  checklist: MaintenanceChecklistEntry[];
+  actionsPerformed: string;
+  partsReplaced?: string;
+  totalServiceFee: number;
+  paymentCollected?: boolean;
+  paymentAccount?: CashLedgerItem["accountName"];
+  nextDueDate?: string;
+  managerSignedBy?: string;
+  notes?: string;
+  createdAt: number;
+  tenantId?: string;
+  createdByUid?: string;
 }

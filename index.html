@@ -9,16 +9,19 @@
           var host = (window.location.hostname || "").toLowerCase();
           if (host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host.indexOf("192.168.") === 0) return;
           var isPreviewChannel = host.indexOf("--") !== -1;
-          if (!isPreviewChannel && host === "stilasansor.firebaseapp.com") {
-            window.location.replace("https://stilasansor.web.app" + (window.location.pathname || "/") + (window.location.search || "") + (window.location.hash || ""));
+          if (
+            (!isPreviewChannel &&
+              (host === "stilasansor.web.app" || host === "stilasansor.firebaseapp.com")) ||
+            host === "stilasansor.com.tr" ||
+            (host === "www.stilasansor.com.tr" && window.location.protocol === "http:")
+          ) {
+            window.location.replace(
+              "https://www.stilasansor.com.tr" +
+                (window.location.pathname || "/") +
+                (window.location.search || "") +
+                (window.location.hash || "")
+            );
             return;
-          }
-          if (host === "stilasansor.com.tr" || (host === "www.stilasansor.com.tr" && window.location.protocol === "http:")) {
-            window.location.replace("https://www.stilasansor.com.tr" + (window.location.pathname || "/") + (window.location.search || "") + (window.location.hash || ""));
-            return;
-          }
-          if (host === "stilasansor.web.app" && window.location.protocol === "http:") {
-            window.location.replace("https://stilasansor.web.app" + (window.location.pathname || "/") + (window.location.search || "") + (window.location.hash || ""));
           }
         } catch (e) {}
       })();

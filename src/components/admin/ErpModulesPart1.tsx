@@ -272,8 +272,8 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
       leadSource: opp.source,
       salesRep: opp.assignedRep,
       glassType: opp.productGroup,
-      thickness: "6+16+6 mm Temperli",
-      dimensions: `${opp.siteName} Projesi (${opp.estimatedAreaM2} m²)`,
+      thickness: "Standart",
+      dimensions: `${opp.siteName} Projesi (${opp.estimatedAreaM2} adet)`,
       totalArea: opp.estimatedAreaM2,
       estimatedPrice: opp.estimatedAmount,
       status: "quoted",
@@ -441,7 +441,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                   <tr className="border-b border-slate-800 text-[10px] font-mono uppercase text-slate-400 bg-slate-950/60">
                     <th className="py-3.5 px-4">Müşteri / Şantiye</th>
                     <th className="py-3.5 px-4">Tip & Ödeme Koşulu</th>
-                    <th className="py-3.5 px-4">Sipariş / m²</th>
+                    <th className="py-3.5 px-4">Sipariş / Adet</th>
                     <th className="py-3.5 px-4">Toplam Ciro</th>
                     <th className="py-3.5 px-4">Açık Bakiye</th>
                     <th className="py-3.5 px-4">Risk Limiti Durumu</th>
@@ -478,7 +478,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                           </td>
                           <td className="py-3.5 px-4 font-mono">
                             <span className="text-white font-bold">{c.totalOrders} İş</span> •{" "}
-                            <span className="text-sky-400">{c.totalM2} m²</span>
+                            <span className="text-sky-400">{c.totalM2} adet</span>
                           </td>
                           <td className="py-3.5 px-4 font-mono font-bold text-white">
                             ₺{c.totalRevenue.toLocaleString("tr-TR")}
@@ -558,7 +558,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                         <span className="font-mono font-bold text-sky-400">{q.id}</span> (v
                         {q.version || 1}) — {q.glassType}
                         <div className="text-[11px] text-slate-400">
-                          {q.totalArea} m² • ₺{(q.estimatedPrice || 0).toLocaleString("tr-TR")} • Aşama{" "}
+                          {q.totalArea} adet • ₺{(q.estimatedPrice || 0).toLocaleString("tr-TR")} • Aşama{" "}
                           {q.productionStage || 1}/6
                         </div>
                       </div>
@@ -647,7 +647,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
               </select>
               <input
                 type="number"
-                placeholder="Tahmini Alan (m²)"
+                placeholder="Tahmini Adet"
                 value={oppForm.estimatedAreaM2}
                 onChange={(e) => setOppForm({ ...oppForm, estimatedAreaM2: e.target.value })}
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono"
@@ -713,7 +713,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                         <td className="py-3.5 px-4">
                           <div className="text-slate-200">{opp.productGroup}</div>
                           <div className="font-mono font-bold text-emerald-400">
-                            {opp.estimatedAreaM2} m² • ₺{opp.estimatedAmount.toLocaleString("tr-TR")}
+                            {opp.estimatedAreaM2} adet • ₺{opp.estimatedAmount.toLocaleString("tr-TR")}
                           </div>
                         </td>
                         <td className="py-3.5 px-4">
@@ -1105,7 +1105,7 @@ export const OrderManagementModuleView: React.FC<OrderModuleProps> = ({
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-white">{q.customerName}</div>
                       <div className="text-[11px] text-slate-400">
-                        {q.siteName || q.city} • {q.glassType} ({q.totalArea} m²)
+                        {q.siteName || q.city} • {q.glassType} ({q.totalArea} adet)
                       </div>
                     </td>
                     <td className="py-3.5 px-4 space-y-1">

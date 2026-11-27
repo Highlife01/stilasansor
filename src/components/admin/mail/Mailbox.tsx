@@ -1512,7 +1512,7 @@ export default function Mailbox(props: Props) {
         if (ctx) {
           ctx.fillStyle = '#0f2942';
           ctx.beginPath();
-          ctx.roundRect ? ctx.roundRect(4, 4, 56, 56, 14) : ctx.rect(4, 4, 56, 56);
+          if (ctx.roundRect) ctx.roundRect(4, 4, 56, 56, 14); else ctx.rect(4, 4, 56, 56);
           ctx.fill();
           ctx.fillStyle = '#38bdf8';
           ctx.font = 'bold 30px sans-serif';
@@ -2052,7 +2052,7 @@ export default function Mailbox(props: Props) {
     }
   }
 
-  function useGrokDraftInComposer(draftText: string, suggestedSubject: string) {
+  function applyGrokDraftToComposer(draftText: string, suggestedSubject: string) {
     if (!message || !account || operation.current) return;
     const safeHtml = typeof textToHtml === 'function' ? textToHtml(draftText.trim()) : draftText.trim();
     const prefix = draftText.trim() ? `<p>${safeHtml}</p>` : '';
@@ -2470,7 +2470,7 @@ export default function Mailbox(props: Props) {
     setScheduledEmails(nextList);
     void persistSettings({ scheduledEmails: nextList });
     if (compose.draftId) {
-      try { await props.deleteDraft(compose.draftId); } catch {}
+      try { await props.deleteDraft(compose.draftId); } catch { /* taslak silinemedi; yerel listeden yine de kaldırılır */ }
       setDrafts((current) => current.filter((item) => item.id !== compose.draftId));
     }
     setCompose(null);
@@ -3624,7 +3624,7 @@ export default function Mailbox(props: Props) {
       const key = event.key.toLowerCase();
       if (key === '?' || (event.shiftKey && event.key === '/')) { event.preventDefault(); latest.current.help(); }
       else if (key === 'n' || key === 'c') { event.preventDefault(); latest.current.startCompose(); }
-      else if (key === 'r') { event.preventDefault(); event.shiftKey ? latest.current.startReplyAll() : latest.current.startReply(); }
+      else if (key === 'r') { event.preventDefault(); if (event.shiftKey) latest.current.startReplyAll(); else latest.current.startReply(); }
       else if (key === 'f') { event.preventDefault(); latest.current.startForward(); }
       else if (key === 'e') { event.preventDefault(); latest.current.archive(); }
       else if (key === 'i' && event.shiftKey) { event.preventDefault(); latest.current.seen(); }
@@ -4936,7 +4936,7 @@ export default function Mailbox(props: Props) {
                     profiles={aiStatus?.profiles}
                     followUps={followUps}
                     onAnalyze={(opts) => { void runGrokAnalysis(opts); }}
-                    onUseDraftInComposer={(draftText, subj) => useGrokDraftInComposer(draftText, subj)}
+                    onUseDraftInComposer={(draftText, subj) => applyGrokDraftToComposer(draftText, subj)}
                     onSaveDraftOnly={(draftText, subj) => { void saveGrokDraftOnly(draftText, subj); }}
                     onOpenUnansweredQuotes={props.loadUnansweredQuotes ? () => setShowQuotesModal(true) : undefined}
                     onUpdateStatus={(analysisId, status) => {

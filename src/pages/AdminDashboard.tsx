@@ -23,6 +23,9 @@ import {
   SlidersHorizontal,
   Download,
   Globe,
+  Wallet,
+  Package,
+  Building2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/site/Logo";
@@ -40,6 +43,9 @@ import {
   AuditEventItem,
   CheckInstrumentItem,
   CashLedgerItem,
+  StaffPaymentItem,
+  ApartmentElevatorRecord,
+  MaintenanceLogItem,
   UserRole,
   ROLE_DEFINITIONS,
   getAdminQuotes,
@@ -69,6 +75,12 @@ import {
   subscribeAdminChecks,
   getAdminCashLedger,
   subscribeAdminCashLedger,
+  getAdminStaffPayments,
+  subscribeAdminStaffPayments,
+  getAdminApartments,
+  subscribeAdminApartments,
+  getAdminMaintenanceLogs,
+  subscribeAdminMaintenanceLogs,
   getActiveUserRole,
   setActiveUserRole,
   subscribeActiveUserRole,
@@ -93,7 +105,9 @@ import { buildQuotesCsv } from "@/lib/csvExport";
 import { AdminLoginGate } from "@/components/admin/AdminLoginGate";
 import { ControlCenterModuleView } from "@/components/admin/ControlCenterModuleView";
 import { QuotesPricingModuleView } from "@/components/admin/QuotesPricingModuleView";
-import { GovernanceModuleView } from "@/components/admin/ErpModulesPart4";
+import { ApartmentMaintenanceModuleView } from "@/components/admin/ApartmentMaintenanceModuleView";
+import { InventoryPurchasingModuleView } from "@/components/admin/ErpModulesPart2";
+import { FinanceModuleView, GovernanceModuleView } from "@/components/admin/ErpModulesPart4";
 import { SafirMailModuleView } from "@/components/admin/SafirMailModuleView";
 import {
   QuoteConfiguratorModal,
@@ -128,10 +142,11 @@ function playNotificationChime(muted: boolean) {
   }
 }
 
-type ModuleGroupKey = "genel" | "sistem";
+type ModuleGroupKey = "genel" | "finans_stok" | "sistem";
 
 const MODULE_GROUPS: { key: ModuleGroupKey; title: string }[] = [
   { key: "genel", title: "İLETİŞİM & TEKLİFLER" },
+  { key: "finans_stok", title: "BAKIM, FİNANS & STOK" },
   { key: "sistem", title: "PAZARLAMA & SİSTEM" },
 ];
 
@@ -181,6 +196,15 @@ export default function AdminDashboard() {
   const [auditLogs, setAuditLogs] = useState<AuditEventItem[]>(() => getAdminAuditLogs());
   const [checks, setChecks] = useState<CheckInstrumentItem[]>(() => getAdminChecks());
   const [cashLedger, setCashLedger] = useState<CashLedgerItem[]>(() => getAdminCashLedger());
+  const [staffPayments, setStaffPayments] = useState<StaffPaymentItem[]>(() =>
+    getAdminStaffPayments()
+  );
+  const [apartments, setApartments] = useState<ApartmentElevatorRecord[]>(() =>
+    getAdminApartments()
+  );
+  const [maintenanceLogs, setMaintenanceLogs] = useState<MaintenanceLogItem[]>(() =>
+    getAdminMaintenanceLogs()
+  );
   const [telemetry, setTelemetry] = useState<VisitorTelemetryStats>(() => getVisitorStats());
 
   // Module 3 Navigation Filter States
@@ -226,6 +250,9 @@ export default function AdminDashboard() {
     const unsubAud = subscribeAdminAuditLogs(setAuditLogs);
     const unsubChk = subscribeAdminChecks(setChecks);
     const unsubCash = subscribeAdminCashLedger(setCashLedger);
+    const unsubStaffPay = subscribeAdminStaffPayments(setStaffPayments);
+    const unsubApts = subscribeAdminApartments(setApartments);
+    const unsubMaintLogs = subscribeAdminMaintenanceLogs(setMaintenanceLogs);
     const unsubTelemetry = subscribeVisitorStats((updated) => setTelemetry(updated));
 
     return () => {
@@ -246,6 +273,9 @@ export default function AdminDashboard() {
       unsubAud();
       unsubChk();
       unsubCash();
+      unsubStaffPay();
+      unsubApts();
+      unsubMaintLogs();
       unsubTelemetry();
     };
   }, [soundMuted]);
@@ -283,8 +313,26 @@ export default function AdminDashboard() {
   };
 
   const unreadMessagesCount = messages.filter((m) => !m.isRead).length;
+  const criticalStockCount = inventory.filter((i) => i.availableQty < i.minStockLevel).length;
+  const openPurchaseOrdersCount = purchases.filter(
+    (p) => p.status !== "Mal Kabul Yapıldı" && p.status !== "Kalite Red"
+  ).length;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const overdueMaintenanceCount = apartments.filter(
+    (a) =>
+      a.contractStatus === "Aktif Sözleşme" &&
+      a.nextMaintenanceDate &&
+      a.nextMaintenanceDate < todayIso
+  ).length;
+  const openFinanceItemsCount =
+    checks.filter(
+      (c) =>
+        c.status === "Portföyde (Kasada)" ||
+        c.status === "Bankada Tahsilde" ||
+        c.status === "Tedavülde (Ödeme Bekliyor)"
+    ).length + staffPayments.filter((p) => p.status === "Bekliyor").length;
 
-  // 5 Streamlined, Plain-Turkish Modules
+  // Streamlined, Plain-Turkish Operational Modules
   const MENU_MODULES: {
     id: string;
     group: ModuleGroupKey;
@@ -299,7 +347,7 @@ export default function AdminDashboard() {
       group: "genel",
       label: "Genel Özet & İletişim",
       subtitle: "Web formları & canlı özet",
-      description: "Web sitesi iletişim formlarından düşen mesajları görün, WhatsApp veya SafirMail ile yanıtlayın ve teklifleri yönetin.",
+      description: "Web sitesi iletişim formlarından düşen mesajları görün, WhatsApp veya SafirMail ile yanıtlayın ve tüm modülleri takip edin.",
       icon: LayoutDashboard,
       badge: unreadMessagesCount > 0 ? unreadMessagesCount : null,
     },
@@ -322,10 +370,40 @@ export default function AdminDashboard() {
       badge: quotes.length || null,
     },
     {
+      id: "maintenance",
+      group: "finans_stok",
+      label: "Asansör Bakım Yönetimi",
+      subtitle: "Apartman takip & tek tuş PDF",
+      description: "Apartman apartman asansör sicillerini, aylık yapılan bakım/arıza/parça işlemlerini kaydedin ve tek tuşla PDF servis raporu alın.",
+      icon: Building2,
+      badge: overdueMaintenanceCount > 0 ? overdueMaintenanceCount : apartments.length || null,
+    },
+    {
+      id: "finance",
+      group: "finans_stok",
+      label: "Nakit, Çek/Senet & Personel",
+      subtitle: "Kasa, çek/senet & maaşlar",
+      description: "Nakit kasa ve banka bakiyelerini, alınan ve verilen çek/senet vadelerini, personel maaş/avans ödemelerini ve fatura mutabakatını yönetin.",
+      icon: Wallet,
+      badge: openFinanceItemsCount > 0 ? openFinanceItemsCount : null,
+    },
+    {
+      id: "inventory",
+      group: "finans_stok",
+      label: "Stok & Malzeme Siparişleri",
+      subtitle: "Depo durumu & tedarik",
+      description: "Asansör motor, kumanda panosu, kabin ve yedek parça stok durumu ile tedarikçi malzeme siparişlerini ve mal kabul süreçlerini yönetin.",
+      icon: Package,
+      badge:
+        criticalStockCount + openPurchaseOrdersCount > 0
+          ? criticalStockCount + openPurchaseOrdersCount
+          : null,
+    },
+    {
       id: "seo_geo",
       group: "sistem",
       label: "SEO, GEO & Rakip",
-      subtitle: "6 Şehir, 320+ Sorgu & Gap",
+      subtitle: "6 Şehir, 340+ Sorgu & Gap",
       description: "Adana, Mersin, Osmaniye, Hatay, Niğde, Kayseri yerel SEO ağırlıkları, rakip/gap analizi ve AI arama testleri.",
       icon: Globe,
       badge: null,
@@ -912,6 +990,13 @@ export default function AdminDashboard() {
               quotes={quotes}
               messages={messages}
               telemetry={telemetry}
+              checks={checks}
+              cashLedger={cashLedger}
+              staffPayments={staffPayments}
+              inventory={inventory}
+              purchases={purchases}
+              apartments={apartments}
+              maintenanceLogs={maintenanceLogs}
               maskPii={maskPii}
               onOpenNewQuote={openNewQuoteModal}
               onOpenQuoteEdit={(q) => {
@@ -934,6 +1019,18 @@ export default function AdminDashboard() {
                 setActiveModule("quotes");
               }}
               onExportCsv={handleExportCsv}
+            />
+          )}
+
+          {/* ================================================================ */}
+          {/* MODÜL 2: APARTMAN BAZLI ASANSÖR BAKIM YÖNETİMİ                   */}
+          {/* ================================================================ */}
+          {activeModule === "maintenance" && (
+            <ApartmentMaintenanceModuleView
+              apartments={apartments}
+              maintenanceLogs={maintenanceLogs}
+              staffUsers={staffUsers}
+              maskPii={maskPii}
             />
           )}
 
@@ -967,7 +1064,35 @@ export default function AdminDashboard() {
             />
           )}
 
-          {/* MODÜL 4: SEO, GEO & RAKİP ANALİZİ */}
+          {/* ================================================================ */}
+          {/* MODÜL 4: NAKİT KASA/BANKA, ÇEK/SENET & PERSONEL ÖDEMELERİ       */}
+          {/* ================================================================ */}
+          {activeModule === "finance" && (
+            <FinanceModuleView
+              quotes={quotes}
+              checks={checks}
+              cashLedger={cashLedger}
+              staffPayments={staffPayments}
+              staffUsers={staffUsers}
+              onOpenQuoteEdit={(q) => {
+                setEditingQuote(q);
+                setConfiguratorOpen(true);
+              }}
+            />
+          )}
+
+          {/* ================================================================ */}
+          {/* MODÜL 5: STOK DURUMU & MALZEME SİPARİŞLERİ                       */}
+          {/* ================================================================ */}
+          {activeModule === "inventory" && (
+            <InventoryPurchasingModuleView
+              inventory={inventory}
+              purchases={purchases}
+              activeRole={activeRole}
+            />
+          )}
+
+          {/* MODÜL 6: SEO, GEO & RAKİP ANALİZİ */}
           {activeModule === "seo_geo" && <SeoGeoModuleView telemetry={telemetry} />}
 
           {/* MODÜL 5: YETKİLER, ROLLER VE DENETİM İZİ */}

@@ -37,6 +37,11 @@ import {
   type FactoryServiceItem,
   type CheckInstrumentItem,
   type CashLedgerItem,
+  type StaffPaymentItem,
+  type ElevatorLabelColor,
+  type ApartmentElevatorRecord,
+  type MaintenanceChecklistEntry,
+  type MaintenanceLogItem,
 } from "./erpTypes";
 import {
   ROLE_DEFINITIONS,
@@ -45,6 +50,10 @@ import {
   INITIAL_INVENTORY,
   INITIAL_CHECKS,
   INITIAL_CASH_LEDGER,
+  INITIAL_STAFF_PAYMENTS,
+  INITIAL_APARTMENTS,
+  INITIAL_MAINTENANCE_LOGS,
+  DEFAULT_MAINTENANCE_CHECKLIST_ITEMS,
   LEGACY_MOCK_IDS,
   normalizeUserRole,
 } from "./erpSeeds";
@@ -67,6 +76,10 @@ export {
   INITIAL_INVENTORY,
   INITIAL_CHECKS,
   INITIAL_CASH_LEDGER,
+  INITIAL_STAFF_PAYMENTS,
+  INITIAL_APARTMENTS,
+  INITIAL_MAINTENANCE_LOGS,
+  DEFAULT_MAINTENANCE_CHECKLIST_ITEMS,
   normalizeUserRole,
   generateOrderId,
   generateTrackingPin,
@@ -97,6 +110,11 @@ export type {
   FactoryServiceItem,
   CheckInstrumentItem,
   CashLedgerItem,
+  StaffPaymentItem,
+  ElevatorLabelColor,
+  ApartmentElevatorRecord,
+  MaintenanceChecklistEntry,
+  MaintenanceLogItem,
 };
 
 export interface AdminAuthState {
@@ -158,6 +176,7 @@ const UNSCOPED_LEGACY_KEYS = [
   "stilasansor_live_v3_customers",
   "stilasansor_live_v3_opportunities",
   "stilasansor_live_v3_activities",
+  "stilasansor_live_v3_staff_payments",
 ] as const;
 
 const COLLECTIONS = {
@@ -177,6 +196,9 @@ const COLLECTIONS = {
   AUDIT_LOGS: "stilasansor_audit_logs",
   CHECKS: "stilasansor_checks",
   CASH_LEDGER: "stilasansor_cash_ledger",
+  STAFF_PAYMENTS: "stilasansor_staff_payments",
+  APARTMENTS: "stilasansor_apartments",
+  MAINTENANCE_LOGS: "stilasansor_maintenance_logs",
   USERS: "stilasansor_users",
 };
 
@@ -242,6 +264,9 @@ class ActiveDataStore {
   private auditLogs: AuditEventItem[] = [];
   private checks: CheckInstrumentItem[] = [...INITIAL_CHECKS];
   private cashLedger: CashLedgerItem[] = [...INITIAL_CASH_LEDGER];
+  private staffPayments: StaffPaymentItem[] = [...INITIAL_STAFF_PAYMENTS];
+  private apartments: ApartmentElevatorRecord[] = [...INITIAL_APARTMENTS];
+  private maintenanceLogs: MaintenanceLogItem[] = [...INITIAL_MAINTENANCE_LOGS];
   private staffUsers: StaffUserRecord[] = [];
 
   private sessionUid: string | null = null;
@@ -274,6 +299,9 @@ class ActiveDataStore {
   private auditListeners: Set<(items: AuditEventItem[]) => void> = new Set();
   private checkListeners: Set<(items: CheckInstrumentItem[]) => void> = new Set();
   private cashLedgerListeners: Set<(items: CashLedgerItem[]) => void> = new Set();
+  private staffPaymentListeners: Set<(items: StaffPaymentItem[]) => void> = new Set();
+  private apartmentListeners: Set<(items: ApartmentElevatorRecord[]) => void> = new Set();
+  private maintenanceLogListeners: Set<(items: MaintenanceLogItem[]) => void> = new Set();
   private sessionListeners: Set<(uid: string | null) => void> = new Set();
   private roleListeners: Set<(role: UserRole) => void> = new Set();
   private authStateListeners: Set<(state: AdminAuthState) => void> = new Set();
@@ -332,6 +360,9 @@ class ActiveDataStore {
     this.auditLogs = [];
     this.checks = [...INITIAL_CHECKS];
     this.cashLedger = [...INITIAL_CASH_LEDGER];
+    this.staffPayments = [...INITIAL_STAFF_PAYMENTS];
+    this.apartments = [...INITIAL_APARTMENTS];
+    this.maintenanceLogs = [...INITIAL_MAINTENANCE_LOGS];
     this.staffUsers = [];
     this.prices = [...INITIAL_PRICES];
     this.services = [...INITIAL_SERVICES];
@@ -351,6 +382,9 @@ class ActiveDataStore {
       this.notifyAuditLogs();
       this.notifyChecks(false);
       this.notifyCashLedger(false);
+      this.notifyStaffPayments(false);
+      this.notifyApartments(false);
+      this.notifyMaintenanceLogs(false);
       this.notifyPrices();
       this.notifyServices();
       this.notifyStaffUsers();
@@ -391,6 +425,9 @@ class ActiveDataStore {
     this.messages = this.loadLocalKey<ContactMessage>("messages");
     this.checks = this.loadLocalKey<CheckInstrumentItem>("checks");
     this.cashLedger = this.loadLocalKey<CashLedgerItem>("cash_ledger");
+    this.staffPayments = this.loadLocalKey<StaffPaymentItem>("staff_payments");
+    this.apartments = this.loadLocalKey<ApartmentElevatorRecord>("apartments");
+    this.maintenanceLogs = this.loadLocalKey<MaintenanceLogItem>("maintenance_logs");
     this.customers = this.loadLocalKey<CustomerRecord>("customers");
     this.opportunities = this.loadLocalKey<OpportunityItem>("opportunities");
     this.activities = this.loadLocalKey<ActivityItem>("activities");
@@ -412,6 +449,15 @@ class ActiveDataStore {
       } else if (e.key === this.getScopedLocalKey("cash_ledger")) {
         this.cashLedger = this.loadLocalKey<CashLedgerItem>("cash_ledger");
         this.cashLedgerListeners.forEach((cb) => cb(this.getCashLedger()));
+      } else if (e.key === this.getScopedLocalKey("staff_payments")) {
+        this.staffPayments = this.loadLocalKey<StaffPaymentItem>("staff_payments");
+        this.staffPaymentListeners.forEach((cb) => cb(this.getStaffPayments()));
+      } else if (e.key === this.getScopedLocalKey("apartments")) {
+        this.apartments = this.loadLocalKey<ApartmentElevatorRecord>("apartments");
+        this.apartmentListeners.forEach((cb) => cb(this.getApartments()));
+      } else if (e.key === this.getScopedLocalKey("maintenance_logs")) {
+        this.maintenanceLogs = this.loadLocalKey<MaintenanceLogItem>("maintenance_logs");
+        this.maintenanceLogListeners.forEach((cb) => cb(this.getMaintenanceLogs()));
       }
     });
   }
@@ -451,6 +497,9 @@ class ActiveDataStore {
           this.customers.length > 0 ||
           this.checks.length > 0 ||
           this.cashLedger.length > 0 ||
+          this.staffPayments.length > 0 ||
+          this.apartments.length > 0 ||
+          this.maintenanceLogs.length > 0 ||
           this.messages.length > 0
         ) {
           this.resetAllOperationalMemory(true);
@@ -734,8 +783,10 @@ class ActiveDataStore {
       if (!this.canRoleFinance(resolvedRole)) {
         this.checks = [];
         this.cashLedger = [];
+        this.staffPayments = [];
         this.notifyChecks(false);
         this.notifyCashLedger(false);
+        this.notifyStaffPayments(false);
       }
       if (!this.canRolePurchases(resolvedRole)) {
         this.purchases = [];
@@ -1213,9 +1264,61 @@ class ActiveDataStore {
             (err) => this.recordSyncError("Kasa/Banka dinleyicisi", err)
           )
         );
+
+        this.realtimeUnsubscribers.push(
+          onSnapshot(
+            boundedQuery(COLLECTIONS.STAFF_PAYMENTS, TRANSACTIONAL_QUERY_LIMIT),
+            (snapshot) => {
+              const items: StaffPaymentItem[] = [];
+              snapshot.forEach((docSnap) => {
+                const data = docSnap.data() as StaffPaymentItem;
+                items.push({ ...data, id: data.id || docSnap.id });
+              });
+              items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              this.staffPayments = items;
+              this.notifyStaffPayments();
+            },
+            (err) => this.recordSyncError("Personel ödemeleri dinleyicisi", err)
+          )
+        );
       }
 
-      // 14. Staff Users (Only readable/writable by yonetici)
+      // 14. Apartment Elevators & Maintenance Logs (All Authorized Staff)
+      this.realtimeUnsubscribers.push(
+        onSnapshot(
+          boundedQuery(COLLECTIONS.APARTMENTS, TRANSACTIONAL_QUERY_LIMIT),
+          (snapshot) => {
+            const items: ApartmentElevatorRecord[] = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() as ApartmentElevatorRecord;
+              items.push({ ...data, id: data.id || docSnap.id });
+            });
+            items.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+            this.apartments = items;
+            this.notifyApartments();
+          },
+          (err) => this.recordSyncError("Apartman asansör sicil dinleyicisi", err)
+        )
+      );
+
+      this.realtimeUnsubscribers.push(
+        onSnapshot(
+          boundedQuery(COLLECTIONS.MAINTENANCE_LOGS, TRANSACTIONAL_QUERY_LIMIT),
+          (snapshot) => {
+            const items: MaintenanceLogItem[] = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() as MaintenanceLogItem;
+              items.push({ ...data, id: data.id || docSnap.id });
+            });
+            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            this.maintenanceLogs = items;
+            this.notifyMaintenanceLogs();
+          },
+          (err) => this.recordSyncError("Bakım kayıtları dinleyicisi", err)
+        )
+      );
+
+      // 15. Staff Users (Only readable/writable by yonetici)
       if (role === "yonetici") {
         this.realtimeUnsubscribers.push(
           onSnapshot(
@@ -2010,6 +2113,27 @@ class ActiveDataStore {
     return created;
   }
 
+  public deleteInventoryItem(id: string): { ok: boolean; error?: string } {
+    if (!ROLE_DEFINITIONS[this.activeRole].permissions.canAdjustStock) {
+      return {
+        ok: false,
+        error: "YETKİ ENGELİ: Stok kartı silme işlemi için Yönetici veya Depo yetkisi gereklidir.",
+      };
+    }
+    const target = this.inventory.find((i) => i.id === id);
+    this.inventory = this.inventory.filter((i) => i.id !== id);
+    this.notifyInventory();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Stok kartı silme (${id})`,
+        deleteDoc(doc(db, COLLECTIONS.INVENTORY, id))
+      );
+    }
+    this.logAuditEvent("STOCK_ADJUSTMENT", id, `Stok kartı silindi: ${target?.name || id}`);
+    return { ok: true };
+  }
+
   public subscribeInventory(callback: (items: InventoryItem[]) => void): () => void {
     this.inventoryListeners.add(callback);
     callback(this.getInventory());
@@ -2062,6 +2186,25 @@ class ActiveDataStore {
         updateDoc(doc(db, COLLECTIONS.PURCHASES, id), stripUndefined(fields))
       );
     }
+  }
+
+  public deletePurchaseOrder(id: string): { ok: boolean; error?: string } {
+    if (!this.canRolePurchases(this.activeRole)) {
+      return {
+        ok: false,
+        error: "YETKİ ENGELİ: Malzeme siparişi silmek için satın alma yetkisi gereklidir.",
+      };
+    }
+    this.purchases = this.purchases.filter((p) => p.id !== id);
+    this.notifyPurchases();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Satın alma siparişi silme (${id})`,
+        deleteDoc(doc(db, COLLECTIONS.PURCHASES, id))
+      );
+    }
+    return { ok: true };
   }
 
   public subscribePurchases(callback: (items: PurchaseOrderItem[]) => void): () => void {
@@ -2492,8 +2635,11 @@ class ActiveDataStore {
     item: Omit<CheckInstrumentItem, "id" | "createdAt" | "issueDate"> & { issueDate?: string }
   ): CheckInstrumentItem {
     const now = Date.now();
-    const prefix = item.direction === "received" ? "CEK-AL" : "CEK-VER";
+    const kind = item.instrumentType || "Çek";
+    const typePrefix = kind === "Senet" ? "SNT" : "CEK";
+    const prefix = item.direction === "received" ? `${typePrefix}-AL` : `${typePrefix}-VER`;
     const created: CheckInstrumentItem = {
+      instrumentType: kind,
       ...item,
       id: `${prefix}-${now.toString().slice(-6)}`,
       issueDate: item.issueDate || formatTrNow().slice(0, 10),
@@ -2504,14 +2650,14 @@ class ActiveDataStore {
 
     if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
       this.persistWrite(
-        `Çek kaydı (${created.id})`,
+        `${kind} kaydı (${created.id})`,
         setDoc(doc(db, COLLECTIONS.CHECKS, created.id), stripUndefined({ ...created, tenantId: TENANT_ID }))
       );
     }
     this.logAuditEvent(
       "INVOICE_ISSUE",
       created.id,
-      `${item.direction === "received" ? "Alınan Çek" : "Kesilen Çek"} kaydedildi: ${created.counterparty} — ₺${created.amount.toLocaleString("tr-TR")} (Vade: ${created.dueDate})`
+      `${item.direction === "received" ? "Alınan" : "Verilen"} ${kind} kaydedildi: ${created.counterparty} — ₺${created.amount.toLocaleString("tr-TR")} (Vade: ${created.dueDate})`
     );
     return created;
   }
@@ -2614,8 +2760,308 @@ class ActiveDataStore {
     this.cashLedgerListeners.forEach((cb) => cb(current));
   }
 
+  // --- Staff Payments (Personel Ödemeleri) Operations ---
+  public getStaffPayments(): StaffPaymentItem[] {
+    if (this.isStaffSessionLockedOut()) return [];
+    if (this.sessionUid !== null && !this.canRoleFinance(this.assignedBackendRole)) return [];
+    return [...this.staffPayments];
+  }
+
+  public addStaffPayment(
+    item: Omit<StaffPaymentItem, "id" | "createdAt" | "cashLedgerId">,
+    options?: { deductFromCash?: boolean }
+  ): StaffPaymentItem {
+    const now = Date.now();
+    const id = `PRS-${now.toString().slice(-6)}`;
+    let cashLedgerId: string | undefined;
+
+    if (item.status === "Ödendi" && options?.deductFromCash !== false) {
+      const ledgerEntry = this.addCashLedgerEntry({
+        type: "out",
+        accountName: item.accountName,
+        category: "Personel / Teknisyen Ödemesi",
+        counterparty: item.staffName,
+        amount: item.amount,
+        referenceNo: id,
+        description: `${item.periodMonth} ${item.paymentType} ödemesi (${item.staffRole})${
+          item.notes ? ` — ${item.notes}` : ""
+        }`,
+      });
+      cashLedgerId = ledgerEntry.id;
+    }
+
+    const created: StaffPaymentItem = {
+      tenantId: TENANT_ID,
+      createdByUid: this.sessionUid || undefined,
+      ...item,
+      id,
+      cashLedgerId,
+      createdAt: now,
+    };
+    this.staffPayments = [created, ...this.staffPayments];
+    this.notifyStaffPayments();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Personel ödemesi (${created.id})`,
+        setDoc(
+          doc(db, COLLECTIONS.STAFF_PAYMENTS, created.id),
+          stripUndefined({ ...created, tenantId: TENANT_ID })
+        )
+      );
+    }
+    this.logAuditEvent(
+      "INVOICE_ISSUE",
+      created.id,
+      `Personel ödemesi (${created.status}): ${created.staffName} (${created.paymentType}) — ₺${created.amount.toLocaleString("tr-TR")}`
+    );
+    return created;
+  }
+
+  public updateStaffPayment(id: string, fields: Partial<StaffPaymentItem>): void {
+    this.staffPayments = this.staffPayments.map((p) => (p.id === id ? { ...p, ...fields } : p));
+    this.notifyStaffPayments();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Personel ödeme güncelleme (${id})`,
+        updateDoc(doc(db, COLLECTIONS.STAFF_PAYMENTS, id), stripUndefined(fields))
+      );
+    }
+  }
+
+  public payStaffPayment(id: string): void {
+    const existing = this.staffPayments.find((p) => p.id === id);
+    if (!existing || existing.status === "Ödendi") return;
+
+    let cashLedgerId = existing.cashLedgerId;
+    if (!cashLedgerId) {
+      const ledgerEntry = this.addCashLedgerEntry({
+        type: "out",
+        accountName: existing.accountName,
+        category: "Personel / Teknisyen Ödemesi",
+        counterparty: existing.staffName,
+        amount: existing.amount,
+        referenceNo: existing.id,
+        description: `${existing.periodMonth} ${existing.paymentType} ödemesi (${existing.staffRole})`,
+      });
+      cashLedgerId = ledgerEntry.id;
+    }
+
+    this.updateStaffPayment(id, {
+      status: "Ödendi",
+      paymentDate: new Date().toISOString().slice(0, 10),
+      cashLedgerId,
+    });
+  }
+
+  public deleteStaffPayment(id: string, revertCash = true): void {
+    const existing = this.staffPayments.find((p) => p.id === id);
+    this.staffPayments = this.staffPayments.filter((p) => p.id !== id);
+    this.notifyStaffPayments();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Personel ödemesi silme (${id})`,
+        deleteDoc(doc(db, COLLECTIONS.STAFF_PAYMENTS, id))
+      );
+    }
+    if (revertCash && existing?.cashLedgerId) {
+      this.deleteCashLedgerEntry(existing.cashLedgerId);
+    }
+  }
+
+  public subscribeStaffPayments(callback: (items: StaffPaymentItem[]) => void): () => void {
+    this.staffPaymentListeners.add(callback);
+    callback(this.getStaffPayments());
+    return () => this.staffPaymentListeners.delete(callback);
+  }
+
+  private notifyStaffPayments(persistLocal = true): void {
+    const current = this.getStaffPayments();
+    if (persistLocal) {
+      this.saveLocalKey("staff_payments", current);
+    }
+    this.staffPaymentListeners.forEach((cb) => cb(current));
+  }
+
+  // --- Apartment Elevators & Monthly Maintenance Logs Operations ---
+  public getApartments(): ApartmentElevatorRecord[] {
+    if (this.isStaffSessionLockedOut()) return [];
+    return [...this.apartments];
+  }
+
+  public addApartment(
+    item: Omit<ApartmentElevatorRecord, "id" | "createdAt" | "updatedAt" | "elevatorCode"> & {
+      elevatorCode?: string;
+    }
+  ): ApartmentElevatorRecord {
+    const now = Date.now();
+    const id = `APT-${now.toString().slice(-6)}`;
+    const elevatorCode = item.elevatorCode?.trim() || `STL-${now.toString().slice(-5)}`;
+    const created: ApartmentElevatorRecord = {
+      tenantId: TENANT_ID,
+      createdByUid: this.sessionUid || undefined,
+      ...item,
+      id,
+      elevatorCode,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.apartments = [created, ...this.apartments];
+    this.notifyApartments();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Apartman asansör kaydı (${created.id})`,
+        setDoc(doc(db, COLLECTIONS.APARTMENTS, created.id), stripUndefined(created))
+      );
+    }
+    this.logAuditEvent(
+      "INVOICE_ISSUE",
+      created.id,
+      `Apartman asansör sicili açıldı: ${created.buildingName} ${created.blockName || ""} (${created.elevatorCode})`
+    );
+    return created;
+  }
+
+  public updateApartment(id: string, fields: Partial<ApartmentElevatorRecord>): void {
+    const updatedAt = Date.now();
+    this.apartments = this.apartments.map((a) =>
+      a.id === id ? { ...a, ...fields, updatedAt } : a
+    );
+    this.notifyApartments();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Apartman sicil güncelleme (${id})`,
+        updateDoc(doc(db, COLLECTIONS.APARTMENTS, id), stripUndefined({ ...fields, updatedAt }))
+      );
+    }
+  }
+
+  public deleteApartment(id: string): void {
+    this.apartments = this.apartments.filter((a) => a.id !== id);
+    this.maintenanceLogs = this.maintenanceLogs.filter((l) => l.apartmentId !== id);
+    this.notifyApartments();
+    this.notifyMaintenanceLogs();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Apartman kaydı silme (${id})`,
+        deleteDoc(doc(db, COLLECTIONS.APARTMENTS, id))
+      );
+    }
+  }
+
+  public subscribeApartments(callback: (items: ApartmentElevatorRecord[]) => void): () => void {
+    this.apartmentListeners.add(callback);
+    callback(this.getApartments());
+    return () => this.apartmentListeners.delete(callback);
+  }
+
+  private notifyApartments(persistLocal = true): void {
+    const current = this.getApartments();
+    if (persistLocal) {
+      this.saveLocalKey("apartments", current);
+    }
+    this.apartmentListeners.forEach((cb) => cb(current));
+  }
+
+  public getMaintenanceLogs(): MaintenanceLogItem[] {
+    if (this.isStaffSessionLockedOut()) return [];
+    return [...this.maintenanceLogs];
+  }
+
+  public addMaintenanceLog(
+    item: Omit<MaintenanceLogItem, "id" | "createdAt">,
+    options?: { recordCashCollection?: boolean }
+  ): MaintenanceLogItem {
+    const now = Date.now();
+    const id = `BKM-${now.toString().slice(-6)}`;
+    const created: MaintenanceLogItem = {
+      tenantId: TENANT_ID,
+      createdByUid: this.sessionUid || undefined,
+      ...item,
+      id,
+      createdAt: now,
+    };
+    this.maintenanceLogs = [created, ...this.maintenanceLogs];
+    this.notifyMaintenanceLogs();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Bakım tutanağı (${created.id})`,
+        setDoc(doc(db, COLLECTIONS.MAINTENANCE_LOGS, created.id), stripUndefined(created))
+      );
+    }
+
+    // Update apartment's latest service date, next due date, and tag status
+    if (created.apartmentId) {
+      const nextDue =
+        created.nextDueDate ||
+        (() => {
+          const d = new Date(created.serviceDate || Date.now());
+          d.setMonth(d.getMonth() + 1);
+          return d.toISOString().slice(0, 10);
+        })();
+      this.updateApartment(created.apartmentId, {
+        lastMaintenanceDate: created.serviceDate,
+        nextMaintenanceDate: nextDue,
+        labelStatus: created.labelAtService,
+        assignedTechnician: created.technicianName,
+      });
+    }
+
+    // Optional automatic CashLedger collection when maintenance fee is collected on site
+    if (
+      (options?.recordCashCollection || created.paymentCollected) &&
+      (created.totalServiceFee || 0) > 0 &&
+      this.canRoleFinance(this.activeRole)
+    ) {
+      this.addCashLedgerEntry({
+        type: "in",
+        accountName: created.paymentAccount || "Saha Servis Kasası",
+        category: "Bakım Sözleşmesi Tahsilatı",
+        counterparty: `${created.buildingName}${created.blockName ? ` (${created.blockName})` : ""}`,
+        amount: created.totalServiceFee,
+        referenceNo: created.id,
+        description: `${created.periodMonth} ${created.maintenanceType} tahsilatı — ${created.actionsPerformed.slice(0, 80)}`,
+      });
+    }
+
+    return created;
+  }
+
+  public deleteMaintenanceLog(id: string): void {
+    this.maintenanceLogs = this.maintenanceLogs.filter((l) => l.id !== id);
+    this.notifyMaintenanceLogs();
+
+    if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
+      this.persistWrite(
+        `Bakım kaydı silme (${id})`,
+        deleteDoc(doc(db, COLLECTIONS.MAINTENANCE_LOGS, id))
+      );
+    }
+  }
+
+  public subscribeMaintenanceLogs(callback: (items: MaintenanceLogItem[]) => void): () => void {
+    this.maintenanceLogListeners.add(callback);
+    callback(this.getMaintenanceLogs());
+    return () => this.maintenanceLogListeners.delete(callback);
+  }
+
+  private notifyMaintenanceLogs(persistLocal = true): void {
+    const current = this.getMaintenanceLogs();
+    if (persistLocal) {
+      this.saveLocalKey("maintenance_logs", current);
+    }
+    this.maintenanceLogListeners.forEach((cb) => cb(current));
+  }
+
   public purgeAllTransactionalData(): void {
     const existingQuotes = [...this.quotes];
+    const leadIdSet = new Set(this.publicLeadIds);
     const msgIds = this.messages.map((m) => m.id);
     const custIds = this.customers.map((c) => c.id);
     const oppIds = this.opportunities.map((o) => o.id);
@@ -2625,6 +3071,9 @@ class ActiveDataStore {
     const qualIds = this.qualityInspections.map((q) => q.id);
     const chkIds = this.checks.map((c) => c.id);
     const cashIds = this.cashLedger.map((c) => c.id);
+    const payIds = this.staffPayments.map((s) => s.id);
+    const aptIds = this.apartments.map((a) => a.id);
+    const bkmIds = this.maintenanceLogs.map((l) => l.id);
 
     this.quotes = [];
     this.productionOrders = [];
@@ -2640,6 +3089,9 @@ class ActiveDataStore {
     this.qualityInspections = [];
     this.checks = [];
     this.cashLedger = [];
+    this.staffPayments = [];
+    this.apartments = [];
+    this.maintenanceLogs = [];
 
     this.notifyQuotes();
     this.notifyMessages();
@@ -2651,7 +3103,22 @@ class ActiveDataStore {
     this.notifyQuality();
     this.notifyChecks();
     this.notifyCashLedger();
+    this.notifyStaffPayments();
+    this.notifyApartments();
+    this.notifyMaintenanceLogs();
     this.cleanupLegacyFakeCache();
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        [
+          "stilasansor_geo_visibility_log_v1",
+          "stilasansor_competitor_research_v1",
+          "stilasansor_cro_funnel_v1",
+          "stilasansor_visitor_telemetry_v2",
+        ].forEach((k) => window.localStorage.removeItem(k));
+      }
+    } catch {
+      // ignore storage cleanup errors
+    }
 
     if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
       existingQuotes.forEach((q) => {
@@ -2671,7 +3138,7 @@ class ActiveDataStore {
         }
       });
       msgIds.forEach((id) => {
-        const colName = this.publicLeadIds.has(id) ? COLLECTIONS.PUBLIC_LEADS : COLLECTIONS.MESSAGES;
+        const colName = leadIdSet.has(id) ? COLLECTIONS.PUBLIC_LEADS : COLLECTIONS.MESSAGES;
         this.persistWrite(`Toplu temizlik mesaj (${id})`, deleteDoc(doc(db, colName, id)));
       });
       custIds.forEach((id) =>
@@ -2698,6 +3165,24 @@ class ActiveDataStore {
       cashIds.forEach((id) =>
         this.persistWrite(`Toplu temizlik kasa (${id})`, deleteDoc(doc(db, COLLECTIONS.CASH_LEDGER, id)))
       );
+      payIds.forEach((id) =>
+        this.persistWrite(
+          `Toplu temizlik personel ödeme (${id})`,
+          deleteDoc(doc(db, COLLECTIONS.STAFF_PAYMENTS, id))
+        )
+      );
+      aptIds.forEach((id) =>
+        this.persistWrite(
+          `Toplu temizlik apartman (${id})`,
+          deleteDoc(doc(db, COLLECTIONS.APARTMENTS, id))
+        )
+      );
+      bkmIds.forEach((id) =>
+        this.persistWrite(
+          `Toplu temizlik bakım (${id})`,
+          deleteDoc(doc(db, COLLECTIONS.MAINTENANCE_LOGS, id))
+        )
+      );
     }
   }
 }
@@ -2721,6 +3206,40 @@ export const addAdminCashLedgerEntry = (item: Omit<CashLedgerItem, "id" | "creat
 export const deleteAdminCashLedgerEntry = (id: string) => liveStore.deleteCashLedgerEntry(id);
 export const subscribeAdminCashLedger = (cb: (items: CashLedgerItem[]) => void) =>
   liveStore.subscribeCashLedger(cb);
+
+export const getAdminStaffPayments = () => liveStore.getStaffPayments();
+export const addAdminStaffPayment = (
+  item: Omit<StaffPaymentItem, "id" | "createdAt" | "cashLedgerId">,
+  options?: { deductFromCash?: boolean }
+) => liveStore.addStaffPayment(item, options);
+export const updateAdminStaffPayment = (id: string, fields: Partial<StaffPaymentItem>) =>
+  liveStore.updateStaffPayment(id, fields);
+export const payAdminStaffPayment = (id: string) => liveStore.payStaffPayment(id);
+export const deleteAdminStaffPayment = (id: string, revertCash = true) =>
+  liveStore.deleteStaffPayment(id, revertCash);
+export const subscribeAdminStaffPayments = (cb: (items: StaffPaymentItem[]) => void) =>
+  liveStore.subscribeStaffPayments(cb);
+
+export const getAdminApartments = () => liveStore.getApartments();
+export const addAdminApartment = (
+  item: Omit<ApartmentElevatorRecord, "id" | "createdAt" | "updatedAt" | "elevatorCode"> & {
+    elevatorCode?: string;
+  }
+) => liveStore.addApartment(item);
+export const updateAdminApartment = (id: string, fields: Partial<ApartmentElevatorRecord>) =>
+  liveStore.updateApartment(id, fields);
+export const deleteAdminApartment = (id: string) => liveStore.deleteApartment(id);
+export const subscribeAdminApartments = (cb: (items: ApartmentElevatorRecord[]) => void) =>
+  liveStore.subscribeApartments(cb);
+
+export const getAdminMaintenanceLogs = () => liveStore.getMaintenanceLogs();
+export const addAdminMaintenanceLog = (
+  item: Omit<MaintenanceLogItem, "id" | "createdAt">,
+  options?: { recordCashCollection?: boolean }
+) => liveStore.addMaintenanceLog(item, options);
+export const deleteAdminMaintenanceLog = (id: string) => liveStore.deleteMaintenanceLog(id);
+export const subscribeAdminMaintenanceLogs = (cb: (items: MaintenanceLogItem[]) => void) =>
+  liveStore.subscribeMaintenanceLogs(cb);
 
 export const getAdminQuotes = () => liveStore.getQuotes();
 export const addAdminQuote = (q: Omit<QuoteItem, "id" | "date"> & { id?: string }) =>
@@ -2790,6 +3309,7 @@ export const getAdminInventory = () => liveStore.getInventory();
 export const updateAdminInventory = (id: string, fields: Partial<InventoryItem>, reason?: string) =>
   liveStore.updateInventoryItem(id, fields, reason);
 export const addAdminInventory = (item: Omit<InventoryItem, "id">) => liveStore.addInventoryItem(item);
+export const deleteAdminInventory = (id: string) => liveStore.deleteInventoryItem(id);
 export const subscribeAdminInventory = (cb: (items: InventoryItem[]) => void) =>
   liveStore.subscribeInventory(cb);
 
@@ -2798,6 +3318,7 @@ export const addAdminPurchase = (po: Omit<PurchaseOrderItem, "id" | "createdAt" 
   liveStore.addPurchaseOrder(po);
 export const updateAdminPurchase = (id: string, fields: Partial<PurchaseOrderItem>) =>
   liveStore.updatePurchaseOrder(id, fields);
+export const deleteAdminPurchase = (id: string) => liveStore.deletePurchaseOrder(id);
 export const subscribeAdminPurchases = (cb: (items: PurchaseOrderItem[]) => void) =>
   liveStore.subscribePurchases(cb);
 

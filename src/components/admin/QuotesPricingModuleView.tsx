@@ -63,10 +63,10 @@ export function QuotesPricingModuleView({
 }: QuotesPricingModuleViewProps) {
   const [quotesViewMode, setQuotesViewMode] = useState<"table" | "kanban">("table");
   const [newGlassName, setNewGlassName] = useState("");
-  const [newGlassThickness, setNewGlassThickness] = useState("1.0 m/sn • TS EN 81-20");
-  const [newGlassPrice, setNewGlassPrice] = useState("125000");
+  const [newGlassThickness, setNewGlassThickness] = useState("");
+  const [newGlassPrice, setNewGlassPrice] = useState("");
   const [newServiceName, setNewServiceName] = useState("");
-  const [newServicePrice, setNewServicePrice] = useState("2250");
+  const [newServicePrice, setNewServicePrice] = useState("");
 
   const filteredQuotes = quotes.filter((q) => {
     if (statusFilter !== "all" && q.status !== statusFilter) return false;
@@ -196,7 +196,7 @@ export function QuotesPricingModuleView({
                         <td className="py-3.5 px-4">
                           <div className="font-bold text-slate-200">{q.glassType}</div>
                           <div className="text-xs text-slate-400">
-                            {q.dimensions} (<strong>{q.totalArea} m²</strong>)
+                            {q.dimensions}
                           </div>
                         </td>
                         <td className="py-3.5 px-4 font-mono">
@@ -317,7 +317,7 @@ export function QuotesPricingModuleView({
                           {q.customerName}
                         </div>
                         <div className="text-xs text-slate-400 truncate">
-                          {q.glassType} ({q.totalArea} m²)
+                          {q.glassType} • {q.dimensions}
                         </div>
                         <div className="font-mono font-black text-emerald-400 pt-0.5">
                           ₺{(q.estimatedPrice || 0).toLocaleString("tr-TR")}
@@ -336,7 +336,7 @@ export function QuotesPricingModuleView({
             <div>
               <h4 className="text-sm font-extrabold text-white flex items-center gap-2">
                 <Percent className="h-4 w-4 text-sky-400" />
-                Toplu m² Birim Fiyat Güncelleme
+                Toplu Birim Fiyat Güncelleme
               </h4>
               <p className="text-xs text-slate-400">
                 Buradaki birim fiyatlar hem yeni teklif ekranında hem de sitedeki hesaplama aracında kullanılır.
@@ -385,21 +385,21 @@ export function QuotesPricingModuleView({
             >
               <input
                 type="text"
-                placeholder="Yeni Seri / Cam Kalemi Adı *"
+                placeholder="Yeni Asansör Sistemi / Hizmet Adı *"
                 value={newGlassName}
                 onChange={(e) => setNewGlassName(e.target.value)}
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white sm:col-span-2"
               />
               <input
                 type="text"
-                placeholder="Kalınlık (Örn: 4+16+4 mm)"
+                placeholder="Teknik Özellik (Örn: 1.0 m/sn • EN 81-20)"
                 value={newGlassThickness}
                 onChange={(e) => setNewGlassThickness(e.target.value)}
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono"
               />
               <input
                 type="number"
-                placeholder="m² Fiyatı (₺)"
+                placeholder="Birim Fiyat (₺)"
                 value={newGlassPrice}
                 onChange={(e) => setNewGlassPrice(e.target.value)}
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono"

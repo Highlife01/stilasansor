@@ -6,6 +6,9 @@ import type {
   InventoryItem,
   CheckInstrumentItem,
   CashLedgerItem,
+  StaffPaymentItem,
+  ApartmentElevatorRecord,
+  MaintenanceLogItem,
 } from "./erpTypes";
 
 export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
@@ -19,15 +22,16 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
       "control_center",
       "mail",
       "quotes",
+      "maintenance",
+      "finance",
+      "inventory",
       "seo_geo",
       "governance",
       "crm",
       "orders",
       "production",
-      "inventory",
       "quality",
       "shipment",
-      "finance",
       "reports",
     ],
     permissions: {
@@ -47,7 +51,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
     description: "CRM, keşif fırsatları, iskonto onayı, montaj/revizyon sözleşmeleri ve raporlar.",
     maxDiscountPct: 25,
-    allowedModules: ["control_center", "crm", "quotes", "orders", "shipment", "finance", "reports", "seo_geo"],
+    allowedModules: ["control_center", "crm", "quotes", "maintenance", "orders", "shipment", "finance", "reports", "seo_geo"],
     permissions: {
       canEditPrices: true,
       canApproveDiscount: true,
@@ -66,7 +70,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     description:
       "Site/bina yöneticileri, keşif, teklif ve sözleşme takibi; %10 üzeri iskonto onaya düşer.",
     maxDiscountPct: 10,
-    allowedModules: ["control_center", "crm", "quotes", "orders", "shipment"],
+    allowedModules: ["control_center", "crm", "quotes", "maintenance", "orders", "shipment"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -86,6 +90,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     maxDiscountPct: 0,
     allowedModules: [
       "control_center",
+      "maintenance",
       "orders",
       "production",
       "inventory",
@@ -110,7 +115,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-orange-500/15 text-orange-400 border-orange-500/30",
     description: "Atanmış saha montaj, revizyon, arıza ve periyodik bakım iş emirleri.",
     maxDiscountPct: 0,
-    allowedModules: ["production", "quality"],
+    allowedModules: ["maintenance", "production", "quality"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -128,7 +133,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-rose-500/15 text-rose-400 border-rose-500/30",
     description: "Kuyu ön kontrol, A-tipi periyodik muayene öncesi güvenlik doğrulama ve yeşil etiket kontrolü.",
     maxDiscountPct: 0,
-    allowedModules: ["control_center", "production", "quality", "shipment", "reports"],
+    allowedModules: ["control_center", "maintenance", "production", "quality", "shipment", "reports"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -165,7 +170,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-teal-500/15 text-teal-400 border-teal-500/30",
     description: "Site/apartman bakım aidatı faturalama, hak ediş, kasa/banka ve mutabakat.",
     maxDiscountPct: 15,
-    allowedModules: ["control_center", "orders", "finance", "reports"],
+    allowedModules: ["control_center", "maintenance", "orders", "finance", "reports"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -268,6 +273,24 @@ export const INITIAL_SERVICES: FactoryServiceItem[] = [
 export const INITIAL_INVENTORY: InventoryItem[] = [];
 export const INITIAL_CHECKS: CheckInstrumentItem[] = [];
 export const INITIAL_CASH_LEDGER: CashLedgerItem[] = [];
+export const INITIAL_STAFF_PAYMENTS: StaffPaymentItem[] = [];
+export const INITIAL_APARTMENTS: ApartmentElevatorRecord[] = [];
+export const INITIAL_MAINTENANCE_LOGS: MaintenanceLogItem[] = [];
+
+export const DEFAULT_MAINTENANCE_CHECKLIST_ITEMS = [
+  { key: "makine_motor", label: "Makine Dairesi & Motor Kontrolü" },
+  { key: "fren_sistemi", label: "Fren Balata & Elektromanyetik Fren Ayarı" },
+  { key: "halat_baglanti", label: "Çelik Halatlar, Kasnak & Denge Zinciri" },
+  { key: "hiz_regulatoru", label: "Hız Regülatörü & Paraşüt Tertibatı" },
+  { key: "kumanda_panosu", label: "Kumanda Panosu, VVVF Sürücü & Faz Koruma" },
+  { key: "kabin_kapisi", label: "Otomatik Kabin Kapısı & Fotosel / Işık Perdesi" },
+  { key: "kat_kapilari", label: "Kat Kapıları, Lirpomp & Emniyet Kilit Kontağı" },
+  { key: "kuyu_dibi", label: "Kuyu Dibi, Tamponlar & Revizyon Stop Anahtarı" },
+  { key: "ray_yaglama", label: "Klavuz Raylar, Patenler & Kabin Yağdanlıkları" },
+  { key: "alarm_ups", label: "Acil Kurtarma (UPS/ARD), Diafon & Alarm Butonu" },
+  { key: "aydinlatma_buton", label: "Kabin Aydınlatma, Fan & Kat/Kabin Butonları" },
+  { key: "genel_seyir", label: "Kat Seviyeleme (Hizalama) & Genel Konfor Testi" },
+] as const;
 
 export const LEGACY_MOCK_IDS = new Set([
   "CEK-AL-202601",

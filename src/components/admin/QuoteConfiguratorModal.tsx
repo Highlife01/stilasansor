@@ -38,13 +38,21 @@ interface QuoteConfiguratorModalProps {
   onClose: () => void;
 }
 
-const QUICK_SIZE_PRESETS = [
-  { label: "Salon Pencere (150x150 cm)", w: 1500, h: 1500, qty: 2 },
-  { label: "Oda Pencere (120x140 cm)", w: 1200, h: 1400, qty: 3 },
-  { label: "Balkon Kapısı (80x210 cm)", w: 800, h: 2100, qty: 1 },
-  { label: "Sürme / Fransız (180x220 cm)", w: 1800, h: 2200, qty: 1 },
-  { label: "Banyo Vasistas (60x60 cm)", w: 600, h: 600, qty: 1 },
+/** Hazır asansör kalemleri: kuyu ölçüsü (mm), adet ve ek durak sayısı. */
+const QUICK_ELEVATOR_PRESETS = [
+  { label: "Apartman 8 Kişilik (5 Durak)", w: 1600, h: 1700, qty: 1, extraStops: 1 },
+  { label: "Site Bloğu 13 Kişilik (8 Durak)", w: 1900, h: 2100, qty: 1, extraStops: 4 },
+  { label: "Villa / Engelli (3 Durak)", w: 1300, h: 1400, qty: 1, extraStops: 0 },
+  { label: "Yük Asansörü (1000 kg)", w: 2000, h: 2400, qty: 1, extraStops: 0 },
+  { label: "2'li Blok Takımı (8 Kişilik)", w: 1600, h: 1700, qty: 2, extraStops: 0 },
 ];
+
+/** Fiyat hesabı sabitleri (TL). */
+const EXTRA_STOP_PRICE = 18000; // her ek durak için kapı + kablolama + kuyu işçiliği
+const UPS_RESCUE_PRICE = 12000; // UPS kat kurtarma (adet başına)
+const TELESCOPIC_DOOR_PRICE = 15000; // otomatik teleskopik kapı (adet başına)
+const INSTALL_RATE = 0.08; // Montaj dahil
+const PROJECT_INSTALL_RATE = 0.14; // Proje + montaj dahil
 
 export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
   isOpen,
@@ -101,9 +109,9 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
             heightMm: 1600,
             qty: Math.max(1, Math.round(editingQuote.totalArea || 1)),
             m2: editingQuote.totalArea || 1,
-            edgeWork: "Otomatik Teleskopik",
+            edgeWork: "Standart",
             holesCount: 0,
-            tempered: true,
+            tempered: false,
             laminatedOrIgu: "MRL VVVF",
             wastePct: 0,
             unitPrice: prices[0]?.m2Price || 125000,
@@ -147,15 +155,27 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
 
   if (!isOpen) return null;
 
+  /**
+   * Asansör kalemi fiyatı:
+   *  - qty            → adet
+   *  - unitPrice      → seçilen sistem/hizmet birim fiyatı
+   *  - holesCount     → ek durak sayısı (adet başına)
+   *  - edgeWork       → hizmet kapsamı (montaj / proje / teleskopik kapı)
+   *  - tempered       → UPS kat kurtarma opsiyonu
+   *  - widthMm/heightMm → kuyu ölçüsü (bilgi amaçlı, fiyatı etkilemez)
+   *  - m2             → toplam adet (eski alan adı korunuyor; veri uyumluluğu için)
+   */
   const recalcLine = (l: QuoteLineItem): QuoteLineItem => {
-    const rawM2 = Math.max(0.25, (l.widthMm / 1000) * (l.heightMm / 1000) * l.qty);
-    const m2 = Number(rawM2.toFixed(2));
-    const wasteFactor = 1 + (l.wastePct || 0) / 100;
-    const edgeAdd = l.edgeWork !== "Yok" ? 120 * l.qty : 0;
-    const holesAdd = (l.holesCount || 0) * 50;
-    const temperAdd = l.tempered ? 220 * m2 : 0;
-    const lineTotal = Math.round(m2 * wasteFactor * l.unitPrice + edgeAdd + holesAdd + temperAdd);
-    return { ...l, m2, lineTotal };
+    const qty = Math.max(1, Math.round(l.qty || 1));
+    const base = l.unitPrice * qty;
+    const stopsAdd = Math.max(0, l.holesCount || 0) * EXTRA_STOP_PRICE * qty;
+    const upsAdd = l.tempered ? UPS_RESCUE_PRICE * qty : 0;
+    let scopeAdd = 0;
+    if (l.edgeWork === "Montaj Dahil") scopeAdd = base * INSTALL_RATE;
+    else if (l.edgeWork === "Proje + Montaj") scopeAdd = base * PROJECT_INSTALL_RATE;
+    else if (l.edgeWork === "Otomatik Teleskopik") scopeAdd = TELESCOPIC_DOOR_PRICE * qty;
+    const lineTotal = Math.round(base + stopsAdd + upsAdd + scopeAdd);
+    return { ...l, qty, m2: qty, wastePct: 0, lineTotal };
   };
 
   const handleUpdateLine = (id: string, patch: Partial<QuoteLineItem>) => {
@@ -175,18 +195,18 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
     );
   };
 
-  const handleAddLine = (preset?: { w: number; h: number; qty: number }) => {
+  const handleAddLine = (preset?: { w: number; h: number; qty: number; extraStops?: number }) => {
     const p0 = prices[0];
     const newLine: QuoteLineItem = recalcLine({
       id: `line-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
       glassType: p0?.name || "İnsan (Yolcu) Asansörü — MRL Dişlisiz (8 Kişi / 630 kg)",
       thickness: p0?.thickness || "1.0 m/sn • EN 81-20",
-      widthMm: preset?.w || 1200,
-      heightMm: preset?.h || 1400,
-      qty: preset?.qty || 2,
-      m2: 3.36,
-      edgeWork: "Otomatik Teleskopik",
-      holesCount: 0,
+      widthMm: preset?.w || 1600,
+      heightMm: preset?.h || 1700,
+      qty: preset?.qty || 1,
+      m2: preset?.qty || 1,
+      edgeWork: "Standart",
+      holesCount: preset?.extraStops || 0,
       tempered: false,
       laminatedOrIgu: "MRL VVVF",
       wastePct: 0,
@@ -196,6 +216,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
     setLines((prev) => [...prev, newLine]);
   };
 
+  // m2 alanı artık toplam adet bilgisini taşır (eski veri uyumluluğu için ad korunuyor)
   const totalAreaM2 = Number(lines.reduce((acc, l) => acc + l.m2, 0).toFixed(2));
   const subTotal = lines.reduce((acc, l) => acc + l.lineTotal, 0);
   const discPct = Math.max(0, Math.min(60, Number(discountRate) || 0));
@@ -212,7 +233,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
     }
 
     const summaryDims = lines
-      .map((l) => `${l.widthMm}x${l.heightMm}mm (${l.qty} Ad)`)
+      .map((l) => `Kuyu ${l.widthMm}x${l.heightMm}mm (${l.qty} Ad${l.holesCount ? `, +${l.holesCount} ek durak` : ""})`)
       .join(", ");
 
     const paidVal =
@@ -270,7 +291,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
         city,
         siteName: siteName.trim() || `${city} Projesi`,
         glassType: lines[0]?.glassType || "Stil Asansör MRL / Bakım Teklifi",
-        thickness: lines[0]?.thickness || "4+16+4 mm",
+        thickness: lines[0]?.thickness || "Standart",
         dimensions: summaryDims,
         totalArea: totalAreaM2,
         estimatedPrice: netFinalTotal,
@@ -399,7 +420,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 className="text-xs font-extrabold uppercase tracking-wide text-sky-400">
-                2. Adım — Ölçü ve Ürün Kalemleri ({lines.length} Kalem • Toplam {totalAreaM2} m²)
+                2. Adım — Asansör / Hizmet Kalemleri ({lines.length} Kalem • Toplam {totalAreaM2} Adet)
               </h4>
             </div>
             <Button
@@ -409,17 +430,17 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
               className="h-9 bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs rounded-xl px-4"
             >
               <Plus className="h-4 w-4 mr-1" />
-              Boş Ölçü Satırı Ekle
+              Boş Kalem Ekle
             </Button>
           </div>
 
-          {/* Quick Size Presets */}
+          {/* Hazır asansör kalemleri */}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-bold text-slate-400 flex items-center gap-1 mr-1">
               <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-              Hazır Ölçü Ekle:
+              Hazır Kalem Ekle:
             </span>
-            {QUICK_SIZE_PRESETS.map((preset) => (
+            {QUICK_ELEVATOR_PRESETS.map((preset) => (
               <button
                 key={preset.label}
                 type="button"
@@ -439,7 +460,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
               >
                 <div className="col-span-2 lg:col-span-3">
                   <label className="text-xs font-bold text-slate-300 block mb-1">
-                    {idx + 1}. Marka / Seri / Cam Seçimi
+                    {idx + 1}. Asansör Sistemi / Hizmet Seçimi
                   </label>
                   <select
                     value={line.glassType}
@@ -448,14 +469,14 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
                   >
                     {prices.map((p) => (
                       <option key={p.id} value={p.name}>
-                        {p.name} — ₺{p.m2Price}/m²
+                        {p.name} — ₺{p.m2Price.toLocaleString("tr-TR")}
                       </option>
                     ))}
                   </select>
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">En (mm)</label>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Kuyu Eni (mm)</label>
                   <input
                     type="number"
                     value={line.widthMm}
@@ -467,7 +488,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Boy (mm)</label>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Kuyu Derinliği (mm)</label>
                   <input
                     type="number"
                     value={line.heightMm}
@@ -491,7 +512,20 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Kenar İşlem</label>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Ek Durak (adet)</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={line.holesCount}
+                    onChange={(e) =>
+                      handleUpdateLine(line.id, { holesCount: Math.max(0, Number(e.target.value)) })
+                    }
+                    className="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-sm font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Hizmet Kapsamı</label>
                   <select
                     value={line.edgeWork}
                     onChange={(e) =>
@@ -501,15 +535,15 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
                     }
                     className="w-full px-2 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-bold"
                   >
-                    <option value="Rodaj">Rodajlı</option>
-                    <option value="Bizote">Bizoteli</option>
-                    <option value="Zımpara">Zımpara</option>
-                    <option value="Yok">Standart</option>
+                    <option value="Standart">Standart</option>
+                    <option value="Montaj Dahil">Montaj Dahil (+%8)</option>
+                    <option value="Proje + Montaj">Proje + Montaj (+%14)</option>
+                    <option value="Otomatik Teleskopik">Teleskopik Kapı (+₺15.000/ad)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Temperli Cam</label>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">UPS Kat Kurtarma</label>
                   <label className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer text-xs font-bold text-amber-400">
                     <input
                       type="checkbox"
@@ -524,7 +558,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
                 <div className="col-span-2 flex items-center justify-between gap-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5">
                   <div>
                     <div className="text-[11px] font-bold text-slate-400">
-                      {line.m2} m² (+%{line.wastePct} fire)
+                      {line.qty} adet × ₺{line.unitPrice.toLocaleString("tr-TR")}
                     </div>
                     <div className="font-mono text-base font-black text-emerald-400">
                       ₺{line.lineTotal.toLocaleString("tr-TR")}
@@ -601,7 +635,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
             </div>
             <div className="flex flex-col justify-center bg-sky-500/15 border-2 border-sky-500/40 rounded-xl p-3 text-right">
               <span className="text-[11px] text-sky-400 uppercase font-extrabold">
-                Net Teklif Toplamı ({totalAreaM2} m²)
+                Net Teklif Toplamı ({totalAreaM2} Adet)
               </span>
               <span className="text-2xl font-black text-white font-mono">
                 ₺{netFinalTotal.toLocaleString("tr-TR")}
@@ -652,7 +686,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
                       <span className="text-slate-200 font-semibold">{rev.reason}</span>
                     </div>
                     <div className="font-mono">
-                      <span className="text-slate-400">{rev.previousArea} m²</span> •{" "}
+                      <span className="text-slate-400">{rev.previousArea} adet</span> •{" "}
                       <span className="text-emerald-400 font-bold">
                         Önceki Tutar: ₺{rev.previousTotal.toLocaleString("tr-TR")}
                       </span>

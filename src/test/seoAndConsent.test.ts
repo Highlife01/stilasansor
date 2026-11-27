@@ -74,6 +74,8 @@ describe("2. Search Engine Verification & Hreflang", () => {
     expect(indexContent).toContain('hreflang="ar" href="https://www.stilasansor.com.tr/?lang=ar"');
     expect(indexContent).toContain("stilasansor.web.app");
     expect(indexContent).toContain("stilasansor.firebaseapp.com");
+    expect(indexContent).toContain('"https://www.stilasansor.com.tr"');
+    expect(indexContent).toContain("window.location.replace(");
     expect(indexContent).not.toContain('hreflang="de"');
     expect(indexContent).not.toContain('hreflang="ru"');
     expect(indexContent).not.toMatch(/acarpen|firatpen|pimapen|winsa/i);

@@ -133,8 +133,8 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                     </span>
                   </div>
                   <p className="text-xs text-rose-200/80 mt-1">
-                    Uygunsuzluk Nedeni: {hq.qualityHoldReason || "Optik / Ölçü Tolerans Sapması"} •{" "}
-                    {hq.glassType} ({hq.totalArea} m²)
+                    Uygunsuzluk Nedeni: {hq.qualityHoldReason || "Ölçü / Kaynak Tolerans Sapması"} •{" "}
+                    {hq.glassType} ({hq.totalArea} adet)
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -164,7 +164,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
         className="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-4 text-xs"
       >
         <h4 className="text-sm font-bold text-white">
-          Yeni Kalite Kontrol & TS EN 12608 / EN 1279 Muayene Kaydı
+          Yeni Kalite Kontrol & TS EN 81-20 / EN 81-50 Muayene Kaydı
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <select
@@ -177,7 +177,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
               .filter((q) => q.status !== "cancelled")
               .map((q) => (
                 <option key={q.id} value={q.id}>
-                  {q.id} — {q.customerName} ({q.totalArea} m²)
+                  {q.id} — {q.customerName} ({q.totalArea} adet)
                 </option>
               ))}
           </select>
@@ -227,7 +227,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                 checked={form.dimensionToleranceOk}
                 onChange={(e) => setForm({ ...form, dimensionToleranceOk: e.target.checked })}
               />
-              <span>±0.1mm Ölçü & Gönye Toleransı</span>
+              <span>Ölçü & Gönye Toleransı (Şaft / Kabin)</span>
             </label>
             <label className="flex items-center gap-1.5 cursor-pointer">
               <input
@@ -235,7 +235,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                 checked={form.opticalSurfaceOk}
                 onChange={(e) => setForm({ ...form, opticalSurfaceOk: e.target.checked })}
               />
-              <span>Yüzey & Optik Leke Kontrolü</span>
+              <span>Kabin Yüzey & Kaplama Kontrolü</span>
             </label>
             <label className="flex items-center gap-1.5 cursor-pointer">
               <input
@@ -243,7 +243,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                 checked={form.temperStressOk}
                 onChange={(e) => setForm({ ...form, temperStressOk: e.target.checked })}
               />
-              <span>TS EN 12608 Profil & Köşe Kaynak Mukavemeti</span>
+              <span>Taşıyıcı Şasi & Kaynak Mukavemeti</span>
             </label>
             <label className="flex items-center gap-1.5 cursor-pointer">
               <input
@@ -251,7 +251,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                 checked={form.sealantArgonOk}
                 onChange={(e) => setForm({ ...form, sealantArgonOk: e.target.checked })}
               />
-              <span>EN 1279 Tiokol & %90+ Argon Testi</span>
+              <span>Halat, Fren & Emniyet Tertibatı Testi</span>
             </label>
           </div>
           <Button
@@ -297,9 +297,9 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                     </td>
                     <td className="py-3.5 px-4 text-slate-300">{qi.inspectionType}</td>
                     <td className="py-3.5 px-4 text-[11px] text-slate-300">
-                      Ölçü:{qi.dimensionToleranceOk ? "✓" : "✗"} • Optik:
+                      Ölçü:{qi.dimensionToleranceOk ? "✓" : "✗"} • Yüzey:
                       {qi.opticalSurfaceOk ? "✓" : "✗"} • Temper:{qi.temperStressOk ? "✓" : "✗"} •
-                      Argon:{qi.sealantArgonOk ? "✓" : "✗"}
+                      Emniyet:{qi.sealantArgonOk ? "✓" : "✗"}
                     </td>
                     <td className="py-3.5 px-4">
                       <span
@@ -428,7 +428,7 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-800 text-[10px] font-mono uppercase text-slate-400 bg-slate-950/60">
-                <th className="py-3.5 px-4">Sipariş & Sehpa</th>
+                <th className="py-3.5 px-4">Sipariş & Palet</th>
                 <th className="py-3.5 px-4">Müşteri / Teslim Yeri</th>
                 <th className="py-3.5 px-4">Araç Plakası & Sürücü</th>
                 <th className="py-3.5 px-4">Kalite & Sevk Durumu</th>
@@ -444,7 +444,7 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
                     <td className="py-3.5 px-4 font-mono">
                       <div className="font-bold text-sky-400">{q.id}</div>
                       <div className="text-[11px] text-slate-400">
-                        Sehpa: {q.rackNo || "SHP-01"} • {q.totalArea} m²
+                        Palet: {q.rackNo || "SHP-01"} • {q.totalArea} adet
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
@@ -568,7 +568,7 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
                 />
               </div>
               <div>
-                <label className="text-slate-400 block mb-1">Sevk Edilen Miktar (m²)</label>
+                <label className="text-slate-400 block mb-1">Sevk Edilen Miktar (adet)</label>
                 <input
                   type="number"
                   step="0.01"
@@ -578,7 +578,7 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
                 />
               </div>
               <div>
-                <label className="text-slate-400 block mb-1">Paket / Cam Adedi & Sehpa No</label>
+                <label className="text-slate-400 block mb-1">Paket / Koli Adedi & Palet No</label>
                 <div className="flex gap-2">
                   <input
                     type="number"

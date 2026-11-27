@@ -84,7 +84,7 @@ export default function CalendarInviteCard(props: { event: CalendarEventData }) 
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${(event.summary || 'davet').replace(/[^a-zA-Z0-9_\-]/g, '_')}.ics`;
+    link.download = `${(event.summary || 'davet').replace(/[^a-zA-Z0-9_-]/g, '_')}.ics`;
     document.body.appendChild(link);
     link.click();
     link.remove();

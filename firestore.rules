@@ -90,6 +90,10 @@ service cloud.firestore {
       return hasRole(['yonetici', 'finans', 'satis_yoneticisi', 'superadmin', 'super_admin', 'manager']);
     }
 
+    function canManageMaintenance() {
+      return hasRole(['yonetici', 'uretim_planlama', 'operator', 'kalite', 'satis_yoneticisi', 'satis', 'finans', 'superadmin', 'super_admin', 'manager']);
+    }
+
     function isAssignedOrOwnerless(data) {
       return hasRole(['yonetici', 'satis_yoneticisi', 'finans', 'superadmin', 'super_admin', 'manager', 'editor'])
         || !('assignedToUid' in data)
@@ -304,6 +308,26 @@ service cloud.firestore {
       allow list: if canManageFinance();
       allow get: if canManageFinance() && isSameTenant(resource.data);
       allow write: if canManageFinance() && incomingTenantValid();
+    }
+
+    match /stilasansor_staff_payments/{id} {
+      allow list: if canManageFinance();
+      allow get: if canManageFinance() && isSameTenant(resource.data);
+      allow write: if canManageFinance() && incomingTenantValid();
+    }
+
+    match /stilasansor_apartments/{id} {
+      allow list: if isAdminOrStaff();
+      allow get: if isAdminOrStaff() && isSameTenant(resource.data);
+      allow create, update: if canManageMaintenance() && incomingTenantValid();
+      allow delete: if isYonetici() || hasRole(['uretim_planlama']);
+    }
+
+    match /stilasansor_maintenance_logs/{id} {
+      allow list: if isAdminOrStaff();
+      allow get: if isAdminOrStaff() && isSameTenant(resource.data);
+      allow create, update: if canManageMaintenance() && incomingTenantValid();
+      allow delete: if isYonetici() || hasRole(['uretim_planlama']);
     }
 
     match /stilasansor_audit_logs/{id} {
