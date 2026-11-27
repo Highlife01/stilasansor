@@ -56,7 +56,15 @@ export interface QuoteLineItem {
   heightMm: number;
   qty: number;
   m2: number;
-  edgeWork: "Yok" | "Rodaj" | "Bizote" | "Zımpara" | "Montaj Dahil" | "Proje + Montaj";
+  edgeWork:
+    | "Yok"
+    | "Rodaj"
+    | "Bizote"
+    | "Zımpara"
+    | "Montaj Dahil"
+    | "Proje + Montaj"
+    | "Standart"
+    | "Otomatik Teleskopik";
   holesCount: number;
   tempered: boolean;
   laminatedOrIgu: string;
@@ -292,8 +300,10 @@ export interface ActivityItem {
     | "Telefon Görüşmesi"
     | "Toplantı"
     | "Kuyu Keşfi"
+    | "Saha Keşfi"
     | "Periyodik Bakım"
     | "WhatsApp Notu"
+    | "Takip Görevi"
     | "Arıza Müdahale";
   customerName: string;
   relatedId?: string;
@@ -354,15 +364,24 @@ export interface QualityInspectionItem {
   orderId: string;
   customerName: string;
   inspectionType:
+    | "Girdi Kalite (Mal Kabul)"
     | "Kuyu & Ray Ön Kontrol"
     | "Montaj Proses Kontrol"
-    | "EN 81-20/50 Final Muayene";
+    | "Proses Kontrol (İstasyon)"
+    | "EN 81-20/50 Final Muayene"
+    | "Final Kalite (Yeşil Etiket Ön Kontrol)"
+    | "Final Kalite (Sevk Öncesi)";
   stationName: string;
   dimensionToleranceOk: boolean;
   opticalSurfaceOk: boolean;
   temperStressOk: boolean;
   sealantArgonOk: boolean;
-  result: "Kabul" | "Karantina (Blokaj)" | "Şartlı Kabul" | "Revizyon Gerekli";
+  result:
+    | "Kabul"
+    | "Karantina (Blokaj)"
+    | "Şartlı Kabul"
+    | "Revizyon Gerekli"
+    | "Hurda / Yeniden İşleme";
   disposition?: "Bekliyor" | "Yeniden İşleme" | "Şartlı Kabul" | "Hurda" | "Müşteri Onayı" | "Serbest";
   defectReason?: string;
   inspector: string;
@@ -463,18 +482,25 @@ export interface CashLedgerItem {
   type: "in" | "out";
   accountName:
     | "Merkez Nakit Kasa"
+    | "Şantiye Nakit Kasa"
     | "Saha Servis Kasası"
     | "İş Bankası Ticari Hesap"
     | "Garanti BBVA POS / Ticari"
     | "Ziraat Bankası Kurumsal";
   category:
     | "Bakım Sözleşmesi Tahsilatı"
+    | "Bakım / Proje Tahsilatı"
+    | "Müşteri Sipariş Tahsilatı"
     | "Montaj / Revizyon Hak Edişi"
     | "Alınan Çek Tahsilatı"
     | "Kesilen Çek Ödemesi"
     | "Motor / Pano / Ekipman Alımı"
+    | "Motor / Kumanda Panosu / Ekipman Alımı"
     | "Saha Servis Araç & Yakıt Gideri"
+    | "Nakliye / Yakıt / Vinç Gideri"
     | "Personel / Teknisyen Ödemesi"
+    | "Personel / İşçilik Ödemesi"
+    | "Fabrika Genel Gider / Enerji"
     | "Diğer İşlem";
   counterparty: string;
   amount: number;
