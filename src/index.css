@@ -1025,19 +1025,19 @@
 }
 
 .stilasansor-intro-card-in {
-  animation: stilasansorIntroCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: stilasansorIntroCardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .stilasansor-intro-logo-in {
-  animation: stilasansorIntroLogoIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: stilasansorIntroLogoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .stilasansor-intro-beam {
-  animation: stilasansorIntroBeam 1.3s ease-in-out 0.25s forwards;
+  animation: stilasansorIntroBeam 2.2s ease-in-out 0.35s forwards;
 }
 
 .stilasansor-intro-progress {
-  animation: stilasansorIntroProgress 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: stilasansorIntroProgress 5.3s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

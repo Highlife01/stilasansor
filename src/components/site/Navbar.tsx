@@ -8,6 +8,7 @@ import {
   MapPin,
   ShieldCheck,
   MessageCircle,
+  Instagram,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
@@ -88,6 +89,17 @@ export const Navbar = () => {
             >
               <MessageCircle className="h-3.5 w-3.5" />
               <span>WhatsApp: 0532 208 04 83</span>
+            </a>
+            <span className="text-slate-700">|</span>
+            <a
+              href="https://www.instagram.com/stillasansorleri/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram: @stillasansorleri"
+              className="flex items-center gap-1.5 font-semibold text-pink-300 hover:text-pink-200 transition-colors"
+            >
+              <Instagram className="h-3.5 w-3.5" />
+              <span>@stillasansorleri</span>
             </a>
           </div>
         </div>

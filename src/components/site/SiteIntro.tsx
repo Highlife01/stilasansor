@@ -3,8 +3,8 @@ import { useLocation } from "react-router-dom";
 import introLogo from "@/assets/still-logo-light.png";
 
 const INTRO_SESSION_KEY = "stilasansor_intro_seen";
-const REVEAL_DELAY_MS = 1650;
-const UNMOUNT_DELAY_MS = 2250;
+const REVEAL_DELAY_MS = 5400;
+const UNMOUNT_DELAY_MS = 6000;
 
 function readInitialIntroVisibility(pathname: string, search: string): boolean {
   if (typeof window === "undefined") return false;
@@ -103,70 +103,66 @@ export function SiteIntro() {
       aria-modal="true"
       aria-label="Stil Asansör Açılış İntrosu"
       onClick={dismissIntro}
-      className={`fixed inset-0 z-[120] flex items-center justify-center overflow-hidden transition-opacity duration-500 ${
-        exiting ? "pointer-events-none" : "cursor-pointer"
+      className={`fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-white transition-opacity duration-500 ${
+        exiting ? "pointer-events-none opacity-0" : "cursor-pointer opacity-100"
       }`}
     >
-      {/* Sol ve Sağ Asansör Kat Kapıları (Açılarak siteyi ortaya çıkarır) */}
+      {/* Sol ve Sağ Aydınlık Asansör Kapıları */}
       <div
         aria-hidden="true"
-        className={`absolute inset-y-0 left-0 w-1/2 bg-[#040f26] border-r border-sky-400/25 shadow-[12px_0_40px_rgba(0,157,255,0.2)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute inset-y-0 left-0 w-1/2 bg-white border-r border-amber-400/35 shadow-[8px_0_32px_rgba(217,119,6,0.08)] transition-transform duration-700 ease-out ${
           exiting ? "-translate-x-full" : "translate-x-0"
         }`}
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_45%,rgba(0,157,255,0.2),transparent_65%)]" />
-      </div>
+      />
       <div
         aria-hidden="true"
-        className={`absolute inset-y-0 right-0 w-1/2 bg-[#040f26] border-l border-sky-400/25 shadow-[-12px_0_40px_rgba(0,157,255,0.2)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute inset-y-0 right-0 w-1/2 bg-white border-l border-amber-400/35 shadow-[-8px_0_32px_rgba(217,119,6,0.08)] transition-transform duration-700 ease-out ${
           exiting ? "translate-x-full" : "translate-x-0"
         }`}
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_55%,rgba(0,157,255,0.2),transparent_65%)]" />
-      </div>
+      />
 
-      {/* Merkez Aydınlık Logo Sahnesi */}
+      {/* Belirgin Beyaz Merkez Sahne */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative z-10 mx-4 flex max-w-[460px] flex-col items-center rounded-3xl border border-sky-300/40 bg-white/98 px-7 py-8 sm:px-11 sm:py-10 shadow-[0_30px_90px_-15px_rgba(0,157,255,0.45)] transition-all duration-500 ${
+        className={`relative z-10 mx-4 flex max-w-[620px] w-full flex-col items-center rounded-3xl border border-slate-200/90 bg-white px-7 py-10 sm:px-14 sm:py-12 shadow-[0_24px_80px_-20px_rgba(15,23,42,0.16)] transition-all duration-500 ${
           exiting ? "scale-95 opacity-0" : "stilasansor-intro-card-in scale-100 opacity-100"
         }`}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.09),transparent_70%)]"
         >
-          <div className="stilasansor-intro-beam h-full w-1/3 bg-gradient-to-r from-transparent via-sky-200/35 to-transparent" />
+          <div className="stilasansor-intro-beam h-full w-1/3 bg-gradient-to-r from-transparent via-amber-200/40 to-transparent" />
         </div>
 
         <img
           src={introLogo}
           alt="STİL ASANSÖRLERİ — Kurulum, Bakım ve Revizyon Merkezi"
-          width={960}
-          height={420}
+          width={680}
+          height={257}
           loading="eager"
           decoding="sync"
-          className="stilasansor-intro-logo-in relative z-10 h-auto w-[250px] sm:w-[320px] select-none object-contain"
+          className="stilasansor-intro-logo-in relative z-10 h-auto w-[280px] sm:w-[400px] md:w-[440px] select-none object-contain"
         />
 
-        <div className="mt-4 flex flex-col items-center gap-1.5 text-center">
-          <p className="font-display text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#05122b]">
-            TS EN 81-20 • Hızlı BAKIM • REVİZYON
+        <div className="mt-6 flex flex-col items-center gap-1.5 text-center relative z-10">
+          <p className="font-display text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-amber-700">
+            TS EN 81-20 • AYLIK BAKIM • YEŞİL ETİKET REVİZYON
           </p>
-          <p className="text-xs font-medium tracking-[-0.005em] text-slate-600">
-            Çukurova / Adana Asansör Mühendisliği &amp; Bakım Merkezi
+          <p className="text-xs sm:text-sm font-medium text-slate-600">
+            Adana ve Çevre İllerde Güvenilir Asansör Mühendisliği
           </p>
         </div>
 
-        <div className="mt-5 h-1 w-48 overflow-hidden rounded-full bg-slate-200">
-          <div className="stilasansor-intro-progress h-full rounded-full bg-gradient-to-r from-[#05122b] via-[#009dff] to-[#05122b]" />
+        <div className="relative z-10 mt-6 h-1.5 w-56 sm:w-64 overflow-hidden rounded-full bg-slate-100 border border-slate-200/70">
+          <div className="stilasansor-intro-progress h-full rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-slate-900" />
         </div>
 
         <button
           type="button"
           onClick={dismissIntro}
           aria-label="Giriş animasyonunu atla"
-          className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 font-display text-xs font-semibold tracking-tight text-slate-700 transition hover:border-sky-400 hover:bg-sky-50 hover:text-[#05122b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          className="relative z-10 mt-5 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-5 py-2 font-display text-xs font-bold tracking-tight text-slate-800 transition hover:border-amber-500 hover:bg-amber-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
         >
           Girişi Atla
           <span aria-hidden="true">→</span>

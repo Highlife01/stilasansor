@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, MessageCircle, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { submitPublicLead } from "@/lib/adminStorage";
@@ -160,6 +160,12 @@ export const Contact = () => {
                   label: "Merkez Ofis & Mühendislik Adresi",
                   value: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana",
                   href: "https://www.google.com/maps?q=37.0314633,35.3113605",
+                },
+                {
+                  icon: Instagram,
+                  label: "Instagram",
+                  value: "@stillasansorleri (Projeler & Saha Paylaşımları)",
+                  href: "https://www.instagram.com/stillasansorleri/",
                 },
                 {
                   icon: Clock,

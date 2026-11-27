@@ -51,7 +51,7 @@ export const Logo: React.FC<LogoProps> = ({
         {showSubtitle && (
           <span
             className={`mt-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${
-              isDarkBg ? "text-sky-400/95" : "text-sky-700"
+              isDarkBg ? "text-amber-400" : "text-amber-700"
             }`}
           >
             Montaj • Bakım • Revizyon
@@ -69,20 +69,20 @@ export const Logo: React.FC<LogoProps> = ({
       />
 
       {showSubtitle && (
-        <div className="hidden xl:flex flex-col justify-center border-l border-slate-200/70 pl-3">
+        <div className="hidden xl:flex flex-col justify-center border-l border-slate-200/80 pl-3">
           <span
             className={`text-[10px] font-extrabold uppercase tracking-[0.14em] leading-tight ${
-              isDarkBg ? "text-sky-300" : "text-[#05122b]"
+              isDarkBg ? "text-white" : "text-slate-900"
             }`}
           >
             STİL ASANSÖR
           </span>
           <span
             className={`mt-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] leading-none ${
-              isDarkBg ? "text-sky-400/90" : "text-sky-700"
+              isDarkBg ? "text-amber-400" : "text-amber-700"
             }`}
           >
-            20+ Yıl • Mühendislik &amp; Servis
+            Adana • Mühendislik &amp; Servis
           </span>
         </div>
       )}

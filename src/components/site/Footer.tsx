@@ -11,6 +11,7 @@ import {
   X,
   MessageCircle,
   Clock,
+  Instagram,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import { useLanguage } from "@/context/LanguageContext";
@@ -51,9 +52,10 @@ export const Footer = () => {
                 href="https://www.instagram.com/stillasansorleri/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-400 text-slate-300 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-pink-500/40 hover:border-pink-400 text-pink-200 hover:text-white transition-colors"
               >
-                Instagram
+                <Instagram className="h-3.5 w-3.5" />
+                <span>@stillasansorleri</span>
               </a>
               <a
                 href="https://www.youtube.com/channel/UCNdXrxx9-HmfZKTSRyH9tOA"
