@@ -72,23 +72,23 @@ export const Navbar = () => {
 
           <div className="flex items-center gap-4">
             <a
-              href="tel:+903225038888"
+              href="tel:+903222241616"
               onClick={() => trackConversion("phone_click", "Navbar Top Bar Phone")}
               className="flex items-center gap-1.5 font-semibold text-slate-100 hover:text-sky-300 transition-colors"
             >
               <Phone className="h-3.5 w-3.5 text-sky-400" />
-              <span>(322) 503 88 88</span>
+              <span>(322) 224 16 16</span>
             </a>
             <span className="text-slate-700">|</span>
             <a
-              href="https://wa.me/905322080483"
+              href="https://wa.me/905446751651"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackConversion("whatsapp_click", "Navbar Top Bar WhatsApp")}
               className="flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
             >
               <MessageCircle className="h-3.5 w-3.5" />
-              <span>WhatsApp: 0532 208 04 83</span>
+              <span>WhatsApp: 0544 675 16 51</span>
             </a>
             <span className="text-slate-700">|</span>
             <a

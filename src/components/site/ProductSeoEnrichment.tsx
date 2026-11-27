@@ -139,7 +139,7 @@ export const ProductSeoEnrichment = ({
               </Link>
               <div className="grid grid-cols-2 gap-2">
                 <a
-                  href={`https://wa.me/905322080483?text=${encodeURIComponent(
+                  href={`https://wa.me/905446751651?text=${encodeURIComponent(
                     `Merhaba Stil Asansör, ${categoryTitle} hakkında ücretsiz kuyu keşfi ve fiyat teklifi almak istiyorum.`
                   )}`}
                   target="_blank"
@@ -151,12 +151,12 @@ export const ProductSeoEnrichment = ({
                   WhatsApp
                 </a>
                 <a
-                  href="tel:+903225038888"
+                  href="tel:+903222241616"
                   onClick={() => trackConversion("phone_click", `${trackingCategory} Call CTA`)}
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs py-2.5 px-3 transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5" />
-                  0322 503 88 88
+                  0322 224 16 16
                 </a>
               </div>
             </div>

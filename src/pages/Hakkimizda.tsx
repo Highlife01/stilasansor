@@ -84,8 +84,8 @@ export default function Hakkimizda() {
                 <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex items-center gap-3">
                   <Phone className="h-5 w-5 text-emerald-600 shrink-0" />
                   <div>
-                    <div className="text-xs font-bold text-slate-900">+90 (322) 503 88 88</div>
-                    <div className="text-[11px] text-slate-600 font-medium">WhatsApp: 0532 208 04 83</div>
+                    <div className="text-xs font-bold text-slate-900">+90 (322) 224 16 16</div>
+                    <div className="text-[11px] text-slate-600 font-medium">WhatsApp: 0544 675 16 51</div>
                   </div>
                 </div>
               </div>
@@ -177,12 +177,12 @@ export default function Hakkimizda() {
               </Button>
             </Link>
             <a
-              href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20kurumsal%20teklif%20almak%20istiyorum."
+              href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20kurumsal%20teklif%20almak%20istiyorum."
               target="_blank"
               rel="noopener noreferrer"
             >
               <Button size="lg" variant="outline" className="rounded-full border-white text-white hover:bg-white/10 font-bold text-xs sm:text-sm">
-                WhatsApp: 0532 208 04 83
+                WhatsApp: 0544 675 16 51
               </Button>
             </a>
           </div>

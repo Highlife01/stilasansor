@@ -64,7 +64,7 @@ export default function SedyeAsansorleri() {
                 </Button>
               </Link>
               <a
-                href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20Hastane%20ve%20Sedye%20Asans%C3%B6r%C3%BC%20projesi%20i%C3%A7in%20teklif%20almak%20istiyorum."
+                href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20Hastane%20ve%20Sedye%20Asans%C3%B6r%C3%BC%20projesi%20i%C3%A7in%20teklif%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackConversion("whatsapp_click", "SedyeAsansorleri WhatsApp")}
@@ -75,7 +75,7 @@ export default function SedyeAsansorleri() {
                   className="rounded-xl border-emerald-500 text-emerald-700 hover:bg-emerald-50 font-bold text-xs sm:text-sm h-12 px-6"
                 >
                   <MessageCircle className="mr-2 h-4 w-4" />
-                  WhatsApp: 0532 208 04 83
+                  WhatsApp: 0544 675 16 51
                 </Button>
               </a>
             </div>

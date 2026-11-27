@@ -49,7 +49,7 @@ const FALLBACK_PROFILES: CorporateProfile[] = [
     focus: 'İnsan, yük, panoramik, sedye, villa asansörü kurulumu ve keşif teklifleri',
     rules: 'Kuyu ölçüsü, durak sayısı, kapasite (kg/kişi) ve il/ilçe netleşmeden kesin fiyat taahhüt edilmez; keşif önerilir.',
     approvedCatalog: 'MRL Dişlisiz Yolcu Asansörü (EN 81-20), Ağır Hizmet Yük & Araç Asansörü, Panoramik Cam Kabin, AISI 304 Hastane Sedye Asansörü, Villa Homelift',
-    signature: 'Saygılarımızla,\nStil Asansör Mühendislik\nMahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana\nTel: +90 (322) 503 88 88 | info@stilasansor.com.tr',
+    signature: 'Saygılarımızla,\nStil Asansör Mühendislik\nMahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana\nTel: +90 (322) 224 16 16 | info@stilasansor.com.tr',
     boundAccountIds: [],
   },
   {
@@ -58,7 +58,7 @@ const FALLBACK_PROFILES: CorporateProfile[] = [
     focus: 'Aylık TSE HYB periyodik bakım sözleşmesi ve arıza onarım',
     rules: 'Asansör sayısı, durak adedi ve bina konumu teyit edilmeden aylık bakım tarifesi kesinleştirilmez.',
     approvedCatalog: 'Aylık Periyodik Bakım Sözleşmesi, 28 Nokta Kontrol, Arıza Onarım & Orijinal Yedek Parça',
-    signature: 'Saygılarımızla,\nStil Asansör Teknik Servis\nTel: +90 (322) 503 88 88 | WhatsApp: +90 532 208 04 83',
+    signature: 'Saygılarımızla,\nStil Asansör Teknik Servis\nTel: +90 (322) 224 16 16 | WhatsApp: +90 544 675 16 51',
     boundAccountIds: [],
   },
   {

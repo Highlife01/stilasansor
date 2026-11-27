@@ -104,7 +104,7 @@ const Q_GROUPS: ReadonlyArray<{
       ],
       [
         "Adana içinde asansörde mahsur kalma durumunda kaç dakikada müdahale edersiniz?",
-        "Çukurova, Seyhan, Yüreğir ve Sarıçam bölgelerindeki mobil nöbetçi ekiplerimiz +90 (322) 503 88 88 veya 0532 208 04 83 çağrılarında trafik ve mesafeye bağlı olarak ortalama 15–35 dakika içinde adrese ulaşır.",
+        "Çukurova, Seyhan, Yüreğir ve Sarıçam bölgelerindeki mobil nöbetçi ekiplerimiz +90 (322) 224 16 16 veya 0544 675 16 51 çağrılarında trafik ve mesafeye bağlı olarak ortalama 15–35 dakika içinde adrese ulaşır.",
       ],
       [
         "Asansör bakım defteri ve aylık servis fişi neden saklanmalıdır?",
@@ -187,7 +187,7 @@ const Q_GROUPS: ReadonlyArray<{
       ],
       [
         "Kırmızı etiket raporumuzu WhatsApp'tan gönderirsek ön maliyet alabilir miyiz?",
-        "Evet! A-Tipi muayene raporunuzun fotoğrafını 0532 208 04 83 WhatsApp hattımıza gönderdiğinizde maddeleri aynı gün analiz edip ücretsiz yerinde keşif ve sabit bütçeli revizyon teklifi sunuyoruz.",
+        "Evet! A-Tipi muayene raporunuzun fotoğrafını 0544 675 16 51 WhatsApp hattımıza gönderdiğinizde maddeleri aynı gün analiz edip ücretsiz yerinde keşif ve sabit bütçeli revizyon teklifi sunuyoruz.",
       ],
       [
         "Revizyon sonrası belediye / A-Tipi takip kontrolü başvurusu kime aittir?",
@@ -431,7 +431,7 @@ const Q_GROUPS: ReadonlyArray<{
     items: [
       [
         "Ücretsiz kuyu keşfi randevusu almak için ne yapmam gerekiyor?",
-        "Mahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana adresindeki merkezimizden +90 (322) 503 88 88 veya 0532 208 04 83 WhatsApp hattımıza ulaşarak aynı veya ertesi iş günü ücretsiz keşif randevusu alabilirsiniz.",
+        "Mahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana adresindeki merkezimizden +90 (322) 224 16 16 veya 0544 675 16 51 WhatsApp hattımıza ulaşarak aynı veya ertesi iş günü ücretsiz keşif randevusu alabilirsiniz.",
       ],
       [
         "630 kg (8 kişi) asansör için standart betonarme kuyu boşluğu ne olmalıdır?",

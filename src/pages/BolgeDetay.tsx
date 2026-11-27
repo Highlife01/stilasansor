@@ -79,7 +79,7 @@ export default function BolgeDetay() {
                   </Button>
                 </Link>
                 <a
-                  href={`https://wa.me/905322080483?text=${encodeURIComponent(
+                  href={`https://wa.me/905446751651?text=${encodeURIComponent(
                     `Merhaba Stil Asansör, ${region.city} bölgesindeki projemiz için asansör kurulumu / bakımı / revizyon teklifi almak istiyorum.`
                   )}`}
                   target="_blank"
@@ -129,11 +129,11 @@ export default function BolgeDetay() {
               </div>
 
               <a
-                href="tel:+903225038888"
+                href="tel:+903222241616"
                 onClick={() => trackConversion("phone_click", `Bölge Detay Telefon: ${region.city}`)}
                 className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors"
               >
-                <Phone className="h-4 w-4" /> Merkez Hat: (322) 503 88 88
+                <Phone className="h-4 w-4" /> Merkez Hat: (322) 224 16 16
               </a>
             </div>
           </div>

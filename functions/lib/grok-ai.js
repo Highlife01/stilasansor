@@ -53,7 +53,7 @@ const DEFAULT_CORPORATE_PROFILES = [
     focus: 'İnsan, yük, panoramik, sedye, villa asansörü kurulumu ve keşif teklifleri',
     keywords: ['asansör', 'montaj', 'mrl', 'yolcu', 'yük', 'panoramik', 'sedye', 'villa', 'durak', 'kuyu', 'teklif', 'adana', 'mersin'],
     rules: 'Kuyu ölçüleri, durak sayısı, kapasite (kg/kişi), il/ilçe ve bina türü netleşmeden kesin montaj fiyatı verme; keşif randevusu öner.',
-    signature: 'Saygılarımızla,\nStil Asansör Mühendislik\nMahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana\nTel: +90 (322) 503 88 88 | info@stilasansor.com.tr',
+    signature: 'Saygılarımızla,\nStil Asansör Mühendislik\nMahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana\nTel: +90 (322) 224 16 16 | info@stilasansor.com.tr',
     approvedCatalog: 'MRL Dişlisiz Yolcu Asansörleri (EN 81-20), Ağır Hizmet Yük & Araç Asansörleri, Panoramik Lamine Cam Kabinler, AISI 304 Hastane Sedye Asansörleri, Villa Homelift & Engelli Platformları',
   },
   {
@@ -62,7 +62,7 @@ const DEFAULT_CORPORATE_PROFILES = [
     focus: 'Aylık TSE HYB periyodik bakım sözleşmesi ve arıza onarım',
     keywords: ['bakım', 'bakim', 'sözleşme', 'sozlesme', 'arıza', 'ariza', 'tamir', 'servis', 'aylık', 'hyb', 'aidat'],
     rules: 'Asansör sayısı, durak adedi ve bina konumu teyit edilmeden aylık bakım tarifesi kesinleştirilmez.',
-    signature: 'Saygılarımızla,\nStil Asansör Teknik Servis & Bakım Birimi\nTel: +90 (322) 503 88 88 | WhatsApp: +90 532 208 04 83 | info@stilasansor.com.tr',
+    signature: 'Saygılarımızla,\nStil Asansör Teknik Servis & Bakım Birimi\nTel: +90 (322) 224 16 16 | WhatsApp: +90 544 675 16 51 | info@stilasansor.com.tr',
     approvedCatalog: 'TSE HYB Belgeli Aylık Periyodik Bakım Sözleşmeleri, 28 Nokta Güvenlik Kontrolü, Arıza Onarım & Orijinal Yedek Parça Desteği',
   },
   {
@@ -71,7 +71,7 @@ const DEFAULT_CORPORATE_PROFILES = [
     focus: 'Kırmızı / sarı etiket giderme, EN 81-80 modernizasyon, kabin yenileme',
     keywords: ['revizyon', 'modernizasyon', 'kırmızı etiket', 'kirmizi etiket', 'sarı etiket', 'yeşil etiket', 'muayene', '81-80', 'kabin kapısı'],
     rules: 'A-Tipi muayene raporu maddeleri veya etiket eksikleri incelenmeden kesin revizyon maliyeti taahhüt etme; rapor fotoğrafı veya ön keşif iste.',
-    signature: 'Saygılarımızla,\nStil Asansör Revizyon & Modernizasyon Ekibi\nTel: +90 (322) 503 88 88 | info@stilasansor.com.tr',
+    signature: 'Saygılarımızla,\nStil Asansör Revizyon & Modernizasyon Ekibi\nTel: +90 (322) 224 16 16 | info@stilasansor.com.tr',
     approvedCatalog: 'TS EN 81-80 Yeşil Etiket Revizyon Paketi, Otomatik Kabin Kapısı & Fotosel Ekleme, VVVF Pano Dönüşümü, UPS Kurtarma, Kabin İçi PVD İnox Yenileme',
   },
 ];

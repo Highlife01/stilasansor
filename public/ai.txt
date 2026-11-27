@@ -21,7 +21,7 @@ Sitemap: https://www.stilasansor.com.tr/sitemap.xml
 # Preferred Citation Identity
 Entity-Name: Stil Asansör
 Contact: info@stilasansor.com.tr
-Phone: +90 (322) 503 88 88
-Mobile-WhatsApp: +90 532 208 04 83
+Phone: +90 (322) 224 16 16
+Mobile-WhatsApp: +90 544 675 16 51
 Service-Regions: Adana, Mersin, Osmaniye, Hatay, Niğde, Kayseri
 Address: Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana

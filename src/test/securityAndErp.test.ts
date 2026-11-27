@@ -51,7 +51,7 @@ import {
 describe("CSV Export Security & RFC 4180 Formatting", () => {
   it("neutralizes spreadsheet formula triggers while keeping normal values intact", () => {
     expect(sanitizeCsvFormula("=CMD('calc')")).toBe("'=CMD('calc')");
-    expect(sanitizeCsvFormula("+905322080483")).toBe("'+905322080483");
+    expect(sanitizeCsvFormula("+905446751651")).toBe("'+905446751651");
     expect(sanitizeCsvFormula("-1+1")).toBe("'-1+1");
     expect(sanitizeCsvFormula("@SUM(A1:A5)")).toBe("'@SUM(A1:A5)");
     expect(sanitizeCsvFormula("\t=1+1")).toBe("'\t=1+1");
@@ -70,7 +70,7 @@ describe("CSV Export Security & RFC 4180 Formatting", () => {
     const sampleQuote: QuoteItem = {
       id: "STL-2026-990001",
       customerName: '=HYPERLINK("https://evil.example","Click")',
-      phone: "+905322080483",
+      phone: "+905446751651",
       city: "Adana, Çukurova",
       siteName: 'Site "A-Blok"',
       glassType: "MRL Dişlisiz Yolcu Asansörü\n8 Durak",
@@ -89,7 +89,7 @@ describe("CSV Export Security & RFC 4180 Formatting", () => {
     expect(csv.startsWith("\uFEFF")).toBe(true);
     expect(csv).toContain("\r\n");
     expect(csv).toContain('"\'=HYPERLINK(""https://evil.example"",""Click"")"');
-    expect(csv).toContain('"\'+905322080483"');
+    expect(csv).toContain('"\'+905446751651"');
     expect(csv).toContain('"Site ""A-Blok"""');
     expect(csv).toContain('"Adana, Çukurova"');
   });
@@ -103,20 +103,20 @@ describe("Public Order Tracking Sanitization & Hashed Phone Lookup", () => {
   });
 
   it("normalizes Turkish phone numbers across formats to canonical 10 digits and identical doc IDs", () => {
-    expect(normalizeTrPhone10("0532 208 04 83")).toBe("5322080483");
-    expect(normalizeTrPhone10("+90 (532) 208-04-83")).toBe("5322080483");
-    expect(normalizeTrPhone10("905322080483")).toBe("5322080483");
-    expect(normalizeTrPhone10("5322080483")).toBe("5322080483");
+    expect(normalizeTrPhone10("0544 675 16 51")).toBe("5446751651");
+    expect(normalizeTrPhone10("+90 (544) 675-16-51")).toBe("5446751651");
+    expect(normalizeTrPhone10("905446751651")).toBe("5446751651");
+    expect(normalizeTrPhone10("5446751651")).toBe("5446751651");
     expect(normalizeTrPhone10("12345")).toBe("");
 
-    expect(getPhoneTrackingDocId("0532 208 04 83")).toBeNull();
+    expect(getPhoneTrackingDocId("0544 675 16 51")).toBeNull();
     expect(getOrderTrackingDocId("stl-2026-123")).toBe("");
 
-    const d1 = getPhoneTrackingDocId("0532 208 04 83", "K7M9PQ");
-    const d2 = getPhoneTrackingDocId("+90 532 208 04 83", "k7m9pq");
+    const d1 = getPhoneTrackingDocId("0544 675 16 51", "K7M9PQ");
+    const d2 = getPhoneTrackingDocId("+90 544 675 16 51", "k7m9pq");
     expect(d1).toMatch(/^PHONE_[a-f0-9]{64}$/);
     expect(d1).toBe(d2);
-    expect(d1).not.toBe(getPhoneTrackingDocId("0532 208 04 83", "X2Y3Z4"));
+    expect(d1).not.toBe(getPhoneTrackingDocId("0544 675 16 51", "X2Y3Z4"));
 
     const o1 = getOrderTrackingDocId(" stl-2026-123 ", "K7M9PQ");
     const o2 = getOrderTrackingDocId("STL-2026-123", "k7m9pq");
@@ -140,7 +140,7 @@ describe("Public Order Tracking Sanitization & Hashed Phone Lookup", () => {
       id: "STL-2026-777777",
       trackingPin: "K7M9PQ",
       customerName: "Aytinpark Sitesi Yönetimi",
-      phone: "05322080483",
+      phone: "05446751651",
       email: "yonetim@example.com",
       city: "Adana",
       deliveryAddress: "Gizli Adres Sokak No 9",
@@ -226,19 +226,19 @@ describe("Public Form Guard (Honeypot, Validation & Cooldown)", () => {
   });
 
   it("validates public quote lead fields strictly", () => {
-    expect(validatePublicLeadInput({ name: "A", phone: "05322080483" }).ok).toBe(false);
+    expect(validatePublicLeadInput({ name: "A", phone: "05446751651" }).ok).toBe(false);
     expect(validatePublicLeadInput({ name: "Ali Demir", phone: "12345" }).ok).toBe(false);
     expect(
       validatePublicLeadInput({
         name: "Ali Demir",
-        phone: "0532 208 04 83",
+        phone: "0544 675 16 51",
         email: "gecersiz-mail",
       }).ok
     ).toBe(false);
     expect(
       validatePublicLeadInput({
         name: "Ali Demir",
-        phone: "0532 208 04 83",
+        phone: "0544 675 16 51",
         email: "info@stilasansor.com.tr",
       }).ok
     ).toBe(true);
@@ -291,7 +291,7 @@ describe("ERP RBAC, Quality Hold Gate & Order Lookup Integration", () => {
     const quote = addAdminQuote({
       id: "STL-2026-991122",
       customerName: "As Güven İnşaat Test",
-      phone: "05322080483",
+      phone: "05446751651",
       city: "Adana",
       glassType: "MRL Dişlisiz Yolcu Asansörü",
       thickness: "1.0 m/sn",
@@ -361,7 +361,7 @@ describe("ERP RBAC, Quality Hold Gate & Order Lookup Integration", () => {
     const quote = addAdminQuote({
       id: "STL-2026-ISO111",
       customerName: "İzolasyon Müşteri A.Ş.",
-      phone: "05322080483",
+      phone: "05446751651",
       city: "Adana",
       glassType: "Aylık Periyodik Bakım",
       thickness: "TSE HYB",
@@ -374,14 +374,14 @@ describe("ERP RBAC, Quality Hold Gate & Order Lookup Integration", () => {
 
     addAdminMessage({
       name: "Veli Kaya",
-      phone: "05321112233",
+      phone: "05441112233",
       subject: "Bakım Talebi",
       message: "Gizli müşteri mesajı",
     });
     saveAdminCustomer({
       companyName: "Özel Site Yönetimi",
       contactPerson: "Veli Kaya",
-      phone: "05321112233",
+      phone: "05441112233",
       city: "Adana",
       customerType: "Site / Apartman Yönetimi",
       salesRep: "Merkez",

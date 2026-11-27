@@ -231,12 +231,12 @@ export default function SiparisTakip() {
             </p>
             <div className="pt-2">
               <a
-                href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20proje%20ve%20servis%20durumumu%20sorgulamak%20istiyorum."
+                href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20proje%20ve%20servis%20durumumu%20sorgulamak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <Button className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6">
-                  WhatsApp Destek: 0532 208 04 83
+                  WhatsApp Destek: 0544 675 16 51
                 </Button>
               </a>
             </div>
@@ -381,14 +381,14 @@ export default function SiparisTakip() {
                   </span>
                 </div>
                 <div className="flex gap-3">
-                  <a href="tel:+903225038888">
+                  <a href="tel:+903222241616">
                     <Button
                       variant="outline"
                       size="sm"
                       className="rounded-full border-slate-300 text-slate-800 hover:bg-slate-100 text-xs font-bold"
                     >
                       <Phone className="h-3.5 w-3.5 mr-1.5 text-sky-600" />
-                      (322) 503 88 88
+                      (322) 224 16 16
                     </Button>
                   </a>
                   <Link to="/hesaplama">

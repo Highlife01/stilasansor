@@ -120,8 +120,8 @@ describe("4. International SEO & GEO (AI Search Engines)", () => {
     const fullContent = fs.readFileSync(llmsFullPath, "utf-8");
     expect(fullContent).toContain("Stil Asansör");
     expect(fullContent).toContain("Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana");
-    expect(fullContent).toContain("+90 (322) 503 88 88");
-    expect(fullContent).toContain("+90 532 208 04 83");
+    expect(fullContent).toContain("+90 (322) 224 16 16");
+    expect(fullContent).toContain("+90 544 675 16 51");
     expect(fullContent).toContain("EN 81-20");
     expect(fullContent).not.toMatch(/acarpen|firatpen|winsa|pimapen/i);
   });

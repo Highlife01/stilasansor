@@ -11,7 +11,7 @@ export function formatWhatsAppUrl(phone: string, text: string): string {
     ? `9${digits}`
     : digits.length === 10
     ? `90${digits}`
-    : "905322080483";
+    : "905446751651";
   return `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`;
 }
 

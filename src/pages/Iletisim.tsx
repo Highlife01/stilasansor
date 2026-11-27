@@ -9,7 +9,7 @@ export default function Iletisim() {
     <main className="min-h-screen bg-slate-50 text-slate-900 pt-28 lg:pt-32">
       <SEO
         title="İletişim, Adres & Hızlı Arıza Hattı | Stil Asansör — Çukurova / Adana"
-        description="Stil Asansör iletişim bilgileri: Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana. Tel: +90 (322) 503 88 88 • WhatsApp: 0532 208 04 83 • info@stilasansor.com.tr"
+        description="Stil Asansör iletişim bilgileri: Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana. Tel: +90 (322) 224 16 16 • WhatsApp: 0544 675 16 51 • info@stilasansor.com.tr"
         canonicalPath="/iletisim"
         schemaType="ContactPage"
         breadcrumbs={[{ name: "İletişim", path: "/iletisim" }]}
@@ -24,7 +24,7 @@ export default function Iletisim() {
             Bize <span className="text-gradient">Ulaşın</span>
           </h1>
           <p className="mt-3 text-slate-600 max-w-2xl text-sm sm:text-base">
-            Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana • Tel: +90 (322) 503 88 88 • WhatsApp: 0532 208 04 83
+            Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana • Tel: +90 (322) 224 16 16 • WhatsApp: 0544 675 16 51
           </p>
         </div>
       </section>

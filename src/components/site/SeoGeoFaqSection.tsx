@@ -42,7 +42,7 @@ export const HOME_GEO_FAQS: FAQItem[] = [
   {
     question: "Ücretsiz kuyu keşfi, bakım sözleşmesi veya revizyon teklifi nasıl alabilirim?",
     answer:
-      "Sayfamızdaki Asansör Yapılandırıcıyı kullanabilir, +90 (322) 503 88 88 numaralı merkez hattımızı arayabilir veya 0532 208 04 83 WhatsApp hattımızdan bina/durak bilginizi yazarak aynı gün içinde keşif ve fiyat teklifi alabilirsiniz.",
+      "Sayfamızdaki Asansör Yapılandırıcıyı kullanabilir, +90 (322) 224 16 16 numaralı merkez hattımızı arayabilir veya 0544 675 16 51 WhatsApp hattımızdan bina/durak bilginizi yazarak aynı gün içinde keşif ve fiyat teklifi alabilirsiniz.",
   },
 ];
 
@@ -125,13 +125,13 @@ export const SeoGeoFaqSection = () => {
 
               <div className="pt-1 flex flex-wrap gap-2">
                 <a
-                  href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulumu%20ve%20bak%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                  href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulumu%20ve%20bak%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
-                  WhatsApp: 0532 208 04 83
+                  WhatsApp: 0544 675 16 51
                 </a>
                 <Link
                   to="/rehber"

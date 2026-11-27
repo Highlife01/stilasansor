@@ -64,7 +64,7 @@ export default function RevizyonModernizasyon() {
                 </Button>
               </Link>
               <a
-                href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20k%C4%B1rm%C4%B1z%C4%B1/sar%C4%B1%20etiket%20revizyon%20raporumuzu%20payla%C5%9F%C4%B1p%20teklif%20almak%20istiyorum."
+                href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20k%C4%B1rm%C4%B1z%C4%B1/sar%C4%B1%20etiket%20revizyon%20raporumuzu%20payla%C5%9F%C4%B1p%20teklif%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackConversion("whatsapp_click", "Revizyon WhatsApp")}

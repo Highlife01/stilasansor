@@ -35,7 +35,7 @@ export function validatePublicLeadInput(input: PublicLeadValidationInput): Publi
   if (digits.length < 10 || digits.length > 15) {
     return {
       ok: false,
-      error: "Lütfen en az 10 haneli geçerli bir telefon numarası giriniz (Örn: 0532 208 04 83).",
+      error: "Lütfen en az 10 haneli geçerli bir telefon numarası giriniz (Örn: 0544 675 16 51).",
     };
   }
 

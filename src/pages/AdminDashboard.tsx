@@ -923,7 +923,7 @@ export default function AdminDashboard() {
                 setMailReplyPrefill({
                   to: m.email || "",
                   subject: `Re: ${m.subject}`,
-                  body: `<p>Sayın ${m.name},</p><p>Web sitemiz üzerinden ilettiğiniz talebiniz için size dönüş yapıyoruz.</p><blockquote style="border-left:3px solid #cbd5e1;padding-left:10px;color:#475569">${m.message}</blockquote><p><br/>Saygılarımızla,<br/>Stil Asansör Mühendislik Ekibi<br/>Tel: +90 (322) 503 88 88</p>`,
+                  body: `<p>Sayın ${m.name},</p><p>Web sitemiz üzerinden ilettiğiniz talebiniz için size dönüş yapıyoruz.</p><blockquote style="border-left:3px solid #cbd5e1;padding-left:10px;color:#475569">${m.message}</blockquote><p><br/>Saygılarımızla,<br/>Stil Asansör Mühendislik Ekibi<br/>Tel: +90 (322) 224 16 16</p>`,
                   key: Date.now(),
                 });
                 setActiveModule("mail");

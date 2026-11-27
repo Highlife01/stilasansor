@@ -34,7 +34,7 @@
       },
       "image": "https://www.stilasansor.com.tr/assets/stilasansor-hero.jpg",
       "description": "Adana Çukurova merkezli Stil Asansör; Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerinde insan, yük, panoramik, sedye ve villa asansörleri montajı, aylık TSE HYB periyodik bakım ve TS EN 81-80 yeşil etiket modernizasyonu hizmeti sunar.",
-      "telephone": "+90 322 503 88 88",
+      "telephone": "+90 322 224 16 16",
       "email": "info@stilasansor.com.tr",
       "priceRange": "₺₺",
       "inLanguage": ["tr", "en", "ar"],
@@ -81,14 +81,14 @@
       "contactPoint": [
         {
           "@type": "ContactPoint",
-          "telephone": "+90-322-503-88-88",
+          "telephone": "+90-322-224-16-16",
           "contactType": "customer service",
           "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
           "availableLanguage": ["Turkish", "English", "Arabic"]
         },
         {
           "@type": "ContactPoint",
-          "telephone": "+90-532-208-04-83",
+          "telephone": "+90-544-675-16-51",
           "contactType": "technical support",
           "contactOption": "WhatsApp",
           "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],

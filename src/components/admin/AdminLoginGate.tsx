@@ -173,7 +173,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({
                 autoComplete="email"
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                placeholder="personel@stilasansor.com"
+                placeholder="info@stilasansor.com.tr"
                 className="w-full px-4 py-3 rounded-xl bg-slate-950 border-2 border-slate-700 text-white text-sm"
               />
             </div>
@@ -230,7 +230,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({
             <div className="pt-2 border-t border-slate-800/80 flex items-center gap-2 text-[11px] text-slate-400">
               <ShieldCheck className="h-4 w-4 text-sky-400 shrink-0" />
               <span>
-                Hesaplar yalnızca Firebase Authentication ve Firestore yetki kayıtları ile açılır.
+                Yetkili yöneticiler: <strong>info@stilasansor.com.tr</strong> ve <strong>cebrailkara@gmail.com</strong>. İlk girişte yukarıdan sıfırlama bağlantısı isteyebilirsiniz.
               </span>
             </div>
           </form>

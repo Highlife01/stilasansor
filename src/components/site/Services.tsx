@@ -187,14 +187,14 @@ export const Services = () => {
             </div>
             <div className="flex flex-wrap gap-2.5 shrink-0">
               <a
-                href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20kuyu%20%C3%B6l%C3%A7%C3%BClerimize%20g%C3%B6re%20asans%C3%B6r%20teklifi%20almak%20istiyorum."
+                href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20kuyu%20%C3%B6l%C3%A7%C3%BClerimize%20g%C3%B6re%20asans%C3%B6r%20teklifi%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackConversion("whatsapp_click", "Services Kapasite Listesi WhatsApp")}
               >
                 <Button className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5">
                   <MessageCircle className="mr-1.5 h-4 w-4" />
-                  WhatsApp: 0532 208 04 83
+                  WhatsApp: 0544 675 16 51
                 </Button>
               </a>
               <Link to="/hesaplama">

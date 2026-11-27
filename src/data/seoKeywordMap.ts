@@ -277,7 +277,7 @@ const CLUSTER_SPECS: readonly ClusterSpec[] = [
       ["asansör kırmızı sarı yeşil etiket yönetmeliği", "primary", "bilgi", "P0", "Çok Yüksek"],
       ["stil asansör kurumsal iletişim adresi mahfesığmaz", "secondary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/hakkimizda"],
       ["stil asansör montaj ve arıza takip pin sorgulama", "secondary", "navigasyon", "P1", "Yüksek", "Adana", "Çukurova", "/siparis-takip"],
-      ["stil asansör telefon 0322 503 88 88 ve whatsapp", "secondary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/iletisim"],
+      ["stil asansör telefon 0322 224 16 16 ve whatsapp", "secondary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/iletisim"],
     ],
   },
 ];
@@ -424,7 +424,7 @@ const PRODUCT_VARIATION_SEEDS: ReadonlyArray<
   ["adana kat mülkiyeti kanunu asansör yenileme kararı", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/rehber", "/rehber", "bilgi"],
   ["asansör avan projesi iskan ruhsatı için zorunlu mu", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/rehber", "/rehber", "bilgi"],
   ["son kat tavan yüksekliği düşük binaya en 81-21 asansör", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/rehber", "/rehber", "bilgi"],
-  ["stil asansör 0532 208 04 83 whatsapp teklif", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/iletisim", "/iletisim", "navigasyon"],
+  ["stil asansör 0544 675 16 51 whatsapp teklif", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/iletisim", "/iletisim", "navigasyon"],
   ["stil asansör kurumsal belge tse ce sertifikaları", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/hakkimizda", "/hakkimizda", "navigasyon"],
 ];
 

@@ -225,7 +225,7 @@ export default function Hesaplama() {
         `Ücretsiz yerinde inceleme ve detaylı fiyat teklifi için dönüşünüzü rica ederim.`
     );
 
-    window.open(`https://wa.me/905322080483?text=${wpMessage}`, "_blank");
+    window.open(`https://wa.me/905446751651?text=${wpMessage}`, "_blank");
     setCustomerName("");
     setPhone("");
   };
@@ -267,7 +267,7 @@ export default function Hesaplama() {
     brand.textContent = "STİL ASANSÖR — Stil Asansör";
     const sub1 = doc.createElement("div");
     sub1.className = "sub";
-    sub1.textContent = "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana • Tel: (322) 503 88 88";
+    sub1.textContent = "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana • Tel: (322) 224 16 16";
     leftHeader.appendChild(brand);
     leftHeader.appendChild(sub1);
 
@@ -331,7 +331,7 @@ export default function Hesaplama() {
     const footerDiv = doc.createElement("div");
     footerDiv.className = "footer";
     footerDiv.textContent =
-      "Stil Asansör — TS EN 81-20 & EN 81-80 standartlarında montaj, revizyon ve TSE HYB Hızlı periyodik bakım. WhatsApp: 0532 208 04 83 | info@stilasansor.com.tr";
+      "Stil Asansör — TS EN 81-20 & EN 81-80 standartlarında montaj, revizyon ve TSE HYB Hızlı periyodik bakım. WhatsApp: 0544 675 16 51 | info@stilasansor.com.tr";
     body.appendChild(footerDiv);
 
     printWin.focus();

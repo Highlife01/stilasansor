@@ -56,7 +56,7 @@ const ORGANIZATION_BASE_SCHEMA = {
     height: 220,
   },
   image: DEFAULT_IMAGE,
-  telephone: "+90 322 503 88 88",
+  telephone: "+90 322 224 16 16",
   email: "info@stilasansor.com.tr",
   priceRange: "₺₺",
   address: {
@@ -88,14 +88,14 @@ const ORGANIZATION_BASE_SCHEMA = {
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+90-322-503-88-88",
+      telephone: "+90-322-224-16-16",
       contactType: "customer service",
       areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
       availableLanguage: ["Turkish", "English", "Arabic"],
     },
     {
       "@type": "ContactPoint",
-      telephone: "+90-532-208-04-83",
+      telephone: "+90-544-675-16-51",
       contactType: "technical support",
       contactOption: "WhatsApp",
       areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
@@ -126,7 +126,7 @@ const ROUTES = [
     specsTitle: "Mühendislik ve Servis Özeti",
     specs: [
       { label: "Merkez Adres", val: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana" },
-      { label: "Sabit Hat & Cep / WhatsApp", val: "+90 (322) 503 88 88 • +90 532 208 04 83" },
+      { label: "Sabit Hat & Cep / WhatsApp", val: "+90 (322) 224 16 16 • +90 544 675 16 51" },
       { label: "Standart Uygunluk", val: "TS EN 81-20, EN 81-50, EN 81-80 Revizyon & TSE HYB Bakım" },
       { label: "Öncelikli Hizmet İlleri", val: "Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri" },
     ],
@@ -141,7 +141,7 @@ const ROUTES = [
       },
       {
         q: "Arıza ve keşif randevusu için nasıl ulaşılabilir?",
-        a: "+90 (322) 503 88 88 sabit hattımızdan veya +90 532 208 04 83 cep ve WhatsApp hattımızdan ulaşabilirsiniz.",
+        a: "+90 (322) 224 16 16 sabit hattımızdan veya +90 544 675 16 51 cep ve WhatsApp hattımızdan ulaşabilirsiniz.",
       },
     ],
   },
@@ -331,7 +331,7 @@ const ROUTES = [
     specsTitle: "Bakım Güvencesi",
     specs: [
       { label: "Hizmet Kapsamı", val: "4500+ Bakım Tecrübesi • Marka Bağımsız Sözleşme" },
-      { label: "Acil Çağrı Hatları", val: "(322) 503 88 88 • WhatsApp: 0532 208 04 83" },
+      { label: "Acil Çağrı Hatları", val: "(322) 224 16 16 • WhatsApp: 0544 675 16 51" },
     ],
     faqs: [],
   },
@@ -398,7 +398,7 @@ const ROUTES = [
     specs: [
       { label: "Hizmet İlçeleri", val: "Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan, Kozan ve tüm Adana" },
       { label: "İklim Mühendisliği", val: "+42°C Yaz Sıcaklığına Karşı Soğutmalı VVVF Kontrol Panoları" },
-      { label: "İletişim Hattı", val: "(322) 503 88 88 • WhatsApp: 0532 208 04 83" },
+      { label: "İletişim Hattı", val: "(322) 224 16 16 • WhatsApp: 0544 675 16 51" },
     ],
     faqs: [
       {
@@ -605,7 +605,7 @@ const ROUTES = [
     specsTitle: "Kurumsal Bilgiler",
     specs: [
       { label: "Deneyim & Hacim", val: "20+ Yıl • 15.000+ Saat • 4500+ Bakım • 100+ Kurulum" },
-      { label: "E-Posta & Hat", val: "info@stilasansor.com.tr • +90 (322) 503 88 88" },
+      { label: "E-Posta & Hat", val: "info@stilasansor.com.tr • +90 (322) 224 16 16" },
     ],
     faqs: [],
   },
@@ -613,8 +613,8 @@ const ROUTES = [
     path: "/iletisim",
     title: "İletişim, Adres & Hızlı Arıza | Stil Asansör — Çukurova",
     description:
-      "Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana. Tel: +90 (322) 503 88 88 • WhatsApp: +90 532 208 04 83 • info@stilasansor.com.tr",
-    keywords: "stil asansör iletişim, mahfesığmaz asansör, 0322 503 88 88, 0532 208 04 83",
+      "Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana. Tel: +90 (322) 224 16 16 • WhatsApp: +90 544 675 16 51 • info@stilasansor.com.tr",
+    keywords: "stil asansör iletişim, mahfesığmaz asansör, 0322 224 16 16, 0544 675 16 51",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
     geoPosition: "37.0314633;35.3113605",
@@ -625,7 +625,7 @@ const ROUTES = [
     specsTitle: "İletişim Kanalları",
     specs: [
       { label: "Açık Adres", val: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana" },
-      { label: "Merkez & WhatsApp", val: "+90 (322) 503 88 88 • +90 532 208 04 83" },
+      { label: "Merkez & WhatsApp", val: "+90 (322) 224 16 16 • +90 544 675 16 51" },
       { label: "E-Posta", val: "info@stilasansor.com.tr" },
     ],
     faqs: [],
@@ -852,14 +852,14 @@ function buildSemanticHTML(route) {
       <section class="prerender-cta" style="margin-top:3.5rem;padding:2.5rem;background:#0f172a;border-radius:1rem;color:#ffffff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
         <div>
           <h3 style="font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;color:#ffffff;">Ücretsiz Kuyu Keşfi &amp; Bakım Teklifi Alın</h3>
-          <p style="color:#94a3b8;font-size:0.95rem;margin:0;">Sabit Hat: +90 (322) 503 88 88 veya WhatsApp: 0532 208 04 83</p>
+          <p style="color:#94a3b8;font-size:0.95rem;margin:0;">Sabit Hat: +90 (322) 224 16 16 veya WhatsApp: 0544 675 16 51</p>
         </div>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
           <a href="/hesaplama" style="display:inline-block;padding:0.85rem 1.5rem;background:#0284c7;color:#ffffff;text-decoration:none;border-radius:0.5rem;font-weight:700;">
             Online Keşif Robotu
           </a>
-          <a href="https://wa.me/905322080483" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.85rem 1.5rem;background:#10b981;color:#ffffff;text-decoration:none;border-radius:0.5rem;font-weight:700;">
-            WhatsApp: 0532 208 04 83
+          <a href="https://wa.me/905446751651" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.85rem 1.5rem;background:#10b981;color:#ffffff;text-decoration:none;border-radius:0.5rem;font-weight:700;">
+            WhatsApp: 0544 675 16 51
           </a>
         </div>
       </section>
@@ -870,7 +870,7 @@ function buildSemanticHTML(route) {
         <div>
           <strong style="color:#ffffff;font-size:1.1rem;display:block;margin-bottom:0.75rem;">STİL ASANSÖR</strong>
           <p style="margin:0.25rem 0;">Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana</p>
-          <p style="margin:0.25rem 0;">Merkez Tel: +90 (322) 503 88 88 • WhatsApp: +90 532 208 04 83</p>
+          <p style="margin:0.25rem 0;">Merkez Tel: +90 (322) 224 16 16 • WhatsApp: +90 544 675 16 51</p>
           <p style="margin:0.25rem 0;">E-Posta: info@stilasansor.com.tr</p>
         </div>
         <div>
@@ -974,7 +974,7 @@ function buildJSONLDSchemas(route) {
           "@type": "HowToStep",
           position: 3,
           name: "Anında Keşif Talebi",
-          text: "Oluşturulan kuyu/bakım özetini 0532 208 04 83 WhatsApp hattımıza ileterek ücretsiz keşif planlayın.",
+          text: "Oluşturulan kuyu/bakım özetini 0544 675 16 51 WhatsApp hattımıza ileterek ücretsiz keşif planlayın.",
         },
       ],
     });

@@ -46,7 +46,7 @@ ${project.metrics.map((m) => `- ${m.label}: ${m.val}`).join("\n")}
 
 --------------------------------------------------------------------
 Merkez Ofis: Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / ADANA
-Telefon: +90 (322) 503 88 88 | WhatsApp: +90 532 208 04 83
+Telefon: +90 (322) 224 16 16 | WhatsApp: +90 544 675 16 51
 E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
 ====================================================================`;
 

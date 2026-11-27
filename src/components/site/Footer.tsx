@@ -217,33 +217,33 @@ export const Footer = () => {
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-sky-400 shrink-0" />
                 <a
-                  href="tel:+903225038888"
+                  href="tel:+903222241616"
                   onClick={() => trackConversion("phone_click", "Footer Phone Link")}
                   className="hover:text-white transition-colors font-semibold"
                 >
-                  +90 (322) 503 88 88
+                  +90 (322) 224 16 16
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-sky-400 shrink-0" />
                 <a
-                  href="tel:+905322080483"
+                  href="tel:+905446751651"
                   onClick={() => trackConversion("phone_click", "Footer Mobile Link")}
                   className="hover:text-white transition-colors font-semibold"
                 >
-                  0532 208 04 83
+                  0544 675 16 51
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <MessageCircle className="h-4 w-4 text-emerald-400 shrink-0" />
                 <a
-                  href="https://wa.me/905322080483"
+                  href="https://wa.me/905446751651"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackConversion("whatsapp_click", "Footer WhatsApp Link")}
                   className="text-emerald-400 hover:text-emerald-300 transition-colors font-semibold"
                 >
-                  WhatsApp: 0532 208 04 83
+                  WhatsApp: 0544 675 16 51
                 </a>
               </li>
               <li className="flex items-center gap-2">

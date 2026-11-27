@@ -180,12 +180,12 @@ const LOCALIZED_PAGE_META: Record<
     en: {
       title: "Contact & 24/7 Dispatch Center | Stil Asansör Çukurova / Adana",
       description:
-        "Visit Stil Asansör at Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana, call +90 (322) 503 88 88 or message +90 532 208 04 83 on WhatsApp for free shaft inspection.",
+        "Visit Stil Asansör at Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana, call +90 (322) 224 16 16 or message +90 544 675 16 51 on WhatsApp for free shaft inspection.",
     },
     ar: {
       title: "اتصل بنا ومركز خدمة العملاء والطوارئ | ستيل للمصاعد أضنة",
       description:
-        "تواصل مع ستيل للمصاعد في تشوكوروفا / أضنة عبر الهاتف 03225038888 أو واتساب 05322080483 لمعاينة مجانية.",
+        "تواصل مع ستيل للمصاعد في تشوكوروفا / أضنة عبر الهاتف 03222241616 أو واتساب 05446751651 لمعاينة مجانية.",
     },
   },
 };
@@ -587,7 +587,7 @@ export const SEO = ({
         },
         image: absoluteUrl(ogImage),
         description: resolvedDescription,
-        telephone: "+90 322 503 88 88",
+        telephone: "+90 322 224 16 16",
         email: "info@stilasansor.com.tr",
         priceRange: "₺₺",
         inLanguage: ["tr", "en", "ar"],
@@ -634,14 +634,14 @@ export const SEO = ({
         contactPoint: [
           {
             "@type": "ContactPoint",
-            telephone: "+90-322-503-88-88",
+            telephone: "+90-322-224-16-16",
             contactType: "customer service",
             areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
             availableLanguage: ["Turkish", "English", "Arabic"],
           },
           {
             "@type": "ContactPoint",
-            telephone: "+90-532-208-04-83",
+            telephone: "+90-544-675-16-51",
             contactType: "technical support",
             contactOption: "WhatsApp",
             areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38"],

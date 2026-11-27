@@ -52,7 +52,7 @@ export default function Bolgeler() {
           {
             question: "Bölgesel asansör keşfi veya kırmızı etiket raporu analizi nasıl istenir?",
             answer:
-              "+90 (322) 503 88 88 veya +90 532 208 04 83 WhatsApp hattımız üzerinden ilçe, durak sayısı veya rapor fotoğrafını ileterek ücretsiz teknik değerlendirme alabilirsiniz.",
+              "+90 (322) 224 16 16 veya +90 544 675 16 51 WhatsApp hattımız üzerinden ilçe, durak sayısı veya rapor fotoğrafını ileterek ücretsiz teknik değerlendirme alabilirsiniz.",
           },
         ]}
         breadcrumbs={[{ name: "Hizmet Bölgelerimiz", path: "/bolgeler" }]}
@@ -149,11 +149,11 @@ export default function Bolgeler() {
                   {reg.city} Detay &amp; Referanslar <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <a
-                  href="tel:+903225038888"
+                  href="tel:+903222241616"
                   onClick={() => trackConversion("phone_click", `Bölgeler Kartı Telefon: ${reg.city}`)}
                   className="text-xs font-mono font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1"
                 >
-                  <Phone className="h-3 w-3" /> (322) 503 88 88
+                  <Phone className="h-3 w-3" /> (322) 224 16 16
                 </a>
               </div>
             </article>

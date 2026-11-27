@@ -453,7 +453,7 @@ export default function ContactsPanel({ contacts, busy, onClose, onSaveContacts,
                 rows={5}
                 value={importText}
                 onChange={(e) => setImportText(e.target.value)}
-                placeholder={'Ahmet Yılmaz;ahmet@firma.com;05321112233;ABC A.Ş.;Müşteriler\nsatis@ornek.com, destek@ornek.com'}
+                placeholder={'Ahmet Yılmaz;ahmet@firma.com;05441112233;ABC A.Ş.;Müşteriler\nsatis@ornek.com, destek@ornek.com'}
                 disabled={disabled}
               />
             </label>

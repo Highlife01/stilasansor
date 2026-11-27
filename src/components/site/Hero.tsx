@@ -171,7 +171,7 @@ export const Hero = () => {
         `• Hız & Kapı Tipi: ${speedSpec} / ${doorType}\n\n` +
         `Ücretsiz kuyu keşfi ve detaylı fiyat teklifi için dönüşünüzü rica ederim.`
     );
-    window.open(`https://wa.me/905322080483?text=${wpText}`, "_blank");
+    window.open(`https://wa.me/905446751651?text=${wpText}`, "_blank");
     setShowOrderInput(false);
     setCustomerName("");
     setCustomerPhone("");
@@ -245,7 +245,7 @@ export const Hero = () => {
                 </Button>
               </Link>
               <a
-                href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulum%2C%20bak%C4%B1m%20veya%20revizyon%20i%C3%A7in%20teklif%20almak%20istiyorum."
+                href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulum%2C%20bak%C4%B1m%20veya%20revizyon%20i%C3%A7in%20teklif%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackConversion("whatsapp_click", "Hero WhatsApp CTA")}
@@ -256,7 +256,7 @@ export const Hero = () => {
                   className="rounded-full border-emerald-400/70 bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold px-6 h-12 text-sm sm:text-base shadow-lg"
                 >
                   <MessageCircle className="mr-2 h-4 w-4" />
-                  WhatsApp: 0532 208 04 83
+                  WhatsApp: 0544 675 16 51
                 </Button>
               </a>
             </div>
@@ -565,7 +565,7 @@ export const Hero = () => {
                       >
                         {submittingOrder
                           ? "Hazırlanıyor..."
-                          : "WhatsApp'tan Gönder (0532 208 04 83)"}
+                          : "WhatsApp'tan Gönder (0544 675 16 51)"}
                       </Button>
                       <Button
                         type="button"

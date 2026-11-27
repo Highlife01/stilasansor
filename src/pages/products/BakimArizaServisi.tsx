@@ -17,7 +17,7 @@ const faqs: FAQItem[] = [
   {
     question: "Adana içi acil kurtarma ve arıza hattınız kaçta açık?",
     answer:
-      "+90 (322) 503 88 88 merkez numaramız ve +90 532 208 04 83 WhatsApp servis hattımız üzerinden haftanın 7 günü 24 saat kesintisiz arıza ve kurtarma müdahalesi sağlıyoruz.",
+      "+90 (322) 224 16 16 merkez numaramız ve +90 544 675 16 51 WhatsApp servis hattımız üzerinden haftanın 7 günü 24 saat kesintisiz arıza ve kurtarma müdahalesi sağlıyoruz.",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function BakimArizaServisi() {
                 </Button>
               </Link>
               <a
-                href="tel:+903225038888"
+                href="tel:+903222241616"
                 onClick={() => trackConversion("phone_click", "BakimAriza Acil Telefon")}
               >
                 <Button
@@ -73,7 +73,7 @@ export default function BakimArizaServisi() {
                   className="rounded-xl border-emerald-500 text-emerald-700 hover:bg-emerald-50 font-bold text-xs sm:text-sm h-12 px-6"
                 >
                   <PhoneCall className="mr-2 h-4 w-4" />
-                  Acil Hat: (322) 503 88 88
+                  Acil Hat: (322) 224 16 16
                 </Button>
               </a>
             </div>

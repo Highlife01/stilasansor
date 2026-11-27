@@ -70,13 +70,13 @@ export const GoogleMapLocation = () => {
                   Google Haritalar&apos;da Yol Tarifi Al
                 </Button>
               </a>
-              <a href="tel:+903225038888">
+              <a href="tel:+903222241616">
                 <Button
                   variant="outline"
                   className="rounded-xl border-slate-300 bg-white text-slate-800 hover:bg-slate-50 text-xs font-bold h-11 px-4"
                 >
                   <Phone className="mr-1.5 h-4 w-4 text-sky-600" />
-                  (322) 503 88 88
+                  (322) 224 16 16
                 </Button>
               </a>
             </div>
