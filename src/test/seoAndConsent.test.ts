@@ -12,6 +12,9 @@ import {
 import { SEO_KEYWORD_DATABASE, detectKeywordCannibalization } from "@/data/seoKeywordMap";
 import { GEO_QUESTIONS_DATABASE } from "@/data/geoQuestionsData";
 import { trackConversion } from "@/lib/conversionTracker";
+import { LanguageProvider } from "@/context/LanguageContext";
+import { Hero } from "@/components/site/Hero";
+import { ElevatorConfiguratorSection } from "@/components/site/ElevatorConfiguratorSection";
 import fs from "fs";
 import path from "path";
 
@@ -329,5 +332,43 @@ describe("6. SEO + GEO Master Audit, Keyword Strategy & CRO Conversion Gating", 
     calls.length = 0;
     trackConversion("whatsapp_click", "Red Sonrası");
     expect(calls.length).toBe(0);
+  });
+
+  it("Hero renders cleanly without the configurator card, and ElevatorConfiguratorSection renders below on Index", () => {
+    const { container: heroContainer, unmount: unmountHero } = render(
+      React.createElement(
+        LanguageProvider,
+        null,
+        React.createElement(
+          MemoryRouter,
+          { initialEntries: ["/"] },
+          React.createElement(Hero)
+        )
+      )
+    );
+    expect(heroContainer.textContent).not.toContain("Sistem, Durak & Kabin Seçin");
+    expect(heroContainer.querySelector('a[href="#kesif-yapilandirici"]')).not.toBeNull();
+    unmountHero();
+
+    const { container: cfgContainer, unmount: unmountCfg } = render(
+      React.createElement(
+        MemoryRouter,
+        { initialEntries: ["/"] },
+        React.createElement(ElevatorConfiguratorSection)
+      )
+    );
+    expect(cfgContainer.querySelector("section#kesif-yapilandirici")).not.toBeNull();
+    expect(cfgContainer.textContent).toContain("Asansör Keşif & Bakım Yapılandırıcı");
+    expect(cfgContainer.textContent).toContain("Sistem, Durak & Kabin Seçin");
+    unmountCfg();
+
+    const indexSource = fs.readFileSync(
+      path.resolve(__dirname, "../pages/Index.tsx"),
+      "utf-8"
+    );
+    expect(indexSource.indexOf("<Hero />")).toBeGreaterThan(-1);
+    expect(indexSource.indexOf("<ElevatorConfiguratorSection />")).toBeGreaterThan(
+      indexSource.indexOf("<Hero />")
+    );
   });
 });

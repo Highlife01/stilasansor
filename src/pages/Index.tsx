@@ -3,6 +3,7 @@ import { Hero } from "@/components/site/Hero";
 import { Stats } from "@/components/site/Stats";
 import { Services } from "@/components/site/Services";
 import { QualityProcessFlow } from "@/components/site/QualityProcessFlow";
+import { ElevatorConfiguratorSection } from "@/components/site/ElevatorConfiguratorSection";
 import { Projects } from "@/components/site/Projects";
 import { Testimonials } from "@/components/site/Testimonials";
 import { SeoGeoFaqSection, HOME_GEO_FAQS } from "@/components/site/SeoGeoFaqSection";
@@ -38,6 +39,7 @@ const Index = () => {
       <Stats />
       <Services />
       <QualityProcessFlow />
+      <ElevatorConfiguratorSection />
       <Projects />
       <Testimonials />
       <SeoGeoFaqSection />

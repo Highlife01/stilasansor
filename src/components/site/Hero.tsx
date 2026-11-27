@@ -1,17 +1,8 @@
-import { useState, useEffect, useRef } from "react";
-import { ArrowRight, Calculator, MessageCircle } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ArrowRight, Calculator, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { submitPublicLead } from "@/lib/adminStorage";
-import {
-  checkSubmissionCooldown,
-  isHoneypotTripped,
-  markFormSubmitted,
-  validatePublicLeadInput,
-} from "@/lib/formGuard";
 import { useLanguage } from "@/context/LanguageContext";
-import { CABIN_DESIGN_ALTERNATIVES } from "@/data/cabinDesigns";
-import { toast } from "sonner";
 import { trackConversion } from "@/lib/conversionTracker";
 
 import slidePassenger from "@/assets/elev-passenger-luxury.jpg";
@@ -23,69 +14,39 @@ import slideFreight from "@/assets/elev-freight-industrial.jpg";
 const heroSlides = [
   {
     image: slidePassenger,
-    badge: "20+ Yıllık Tecrübe • TS EN 81-20 & CE Uyumlu Montaj",
+    badge: "TS EN 81-20 & CE Uyumlu Montaj",
     caption: "MRL Dişlisiz Yolcu Asansörlerinde Sessiz VVVF Sürüş Konforu ve Paslanmaz Kabin Tasarımları",
+    metric: "4–21 Kişi • 320–1600 kg",
   },
   {
     image: slidePanoramic,
     badge: "Panoramik Lamine Cam Asansör Sistemleri",
     caption: "AVM, Otel ve İş Merkezleri İçin 180° / 360° Görüş Açılı Mimari Cam Kabinler",
+    metric: "180° / 360° Lamine Cam",
   },
   {
     image: slideMaintenance,
-    badge: "4500+ Bakım & Servis • Hızlı Teknik Müdahale",
+    badge: "4500+ Bakım & Hızlı Teknik Müdahale",
     caption: "Adana ve Çukurova Genelinde TSE HYB Belgeli Periyodik Bakım ve Hızlı Kurtarma Ekipleri",
+    metric: "TSE HYB Yetkili Servis",
   },
   {
     image: slideHospital,
     badge: "Hastane & Sedye Asansörleri • AISI 304 İnox",
     caption: "Sağlık Kuruluşlarına Özel Milimetrik Kat Hizalama, Antibakteriyel Kabin ve UPS Güç Desteği",
+    metric: "1600–2500 kg • UPS Tahliye",
   },
   {
     image: slideFreight,
-    badge: "Yük, Araç & Sanayi Asansörleri (1000–10000 kg)",
+    badge: "Yük, Araç & Sanayi Asansörleri",
     caption: "Fabrika, Depo ve Otopark Projeleri İçin Yüksek Taşıma Kapasiteli Ağır Hizmet Sistemleri",
+    metric: "1000–10.000 kg Kapasite",
   },
-];
-
-const ELEVATOR_MODELS = [
-  { id: "insan-630", name: "İnsan (Yolcu) Asansörü — MRL Dişlisiz (8 Kişi / 630 kg)", capacity: 630, stops: 6 },
-  { id: "insan-1000", name: "Konut & Plaza Asansörü — VVVF (13 Kişi / 1000 kg)", capacity: 1000, stops: 10 },
-  { id: "panoramik", name: "Panoramik Cam Asansör (AVM & Otel — 8–16 Kişi)", capacity: 1000, stops: 5 },
-  { id: "sedye-2000", name: "Sedye & Hastane Asansörü (2000 kg / AISI 304 İnox)", capacity: 2000, stops: 6 },
-  { id: "yuk-3000", name: "Yük & Araç Asansörü (2000–5000 kg Hidrolik/Halatlı)", capacity: 3000, stops: 4 },
-  { id: "villa-engelli", name: "Villa (Homelift) & Engelli Platformu (320–400 kg)", capacity: 400, stops: 3 },
-  { id: "bakim-revizyon", name: "Aylık Periyodik Bakım veya Yeşil Etiket Revizyonu", capacity: 630, stops: 8 },
-];
-
-const DRIVE_OPTIONS = [
-  { id: "MRL Dişlisiz (VVVF)", spec: "Makine Dairesiz • %40 Tasarruf" },
-  { id: "Hidrolik Tahrik", spec: "Düşük Kuyu Dibi • Ağır Yük" },
-  { id: "Bakım / Revizyon", spec: "TSE HYB • EN 81-80 Uyum" },
 ];
 
 export const Hero = () => {
   const { t } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
-
-  const [selectedDrive, setSelectedDrive] = useState("MRL Dişlisiz (VVVF)");
-  const [selectedModelId, setSelectedModelId] = useState(ELEVATOR_MODELS[0].id);
-  const [stopsCount, setStopsCount] = useState<number>(6);
-  const [capacityKg, setCapacityKg] = useState<number>(630);
-  const [shaftCount, setShaftCount] = useState<number>(1);
-  const [cabinFinish, setCabinFinish] = useState(CABIN_DESIGN_ALTERNATIVES[0].name);
-  const [speedSpec, setSpeedSpec] = useState("1.0 m/sn");
-  const [doorType, setDoorType] = useState("Tam Otomatik Teleskopik (Paslanmaz)");
-  const [customerName, setCustomerName] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
-  const [websiteTrap, setWebsiteTrap] = useState("");
-  const [showOrderInput, setShowOrderInput] = useState(false);
-  const [submittingOrder, setSubmittingOrder] = useState(false);
-  const [submittedConfirmation, setSubmittedConfirmation] = useState<{
-    id: string;
-    trackingPin: string;
-  } | null>(null);
-  const formLoadedAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -94,95 +55,23 @@ export const Hero = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const selectedModel = ELEVATOR_MODELS.find((m) => m.id === selectedModelId) || ELEVATOR_MODELS[0];
-
-  const handleModelChange = (id: string) => {
-    setSelectedModelId(id);
-    const found = ELEVATOR_MODELS.find((m) => m.id === id);
-    if (found) {
-      setCapacityKg(found.capacity);
-      setStopsCount(found.stops);
-    }
+  const handlePrevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
   };
 
-  const handleQuickOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (submittingOrder) return;
-    if (isHoneypotTripped(websiteTrap)) {
-      setShowOrderInput(false);
-      return;
-    }
-
-    const validation = validatePublicLeadInput({
-      name: customerName,
-      phone: customerPhone,
-    });
-    if (!validation.ok) {
-      toast.error(validation.error || "Lütfen adınızı ve geçerli telefon numaranızı giriniz.");
-      return;
-    }
-
-    const cooldown = checkSubmissionCooldown("hero_quick_quote");
-    if (!cooldown.allowed) {
-      toast.error(`Spam koruması: Lütfen ${cooldown.waitSeconds} saniye bekleyip tekrar deneyin.`);
-      return;
-    }
-
-    setSubmittingOrder(true);
-    const result = await submitPublicLead({
-      kind: "quote",
-      customerName: customerName.trim(),
-      phone: customerPhone.trim(),
-      city: "Çukurova / Adana (Asansör Konfigüratörü)",
-      leadSource: "Ana Sayfa Asansör Konfigüratörü",
-      productType: `[${selectedDrive}] ${selectedModel.name} [${cabinFinish}]`,
-      specification: `${speedSpec} • ${doorType} • EN 81-20`,
-      dimensions: `${stopsCount} Durak / ${capacityKg} kg (${shaftCount} Kuyu)`,
-      totalQty: shaftCount,
-      website: websiteTrap,
-      formElapsedMs: Date.now() - formLoadedAtRef.current,
-    });
-    setSubmittingOrder(false);
-
-    if (!result.ok || !result.id) {
-      toast.error(result.error || "Talebiniz oluşturulamadı. Lütfen tekrar deneyin.");
-      return;
-    }
-
-    markFormSubmitted("hero_quick_quote");
-    trackConversion("quote_form_submit", `Hero Konfigüratör: ${selectedDrive} / ${selectedModel.name}`);
-    const trackingPin = result.trackingPin || "";
-    setSubmittedConfirmation({ id: result.id, trackingPin });
-
-    toast.success(
-      `Talebiniz (#${result.id} • Takip PIN: ${trackingPin}) kaydedildi! WhatsApp hattına aktarılıyorsunuz.`
-    );
-
-    const wpText = encodeURIComponent(
-      `Merhaba Stil Asansör,\nWeb sitenizdeki Asansör Keşif Yapılandırıcıdan teklif rica ediyorum:\n\n` +
-        `• Talep No: ${result.id}\n` +
-        (trackingPin ? `• Takip PIN: ${trackingPin}\n` : "") +
-        `• Ad Soyad / Firma: ${customerName}\n` +
-        `• Telefon: ${customerPhone}\n` +
-        `• Tahrik / Hizmet: ${selectedDrive}\n` +
-        `• Asansör Modeli: ${selectedModel.name}\n` +
-        `• Durak & Kapasite: ${stopsCount} Durak / ${capacityKg} kg (${shaftCount} Ünite)\n` +
-        `• Kabin Kaplaması: ${cabinFinish}\n` +
-        `• Hız & Kapı Tipi: ${speedSpec} / ${doorType}\n\n` +
-        `Ücretsiz kuyu keşfi ve detaylı fiyat teklifi için dönüşünüzü rica ederim.`
-    );
-    window.open(`https://wa.me/905446751651?text=${wpText}`, "_blank");
-    setShowOrderInput(false);
-    setCustomerName("");
-    setCustomerPhone("");
+  const handleNextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
   };
+
+  const activeSlide = heroSlides[currentSlide];
 
   return (
-    <section className="relative min-h-[88vh] flex items-center overflow-hidden pt-28 lg:pt-36 pb-24 bg-[#040f26]">
+    <section className="relative min-h-[78vh] lg:min-h-[84vh] flex items-center overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-20 bg-[#020817]">
+      {/* Vivid Full-Bleed Slide Background with Directional High-Contrast Scrim */}
       <div className="absolute inset-0 z-0">
         {heroSlides.map((slide, index) => (
           <div
-            key={index}
+            key={slide.badge}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
               index === currentSlide ? "opacity-100 scale-100" : "opacity-0 scale-105"
             }`}
@@ -195,50 +84,81 @@ export const Hero = () => {
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
               decoding={index === 0 ? "sync" : "async"}
-              className="w-full h-full object-cover object-center brightness-[0.82] contrast-[1.05]"
+              className="w-full h-full object-cover object-center brightness-[0.92] contrast-[1.12] saturate-[1.08]"
             />
           </div>
         ))}
+        {/* Strong Dark Scrim Behind Left Text & Softer Atmospheric Vignette on Right Showcase */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 lg:hidden"
           style={{
             background:
-              "linear-gradient(95deg, rgba(4, 15, 38, 0.90) 0%, rgba(4, 15, 38, 0.72) 52%, rgba(4, 15, 38, 0.48) 100%)",
+              "linear-gradient(180deg, rgba(2, 8, 23, 0.90) 0%, rgba(2, 8, 23, 0.84) 60%, rgba(2, 8, 23, 0.95) 100%)",
           }}
         />
         <div
-          className="absolute inset-0"
+          className="hidden lg:block absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(4, 15, 38, 0.55) 0%, rgba(4, 15, 38, 0.15) 42%, rgba(4, 15, 38, 0.98) 100%)",
+              "linear-gradient(96deg, rgba(2, 8, 23, 0.97) 0%, rgba(2, 8, 23, 0.92) 44%, rgba(2, 8, 23, 0.56) 72%, rgba(2, 8, 23, 0.34) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background: "linear-gradient(180deg, transparent 0%, rgba(2, 8, 23, 0.96) 100%)",
           }}
         />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Primary Hero Copy & High-Contrast Action Controls */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-400/35 text-amber-200 text-xs font-semibold tracking-wide">
-              <span>{t("heroBadge", "STİLL ASANSÖRLERİ® • 1972’den Günümüze Adana Merkezli")}</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-amber-100 text-xs font-bold tracking-wide shadow-md backdrop-blur-md">
+              <span>{t("heroBadge", "STİL ASANSÖR • 1972’den Günümüze Adana Merkezli")}</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.1] tracking-tight text-white break-words">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.45rem] font-extrabold leading-[1.08] tracking-tight text-white break-words [text-shadow:0_4px_24px_rgba(2,8,23,0.92)]">
               {t("heroTitle1", "Adana ve Çevre İllerde")}{" "}
               <span className="text-sky-300">
                 {t("heroTitleHighlight", "Profesyonel Asansör")}
               </span>{" "}
-              {t("heroTitleHighlight2", "Çözümleri")}
+              {t("heroTitle2", "Montaj, Bakım ve")}{" "}
+              <span className="text-amber-300">
+                {t("heroTitleHighlight2", "Revizyon Çözümleri")}
+              </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-              Geçmişten gelen tecrübe, geleceğe yükselen teknoloji. 1972’de İstanbul Silivri’de başlayan yarım asrı aşan marka geçmişimizle; Adana merkez, Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB ve çevre illerde imalat, montaj, bakım ve modernizasyon hizmeti sunuyoruz.
+            <p className="text-base sm:text-lg text-slate-100 font-normal max-w-2xl leading-relaxed [text-shadow:0_2px_14px_rgba(2,8,23,0.9)]">
+              {t(
+                "heroDesc",
+                "Geçmişten gelen tecrübe, geleceğe yükselen teknoloji. 1972’de İstanbul Silivri’de başlayan yarım asrı aşan marka geçmişimizle; Adana merkez, Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB ve çevre illerde imalat, montaj, bakım ve modernizasyon hizmeti sunuyoruz."
+              )}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            {/* High-Contrast Assurance Pills */}
+            <div className="flex flex-wrap gap-2.5">
+              {[
+                t("heroCert1", "50+ Yıllık Tecrübe (1972)"),
+                t("heroCert2", "TS EN 81-20 & CE Belgeli"),
+                t("heroCert3", "Hızlı Arıza Müdahale Ekibi"),
+              ].map((cert) => (
+                <div
+                  key={cert}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#040f26]/95 border border-sky-400/45 text-white text-xs font-bold shadow-md"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-sky-300 shrink-0" />
+                  <span>{cert}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link to="/iletisim">
                 <Button
                   size="lg"
-                  className="rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-7 h-12 text-sm sm:text-base shadow-lg group transition-all"
+                  className="rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold px-7 h-12 text-sm sm:text-base shadow-[0_12px_32px_rgba(56,189,248,0.4)] group transition-all"
                 >
                   {t("heroCtaQuote", "Ücretsiz Kuyu Keşfi İste")}
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -252,333 +172,93 @@ export const Hero = () => {
               >
                 <Button
                   size="lg"
-                  variant="outline"
-                  className="rounded-full border-emerald-400/70 bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold px-6 h-12 text-sm sm:text-base shadow-lg"
+                  className="rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold px-6 h-12 text-sm sm:text-base shadow-[0_12px_32px_rgba(52,211,153,0.35)]"
                 >
                   <MessageCircle className="mr-2 h-4 w-4" />
                   WhatsApp: 0544 675 16 51
                 </Button>
               </a>
-            </div>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1.5">
-                {heroSlides.map((s, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setCurrentSlide(idx)}
-                    aria-label={s.badge}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === currentSlide ? "w-7 bg-sky-400" : "w-2 bg-white/40 hover:bg-white/75"
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className="text-xs text-slate-300 font-medium">
-                {heroSlides[currentSlide].badge}
-              </span>
+              <a
+                href="#kesif-yapilandirici"
+                className="inline-flex items-center justify-center rounded-full border-2 border-white/65 bg-white/15 hover:bg-white/25 text-white font-bold px-5 h-12 text-sm backdrop-blur-md transition-colors"
+              >
+                <Calculator className="mr-2 h-4 w-4 text-sky-300" />
+                {t("heroCtaCalculator", "Asansör Keşif Yapılandırıcı ↓")}
+              </a>
             </div>
           </div>
 
+          {/* Right Side Unobstructed Elevator Photography Showcase Frame */}
           <div className="lg:col-span-5">
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-[0_24px_60px_rgba(15,23,42,0.35)] relative overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-sky-600 grid place-items-center text-white shadow-md">
-                    <Calculator className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="font-display text-[10px] uppercase tracking-[0.14em] text-sky-600 block font-bold">
-                      Asansör Keşif &amp; Bakım Yapılandırıcı
-                    </span>
-                    <h2 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
-                      Sistem, Durak &amp; Kabin Seçin
-                    </h2>
-                  </div>
-                </div>
-                <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold shrink-0">
-                  CE • EN 81-20
+            <div className="rounded-3xl overflow-hidden border-2 border-white/30 bg-[#040f26]/95 shadow-[0_28px_70px_rgba(0,0,0,0.8)]">
+              <div className="relative aspect-[16/11] bg-slate-950 overflow-hidden">
+                <img
+                  src={activeSlide.image}
+                  alt={activeSlide.badge}
+                  width={1280}
+                  height={720}
+                  className="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.08] transition-all duration-700"
+                />
+                <div
+                  className="absolute inset-x-0 bottom-0 h-20"
+                  style={{
+                    background: "linear-gradient(180deg, transparent 0%, rgba(4, 15, 38, 0.92) 100%)",
+                  }}
+                />
+                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#020817]/90 border border-sky-400/60 text-sky-200 text-[11px] font-bold shadow-lg backdrop-blur-md">
+                  {activeSlide.badge}
+                </span>
+                <span className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-[#020817]/90 border border-white/25 text-white text-[11px] font-mono font-bold shadow-lg">
+                  0{currentSlide + 1} / 0{heroSlides.length}
                 </span>
               </div>
 
-              <form onSubmit={handleQuickOrder} className="space-y-3">
-                <div className="sr-only" aria-hidden="true">
-                  <label htmlFor="hero-company-website">Web Sitesi</label>
-                  <input
-                    id="hero-company-website"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={websiteTrap}
-                    onChange={(e) => setWebsiteTrap(e.target.value)}
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                    1. Tahrik / Hizmet Türü Seçin
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {DRIVE_OPTIONS.map((b) => {
-                      const active = selectedDrive === b.id;
-                      return (
-                        <button
-                          key={b.id}
-                          type="button"
-                          onClick={() => setSelectedDrive(b.id)}
-                          className={`rounded-xl border px-2.5 py-2 text-left transition-all ${
-                            active
-                              ? "border-sky-600 bg-sky-50 ring-2 ring-sky-500/20"
-                              : "border-slate-200 bg-slate-50 hover:border-sky-300"
-                          }`}
-                        >
-                          <div className={`text-[11px] font-extrabold truncate ${active ? "text-sky-700" : "text-slate-900"}`}>
-                            {b.id}
-                          </div>
-                          <div className="text-[9px] font-mono text-slate-500 truncate">{b.spec}</div>
-                        </button>
-                      );
-                    })}
+              <div className="p-4 sm:p-5 space-y-3.5 bg-[#040f26] border-t border-white/15">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                      {activeSlide.metric}
+                    </div>
+                    <p className="text-sm text-white font-semibold leading-snug">
+                      {activeSlide.caption}
+                    </p>
                   </div>
                 </div>
 
-                <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">
-                    2. Asansör Tipi / Hizmet Paketi Seçin
-                  </label>
-                  <select
-                    value={selectedModelId}
-                    onChange={(e) => handleModelChange(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold focus:outline-none focus:border-sky-600 focus:bg-white transition-colors"
-                  >
-                    {ELEVATOR_MODELS.map((item) => (
-                      <option key={item.id} value={item.id} className="bg-white text-slate-900">
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="text-[11px] font-bold text-slate-600 block mb-1">
-                    Standart Kapasite Şablonları
-                  </label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      { l: "4 Kişi / 320kg", cap: 320, st: 4 },
-                      { l: "6 Kişi / 480kg", cap: 480, st: 6 },
-                      { l: "8 Kişi / 630kg", cap: 630, st: 8 },
-                      { l: "10 Kişi / 800kg", cap: 800, st: 10 },
-                      { l: "13 Kişi / 1000kg", cap: 1000, st: 12 },
-                      { l: "26 Kişi Sedye", cap: 2000, st: 6 },
-                    ].map((preset) => (
+                <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                  <div className="flex items-center gap-1.5">
+                    {heroSlides.map((s, idx) => (
                       <button
-                        key={preset.l}
+                        key={s.badge}
                         type="button"
-                        onClick={() => {
-                          setCapacityKg(preset.cap);
-                          setStopsCount(preset.st);
-                        }}
-                        className={`text-[10px] font-mono px-2 py-1 rounded-lg border font-bold transition-colors ${
-                          capacityKg === preset.cap
-                            ? "bg-sky-600 text-white border-sky-600"
-                            : "bg-slate-50 text-slate-700 border-slate-200 hover:border-sky-300"
+                        onClick={() => setCurrentSlide(idx)}
+                        aria-label={s.badge}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          idx === currentSlide ? "w-8 bg-sky-400" : "w-2 bg-white/40 hover:bg-white/80"
                         }`}
-                      >
-                        {preset.l}
-                      </button>
+                      />
                     ))}
                   </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-2.5">
-                  <div>
-                    <label className="text-[11px] font-bold text-slate-700 block mb-1">Durak Sayısı</label>
-                    <input
-                      type="number"
-                      min={2}
-                      max={45}
-                      value={stopsCount}
-                      onChange={(e) => setStopsCount(Math.max(2, Number(e.target.value) || 2))}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono text-sm font-bold focus:outline-none focus:border-sky-600 focus:bg-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-bold text-slate-700 block mb-1">Kapasite (kg)</label>
-                    <input
-                      type="number"
-                      min={250}
-                      max={10000}
-                      step={50}
-                      value={capacityKg}
-                      onChange={(e) => setCapacityKg(Math.max(250, Number(e.target.value) || 630))}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono text-sm font-bold focus:outline-none focus:border-sky-600 focus:bg-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-bold text-slate-700 block mb-1">Kuyu / Ünite</label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={20}
-                      value={shaftCount}
-                      onChange={(e) => setShaftCount(Math.max(1, Number(e.target.value) || 1))}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 font-mono text-sm font-bold focus:outline-none focus:border-sky-600 focus:bg-white"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-2.5">
-                  <div>
-                    <label className="text-[11px] font-bold text-slate-700 block mb-1">Kabin Kaplama</label>
-                    <select
-                      value={cabinFinish}
-                      onChange={(e) => setCabinFinish(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
-                    >
-                      {CABIN_DESIGN_ALTERNATIVES.map((c) => (
-                        <option key={c.id} value={c.name}>
-                          {c.name} ({c.code})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-bold text-slate-700 block mb-1">Nominal Hız</label>
-                    <select
-                      value={speedSpec}
-                      onChange={(e) => setSpeedSpec(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
-                    >
-                      <option value="0.63 m/sn">0.63 m/sn (Ekonomik)</option>
-                      <option value="1.0 m/sn">1.0 m/sn (Standart)</option>
-                      <option value="1.6 m/sn">1.6 m/sn (Yüksek Kat)</option>
-                      <option value="2.0 m/sn">2.0 m/sn (Plaza Hızlı)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-bold text-slate-700 block mb-1">Kat Kapısı</label>
-                    <select
-                      value={doorType}
-                      onChange={(e) => setDoorType(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
-                    >
-                      <option value="Tam Otomatik Teleskopik (Paslanmaz)">Tam Otomatik Paslanmaz</option>
-                      <option value="Tam Otomatik Camlı (Panoramik)">Tam Otomatik Camlı</option>
-                      <option value="Merkezi (Ortadan Açılır)">Merkezi (Ortadan Açılır)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-sky-50/90 border border-sky-200 p-3.5 flex items-center justify-between">
-                  <div>
-                    <div className="text-[11px] text-slate-700 font-semibold">
-                      Konfigürasyon: <span className="text-slate-900 font-mono font-bold">{stopsCount} Durak • {capacityKg} kg</span> ({shaftCount} Kuyu)
-                    </div>
-                    <div className="text-[11px] text-sky-800 font-medium mt-0.5 truncate max-w-[260px]">
-                      {selectedDrive} • {cabinFinish} • {speedSpec}
-                    </div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <span className="inline-block text-[10px] font-mono font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">
-                      Ücretsiz Kuyu Keşfi
-                    </span>
-                  </div>
-                </div>
-
-                {submittedConfirmation && (
-                  <div className="rounded-2xl bg-emerald-50 border border-emerald-300 p-3 text-xs text-emerald-950 flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <span className="font-bold">Talep Kaydedildi:</span>{" "}
-                      <span className="font-mono font-extrabold">{submittedConfirmation.id}</span>
-                      {submittedConfirmation.trackingPin && (
-                        <>
-                          {" • "}Takip PIN:{" "}
-                          <span className="font-mono font-extrabold bg-emerald-200 px-1.5 py-0.5 rounded">
-                            {submittedConfirmation.trackingPin}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                    <Link
-                      to={`/siparis-takip?id=${encodeURIComponent(submittedConfirmation.id)}${
-                        submittedConfirmation.trackingPin
-                          ? `&pin=${encodeURIComponent(submittedConfirmation.trackingPin)}`
-                          : ""
-                      }`}
-                      className="font-bold text-emerald-800 underline hover:text-emerald-950"
-                    >
-                      Takip Ekranı →
-                    </Link>
-                  </div>
-                )}
-
-                {!showOrderInput ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <Button
+                  <div className="flex items-center gap-1.5">
+                    <button
                       type="button"
-                      onClick={() => {
-                        formLoadedAtRef.current = Date.now();
-                        setShowOrderInput(true);
-                      }}
-                      className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-11 text-xs shadow-md"
+                      onClick={handlePrevSlide}
+                      aria-label="Önceki slayt"
+                      className="h-8 w-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white grid place-items-center transition-colors"
                     >
-                      <MessageCircle className="mr-1.5 h-4 w-4" />
-                      WhatsApp&apos;tan Keşif / Teklif Al
-                    </Button>
-                    <Link to="/hesaplama" className="w-full">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className="w-full rounded-xl border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold h-11 text-xs"
-                      >
-                        Çoklu Kuyu &amp; Bakım Hesapla →
-                      </Button>
-                    </Link>
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextSlide}
+                      aria-label="Sonraki slayt"
+                      className="h-8 w-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white grid place-items-center transition-colors"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
                   </div>
-                ) : (
-                  <div className="space-y-2.5 pt-2 border-t border-slate-200 animate-fade-up">
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <input
-                        type="text"
-                        required
-                        placeholder="Adınız / Site / Firma *"
-                        value={customerName}
-                        onChange={(e) => setCustomerName(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs focus:outline-none focus:border-sky-600"
-                      />
-                      <input
-                        type="tel"
-                        required
-                        placeholder="Telefon Numaranız *"
-                        value={customerPhone}
-                        onChange={(e) => setCustomerPhone(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs focus:outline-none focus:border-sky-600"
-                      />
-                    </div>
-                    <div className="flex gap-2">
-                      <Button
-                        type="submit"
-                        disabled={submittingOrder}
-                        className="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-10 text-xs"
-                      >
-                        {submittingOrder
-                          ? "Hazırlanıyor..."
-                          : "WhatsApp'tan Gönder (0544 675 16 51)"}
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        onClick={() => setShowOrderInput(false)}
-                        className="text-xs text-slate-600 hover:text-slate-900 h-10 px-3"
-                      >
-                        İptal
-                      </Button>
-                    </div>
-                  </div>
-                )}
-              </form>
+                </div>
+              </div>
             </div>
           </div>
         </div>
