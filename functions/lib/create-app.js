@@ -5,6 +5,7 @@ const { publicError, toClient } = require('./errors');
 const { allow, clientIp } = require('./rate');
 const { listMessages, inboxPreview, readMessage, readAttachment, setSeen, setFlagged, deleteMessage, moveMessage, applyBulk, readRawMessage, listAllFolders, createCustomFolder, searchAcrossAccounts } = require('./imap-mail');
 const { deliver } = require('./smtp-mail');
+const { notifyPublicLead } = require('./lead-notify');
 const { upsertUser, maybeBootstrap, listAuthorized, requireAccount, canCreateMailbox } = require('./access');
 const { getAdminOverview, inviteUser, acceptInvitations, setUserAccess } = require('./admin-management');
 const { createMailbox, updateMailboxName, testMailboxConnection, setMailboxEnabled, removeMailboxAccess } = require('./create-mailbox');
@@ -211,6 +212,9 @@ function createApp(options = {}) {
   const getTelegramBotToken = typeof options.getTelegramBotToken === 'function'
     ? options.getTelegramBotToken
     : () => String(process.env.TELEGRAM_BOT_TOKEN || '');
+  const notifyLead = typeof options.notifyPublicLead === 'function'
+    ? options.notifyPublicLead
+    : notifyPublicLead;
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -1047,7 +1051,33 @@ function createApp(options = {}) {
       }),
     ]);
 
-    res.json({ ok: true, id: refId, messageId: refId, trackingPin, date: dateStr });
+    const notifyResult = await notifyLead({
+      store,
+      lead: {
+        refId,
+        kind: body.kind === 'quote' ? 'quote' : 'contact',
+        customerName,
+        phone,
+        email,
+        city,
+        siteName,
+        leadSource: textField(body.leadSource || 'İletişim Formu', 80),
+        glassType,
+        dimensions,
+        notes,
+        trackingPin,
+        dateStr,
+      },
+    });
+
+    res.json({
+      ok: true,
+      id: refId,
+      messageId: refId,
+      trackingPin,
+      date: dateStr,
+      mailNotified: Boolean(notifyResult && notifyResult.sent),
+    });
   }));
 
   app.use('/api', (_req, res) => {

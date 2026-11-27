@@ -31,7 +31,7 @@ export default function Bolgeler() {
     <main className="min-h-screen bg-slate-50 text-slate-900 pt-28 lg:pt-32">
       <SEO
         title="Hizmet Bölgelerimiz: Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri, Niğde | Stil Asansör"
-        description="Adana Çukurova (Mahfesığmaz Mah. 79006. Sk. No:1) merkezimizden Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde illerine asansör montaj, periyodik bakım ve yeşil etiket revizyonu."
+        description="Adana Çukurova (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) merkezimizden Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde illerine asansör montaj, periyodik bakım ve yeşil etiket revizyonu."
         canonicalPath="/bolgeler"
         keywords={[
           "adana asansör firması",
@@ -47,7 +47,7 @@ export default function Bolgeler() {
           {
             question: "Stil Asansör hangi illerde kurulum, bakım ve revizyon hizmeti veriyor?",
             answer:
-              "Adana Çukurova (Mahfesığmaz Mah. 79006. Sk. No:1) merkezimizden Adana geneli (Çukurova, Seyhan, Yüreğir, Sarıçam) ile Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde illerindeki projelere aktif kurulum ve servis hizmeti sunuyoruz.",
+              "Adana Çukurova (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) merkezimizden Adana geneli (Çukurova, Seyhan, Yüreğir, Sarıçam) ile Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde illerindeki projelere aktif kurulum ve servis hizmeti sunuyoruz.",
           },
           {
             question: "Bölgesel asansör keşfi veya kırmızı etiket raporu analizi nasıl istenir?",
@@ -71,7 +71,7 @@ export default function Bolgeler() {
                 Bölgesel Servis &amp; <span className="text-gradient">Proje Ağımız</span>
               </h1>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-                Adana Çukurova&apos;daki (<strong>Mahfesığmaz Mah. 79006. Sk. No:1</strong>) merkez mühendislik üssümüzden 7 ilde sıfır MRL/hidrolik asansör montajı, kırmızı etiket revizyonu ve aylık periyodik bakım organizasyonu yürütüyoruz.
+                Adana Çukurova&apos;daki (<strong>Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D</strong>) merkez mühendislik üssümüzden 7 ilde sıfır MRL/hidrolik asansör montajı, kırmızı etiket revizyonu ve aylık periyodik bakım organizasyonu yürütüyoruz.
               </p>
             </div>
             <div className="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">

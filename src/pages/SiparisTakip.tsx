@@ -310,7 +310,7 @@ export default function SiparisTakip() {
                     Canlı Montaj &amp; Revizyon Durumu
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana Mühendislik Merkezi
+                    Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana Mühendislik Merkezi
                   </p>
                 </div>
                 {matchedQuote.status === "cancelled" ? (

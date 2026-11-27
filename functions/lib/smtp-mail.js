@@ -6,7 +6,7 @@ const { sanitizeMailHtml, textToHtml, visibleText } = require('./sanitize-mail')
 const { appendSent, readThread, markAnswered, resolvePublicHost } = require('./imap-mail');
 const { readArchivedThread } = require('./mail-archive');
 const { validateResolvedAttachments } = require('./attachments');
-const { parseAddressList } = require('./email-address');
+const { parseAddressList, isStrictEmail } = require('./email-address');
 
 function cleanSubject(value) {
   return String(value || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 500);
@@ -226,10 +226,43 @@ async function deliver(account, input) {
   return response;
 }
 
+/**
+ * Send a lightweight notification email via the vetted SMTP transport
+ * without opening an IMAP connection to append a Sent copy.
+ */
+async function sendNotification(account, { to, subject, text, html, replyTo } = {}) {
+  const recipients = parseAddressList(to, 'Kime');
+  if (!recipients.length) throw publicError(400, 'Alıcı boş olamaz.');
+  const cleaned = cleanBody(text, html);
+  const finalHtml = wrapHtmlDocument(cleaned.html);
+  const safeSubject = cleanSubject(subject) || defaultSubjectFromText(cleaned.text, account);
+  const cleanReply = String(replyTo || '').trim();
+  const safeReplyTo = cleanReply && isStrictEmail(cleanReply) ? cleanReply : undefined;
+  const transporter = await createTransport(account);
+  try {
+    const result = await transporter.sendMail({
+      from: senderAddress(account),
+      to: recipients,
+      ...(safeReplyTo ? { replyTo: safeReplyTo } : {}),
+      subject: safeSubject,
+      text: cleaned.text,
+      html: finalHtml,
+      envelope: { from: account.email, to: recipients },
+    });
+    return {
+      ok: Array.isArray(result && result.accepted) && result.accepted.length > 0,
+      accepted: result && Array.isArray(result.accepted) ? result.accepted : [],
+    };
+  } finally {
+    transporter.close();
+  }
+}
+
 module.exports = {
   parseAddressList,
   cleanSubject,
   cleanBody,
   deliver,
   verifySmtp,
+  sendNotification,
 };

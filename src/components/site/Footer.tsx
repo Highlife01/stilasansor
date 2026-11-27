@@ -212,7 +212,7 @@ export const Footer = () => {
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300">
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 text-sky-400 shrink-0 mt-0.5" />
-                <span>Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / ADANA</span>
+                <span>Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-sky-400 shrink-0" />
@@ -326,7 +326,7 @@ export const Footer = () => {
             {legalModal === "kvkk" && (
               <div className="text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed">
                 <p>
-                  <strong className="text-slate-900">Veri Sorumlusu:</strong> Stil Asansör (Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana).
+                  <strong className="text-slate-900">Veri Sorumlusu:</strong> Stil Asansör (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana).
                 </p>
                 <p>
                   Web sitemizdeki keşif formu, bakım hesaplama robotu ve servis takip ekranları üzerinden paylaştığınız ad-soyad, apartman/şantiye bilgisi, telefon numarası ve e-posta verileriniz; yalnızca keşif randevusu, periyodik bakım sözleşmesi ve mühendislik tekliflendirme amacıyla 6698 sayılı KVKK hükümlerine uygun işlenmektedir.

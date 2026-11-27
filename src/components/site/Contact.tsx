@@ -158,8 +158,8 @@ export const Contact = () => {
                 {
                   icon: MapPin,
                   label: "Merkez Ofis & Mühendislik Adresi",
-                  value: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana",
-                  href: "https://www.google.com/maps?q=37.0314633,35.3113605",
+                  value: "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana",
+                  href: "https://www.google.com/maps?q=37.0422,35.2890",
                 },
                 {
                   icon: Instagram,

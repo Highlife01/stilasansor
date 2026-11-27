@@ -53,6 +53,7 @@ exports.stilasansorSubmitPublicLead = onRequest({
   timeoutSeconds: 30,
   invoker: 'public',
   cors: true,
+  secrets: [...configuredMailSecrets()],
 }, (req, res) => {
   req.url = '/api/public-lead';
   return app(req, res);

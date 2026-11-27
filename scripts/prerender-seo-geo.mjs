@@ -19,7 +19,7 @@ const BASE_URL = "https://www.stilasansor.com.tr";
 const DEFAULT_IMAGE = `${BASE_URL}/assets/stilasansor-hero.jpg`;
 
 const SERVED_CITIES = [
-  { name: "Adana", lat: 37.0314633, lng: 35.3113605, qid: "Q40939" },
+  { name: "Adana", lat: 37.0422, lng: 35.2890, qid: "Q40939" },
   { name: "Mersin", lat: 36.8121, lng: 34.6415, qid: "Q134267" },
   { name: "Osmaniye", lat: 37.0742, lng: 36.2478, qid: "Q185806" },
   { name: "Hatay", lat: 36.2021, lng: 36.1606, qid: "Q79865" },
@@ -65,13 +65,13 @@ const ORGANIZATION_BASE_SCHEMA = {
   priceRange: "₺₺",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Mahfesığmaz Mahallesi, 79006. Sk. No:1",
+    streetAddress: "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D",
     addressLocality: "Çukurova",
     addressRegion: "Adana",
     postalCode: "01170",
     addressCountry: "TR",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 37.0314633, longitude: 35.3113605 },
+  geo: { "@type": "GeoCoordinates", latitude: 37.0422, longitude: 35.2890 },
   areaServed: SERVED_CITIES.map((c) => ({
     "@type": "City",
     name: c.name,
@@ -122,14 +122,14 @@ const ROUTES = [
     keywords: "stil asansör, adana asansör firmaları, adana asansör bakım, adana asansör servisi, adana asansör montajı, yeşil etiket revizyon",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [],
     h1: "Adana ve Çevre İllerde Profesyonel Asansör Çözümleri",
     summary:
       "Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®; Adana merkezli olarak Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB ve çevre illerde imalat, montaj, aylık TSE HYB bakım ve TS EN 81-80 modernizasyon hizmeti sunar.",
     specsTitle: "Mühendislik ve Servis Özeti",
     specs: [
-      { label: "Merkez Adres", val: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana" },
+      { label: "Merkez Adres", val: "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana" },
       { label: "Sabit Hat & Cep / WhatsApp", val: "+90 (322) 224 16 16 • +90 544 675 16 51" },
       { label: "Standart Uygunluk", val: "TS EN 81-20, EN 81-50, EN 81-80 Revizyon & TSE HYB Bakım" },
       { label: "Öncelikli Hizmet İlleri", val: "Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri" },
@@ -157,7 +157,7 @@ const ROUTES = [
     keywords: "asansör kurulum maliyeti, asansör bakım teklifi, yeşil etiket revizyon hesaplama",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Keşif & Bakım Hesaplama", path: "/hesaplama" }],
     h1: "Online Asansör Kurulum, Bakım ve Revizyon Teklif Yapılandırıcı",
     summary:
@@ -183,7 +183,7 @@ const ROUTES = [
     keywords: "stil asansör hizmetleri, mrl asansör modelleri, Hızlı asansör servisi, kabin tasarımları",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Hizmetlerimiz", path: "/hizmetler" }],
     h1: "Asansör Sistemleri, Kabin Tasarımları ve Bakım Hizmetleri",
     summary:
@@ -204,7 +204,7 @@ const ROUTES = [
     keywords: "insan asansörü adana, mrl dişlisiz yolcu asansörü, 630 kg apartman asansörü",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Hizmetlerimiz", path: "/hizmetler" },
       { name: "İnsan (Yolcu) Asansörleri", path: "/urunler/insan-asansorleri" },
@@ -232,7 +232,7 @@ const ROUTES = [
     keywords: "yük asansörü adana, araç asansörü, forklift yük platformu, monşarj servis asansörü",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Hizmetlerimiz", path: "/hizmetler" },
       { name: "Yük & Araç Asansörleri", path: "/urunler/yuk-asansorleri" },
@@ -255,7 +255,7 @@ const ROUTES = [
     keywords: "panoramik asansör adana, cam asansör, otel avm seyir asansörü",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Hizmetlerimiz", path: "/hizmetler" },
       { name: "Panoramik Cam Asansörler", path: "/urunler/panoramik-asansorler" },
@@ -278,7 +278,7 @@ const ROUTES = [
     keywords: "sedye asansörü adana, hastane asansörü 2000 kg, hijyenik tıbbi asansör",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Hizmetlerimiz", path: "/hizmetler" },
       { name: "Sedye & Hastane Asansörleri", path: "/urunler/sedye-asansorleri" },
@@ -301,7 +301,7 @@ const ROUTES = [
     keywords: "villa asansörü adana, homelift 220v, engelli platform asansörü",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Hizmetlerimiz", path: "/hizmetler" },
       { name: "Villa & Engelli Asansörleri", path: "/urunler/villa-engelli-asansorleri" },
@@ -324,7 +324,7 @@ const ROUTES = [
     keywords: "adana asansör bakımı, Hızlı asansör arıza, tse hyb yetkili asansör servisi",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Hizmetlerimiz", path: "/hizmetler" },
       { name: "Bakım & Arıza", path: "/urunler/bakim-ariza-servisi" },
@@ -347,7 +347,7 @@ const ROUTES = [
     keywords: "kırmızı etiket asansör revizyon, yeşil etiket adana, en 81-80 modernizasyon",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Hizmetlerimiz", path: "/hizmetler" },
       { name: "Revizyon & Modernizasyon", path: "/urunler/revizyon-modernizasyon" },
@@ -370,7 +370,7 @@ const ROUTES = [
     keywords: "adana asansör firması, mersin asansör bakımı, osmaniye hatay gaziantep asansör",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Hizmet Bölgelerimiz", path: "/bolgeler" }],
     h1: "Bölgesel Asansör Kurulum, Bakım ve Revizyon Hizmet Ağımız",
     summary:
@@ -386,18 +386,18 @@ const ROUTES = [
     path: "/bolgeler/adana-asansor-firmasi",
     title: "Adana Asansör Firması – Montaj, Bakım ve Servis | Stil",
     description:
-      "Mahfesığmaz / Çukurova merkezli Stil Asansör ile Seyhan, Çukurova, Yüreğir, Sarıçam ve tüm Adana ilçelerinde asansör montajı, bakım, tamir ve yeşil etiket revizyonu.",
+      "Çukurova (Yurt Mahallesi) merkezli Stil Asansör ile Seyhan, Çukurova, Yüreğir, Sarıçam ve tüm Adana ilçelerinde asansör montajı, bakım, tamir ve yeşil etiket revizyonu.",
     keywords: "adana asansör firmaları, adana asansör bakım, adana asansör servisi, adana asansör montajı",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Hizmet Bölgelerimiz", path: "/bolgeler" },
       { name: "Adana Asansör", path: "/bolgeler/adana-asansor-firmasi" },
     ],
     h1: "Adana Asansör Firması: Montaj, Bakım, Tamir ve Modernizasyon",
     summary:
-      "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana adresimizden Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan ve Kozan dahil 15 ilçeye montaj, bakım ve revizyon sunuyoruz.",
+      "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana adresimizden Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan ve Kozan dahil 15 ilçeye montaj, bakım ve revizyon sunuyoruz.",
     specsTitle: "Adana Bölge Teknik Verileri",
     specs: [
       { label: "Hizmet İlçeleri", val: "Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan, Kozan ve tüm Adana" },
@@ -407,7 +407,7 @@ const ROUTES = [
     faqs: [
       {
         q: "Stil Asansör Adana'da nerededir?",
-        a: "Merkezimiz Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana adresindedir.",
+        a: "Merkezimiz Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana adresindedir.",
       },
     ],
   },
@@ -539,7 +539,7 @@ const ROUTES = [
     keywords: "asansör kuyu ölçüleri, kırmızı etiket yönetmeliği, yeşil etiket asansör şartları",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Mevzuat & Teknik Rehber", path: "/rehber" }],
     h1: "Asansör Kuyu Ölçüleri, Etiket Yönetmeliği ve 105+ Mühendislik Rehberi",
     summary:
@@ -560,7 +560,7 @@ const ROUTES = [
     keywords: "stil asansör referansları, adana hastane okul site asansör projeleri",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Referanslar", path: "/projeler" }],
     h1: "5 Ana Sektörde 300+ Referans Kurum & Konut Projelerimiz",
     summary:
@@ -581,7 +581,7 @@ const ROUTES = [
     keywords: "asansör güvenlik teknolojileri, mrl motor, ucm çift fren, lazer şakül montaj",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Mühendislik & Teknoloji", path: "/uretim-teknolojisi" }],
     h1: "Akıllı Sürüş ve Yüksek Emniyet Mühendislik Altyapımız",
     summary:
@@ -601,11 +601,11 @@ const ROUTES = [
     keywords: "stil asansör hakkında, adana stil asansörleri kurumsal, tse hyb ce belgeleri",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Hakkımızda / Kurumsal", path: "/hakkimizda" }],
     h1: "Stil Asansör: 20+ Yıllık Mühendislik & Güven Tarihi",
     summary:
-      "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana merkezimizde kalite, dürüstlük ve önce insan sağlığı ilkeleriyle hizmet veriyoruz.",
+      "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana merkezimizde kalite, dürüstlük ve önce insan sağlığı ilkeleriyle hizmet veriyoruz.",
     specsTitle: "Kurumsal Bilgiler",
     specs: [
       { label: "Deneyim & Hacim", val: "20+ Yıl • 15.000+ Saat • 4500+ Bakım • 100+ Kurulum" },
@@ -617,18 +617,18 @@ const ROUTES = [
     path: "/iletisim",
     title: "İletişim, Adres & Hızlı Arıza | Stil Asansör — Çukurova",
     description:
-      "Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana. Tel: +90 (322) 224 16 16 • WhatsApp: +90 544 675 16 51 • info@stilasansor.com.tr",
-    keywords: "stil asansör iletişim, mahfesığmaz asansör, 0322 224 16 16, 0544 675 16 51",
+      "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana. Tel: +90 (322) 224 16 16 • WhatsApp: +90 544 675 16 51 • info@stilasansor.com.tr",
+    keywords: "stil asansör iletişim, yurt mahallesi asansör, çukurova asansör adresi, 0322 224 16 16, 0544 675 16 51",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "İletişim", path: "/iletisim" }],
     h1: "Stil Asansör İletişim, Kuyu Keşfi & Hızlı Arıza Merkezi",
     summary:
-      "Mahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana ofisimiz, sabit hattımız ve WhatsApp teknik destek merkezimizle her zaman yanınızdayız.",
+      "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana ofisimiz, sabit hattımız ve WhatsApp teknik destek merkezimizle her zaman yanınızdayız.",
     specsTitle: "İletişim Kanalları",
     specs: [
-      { label: "Açık Adres", val: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana" },
+      { label: "Açık Adres", val: "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana" },
       { label: "Merkez & WhatsApp", val: "+90 (322) 224 16 16 • +90 544 675 16 51" },
       { label: "E-Posta", val: "info@stilasansor.com.tr" },
     ],
@@ -642,7 +642,7 @@ const ROUTES = [
     keywords: "stil asansör takip, montaj revizyon durum sorgulama",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Montaj & Servis Takip", path: "/siparis-takip" }],
     h1: "Canlı Asansör Montaj & Revizyon Takip Portalı",
     summary:
@@ -659,7 +659,7 @@ const ROUTES = [
     keywords: "aytinpark sitesi asansör, filiz plaza adana asansör, site asansör bakımı",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Referanslar", path: "/projeler" },
       { name: "Site & Apartmanlar", path: "/projeler/site-apartman-asansor-projeleri" },
@@ -681,7 +681,7 @@ const ROUTES = [
     keywords: "özel adana sağlık hastanesi asansör, metro hastanesi sedye asansörü",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Referanslar", path: "/projeler" },
       { name: "Hastane & Sağlık", path: "/projeler/hastane-saglik-projeleri" },
@@ -703,7 +703,7 @@ const ROUTES = [
     keywords: "adana bilim ve teknoloji üniversitesi asansör, okul engelli asansörü adana",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Referanslar", path: "/projeler" },
       { name: "Okul & Eğitim", path: "/projeler/okul-universite-projeleri" },
@@ -725,7 +725,7 @@ const ROUTES = [
     keywords: "royalton hotel adana asansör, sürmeli otel panoramik asansör",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Referanslar", path: "/projeler" },
       { name: "Otel & Turizm", path: "/projeler/otel-turizm-projeleri" },
@@ -745,7 +745,7 @@ const ROUTES = [
     keywords: "as güven inşaat asansör, adana müteahhit asansör firması",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
-    geoPosition: "37.0314633;35.3113605",
+    geoPosition: "37.0422;35.2890",
     breadcrumbs: [
       { name: "Referanslar", path: "/projeler" },
       { name: "İnşaat & Müteahhit", path: "/projeler/insaat-mutahhit-projeleri" },
@@ -873,7 +873,7 @@ function buildSemanticHTML(route) {
       <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;">
         <div>
           <strong style="color:#ffffff;font-size:1.1rem;display:block;margin-bottom:0.75rem;">STİL ASANSÖR</strong>
-          <p style="margin:0.25rem 0;">Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana</p>
+          <p style="margin:0.25rem 0;">Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana</p>
           <p style="margin:0.25rem 0;">Merkez Tel: +90 (322) 224 16 16 • WhatsApp: +90 544 675 16 51</p>
           <p style="margin:0.25rem 0;">E-Posta: info@stilasansor.com.tr</p>
         </div>

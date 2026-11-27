@@ -16,7 +16,7 @@ export const GoogleMapLocation = () => {
                 Adana Çukurova <span className="text-gradient">Stil Asansör Merkezimiz</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 font-normal">
-                Mahfesığmaz Mahallesi&apos;ndeki merkez ofisimizde asansör kabin kaplamalarını, kontrol panosu teknolojilerimizi ve projelendirme çözümlerimizi yerinde inceleyebilirsiniz.
+                Yurt Mahallesi, 71389. Sokak&apos;taki merkez ofisimizde asansör kabin kaplamalarını, kontrol panosu teknolojilerimizi ve projelendirme çözümlerimizi yerinde inceleyebilirsiniz.
               </p>
 
               <div className="space-y-4">
@@ -27,7 +27,7 @@ export const GoogleMapLocation = () => {
                   <div>
                     <div className="text-xs text-slate-500 font-medium">Açık Adres</div>
                     <div className="text-sm font-bold text-slate-900">
-                      Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana
+                      Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana
                     </div>
                   </div>
                 </div>
@@ -60,7 +60,7 @@ export const GoogleMapLocation = () => {
 
             <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
               <a
-                href="https://www.google.com/maps?q=37.0314633,35.3113605"
+                href="https://www.google.com/maps?q=Yurt+Mahallesi,+71389.+Sokak,+Yalman+Life+Apartmani,+No+7/D,+01170+Cukurova+Adana"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1"
@@ -85,8 +85,8 @@ export const GoogleMapLocation = () => {
           {/* Right: Official Stil Asansör Interactive Google Map Embed */}
           <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-200 min-h-[380px] relative bg-slate-100 shadow-lg">
             <iframe
-              title="Stil Asansör Harita Konumu — Mahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3185.0915553090886!2d35.3113605!3d37.0314633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15288f2d3409cc25%3A0x31735df040ba9e36!2sAdana%20Still%20Asans%C3%B6rleri!5e0!3m2!1str!2str!4v1730963777572!5m2!1str!2str"
+              title="Stil Asansör Harita Konumu — Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana"
+              src="https://maps.google.com/maps?q=Yurt+Mahallesi,+71389.+Sokak,+Yalman+Life+Apartmani,+No+7/D,+01170+%C3%87ukurova,+Adana&t=&z=16&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: "380px" }}

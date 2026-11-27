@@ -7,7 +7,7 @@ export const HOME_GEO_FAQS: FAQItem[] = [
   {
     question: "Stil Asansör adresi nerededir ve hangi hizmetleri sunar?",
     answer:
-      "Stil Asansör; Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana merkez ofisinden 20+ yıllık mühendislik tecrübesiyle yeni asansör kurulumu (insan, yük, panoramik, sedye, villa/engelli), aylık periyodik bakım, hızlı arıza müdahalesi ve yeşil etiket modernizasyonu sunmaktadır.",
+      "Stil Asansör; Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana merkez ofisinden 20+ yıllık mühendislik tecrübesiyle yeni asansör kurulumu (insan, yük, panoramik, sedye, villa/engelli), aylık periyodik bakım, hızlı arıza müdahalesi ve yeşil etiket modernizasyonu sunmaktadır.",
   },
   {
     question: "Asansör periyodik bakımı ne sıklıkla yapılmalıdır ve hızlı kurtarma var mıdır?",
@@ -47,7 +47,7 @@ export const HOME_GEO_FAQS: FAQItem[] = [
 ];
 
 const ADANA_DISTRICTS_AND_REGIONS = [
-  { label: "Çukurova & Mahfesığmaz Asansör", href: "/bolgeler/adana-asansor-firmasi" },
+  { label: "Çukurova & Yurt Mah. Asansör", href: "/bolgeler/adana-asansor-firmasi" },
   { label: "Seyhan, Yüreğir & Sarıçam", href: "/bolgeler/adana-asansor-firmasi" },
   { label: "Mersin & Tarsus Bakım Ağı", href: "/bolgeler/mersin-asansor-bakim" },
   { label: "Osmaniye & Kadirli Montaj", href: "/bolgeler/osmaniye-asansor-montaj" },
@@ -92,7 +92,7 @@ export const SeoGeoFaqSection = () => {
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Kökleri <strong>1972 yılına ve İstanbul Silivri&apos;ye</strong> uzanan{" "}
                 <strong>STİLL Asansörleri®</strong>, Çukurova / Adana&apos;daki{" "}
-                <strong>Mahfesığmaz Mah. 79006. Sk. No:1</strong> merkezinden yarım asrı aşan tecrübesiyle Adana (Seyhan, Çukurova, Sarıçam, Yüreğir, Ceyhan, Adana OSB), Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerine imalat, montaj, TSE HYB periyodik bakım ve TS EN 81-80 yeşil etiket modernizasyonu sunar.
+                <strong>Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana</strong> merkezinden yarım asrı aşan tecrübesiyle Adana (Seyhan, Çukurova, Sarıçam, Yüreğir, Ceyhan, Adana OSB), Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerine imalat, montaj, TSE HYB periyodik bakım ve TS EN 81-80 yeşil etiket modernizasyonu sunar.
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-slate-200">

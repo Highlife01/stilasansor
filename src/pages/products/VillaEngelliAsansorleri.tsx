@@ -137,7 +137,7 @@ export default function VillaEngelliAsansorleri() {
 
       <ProductSeoEnrichment
         categoryTitle="Villa (Homelift) & Engelli Asansörleri"
-        geoSummary="Stil Asansör, Adana Çukurova Güzelyalı/Mahfesığmaz villaları, Mersin yazlıkları ve eğitim/kamu kurumları için kuyu dibi gerektirmeyen 220V Homelift asansörleri ile EN 81-70/41 engelli platformları kurmaktadır."
+        geoSummary="Stil Asansör, Adana Çukurova Güzelyalı ve Yurt Mahallesi villaları, Mersin yazlıkları ve eğitim/kamu kurumları için kuyu dibi gerektirmeyen 220V Homelift asansörleri ile EN 81-70/41 engelli platformları kurmaktadır."
         targetUsers={[
           "Müstakil villa, tripleks ve dubleks konut sahipleri",
           "Okullar, üniversiteler, bankalar ve kamu hizmet binaları",

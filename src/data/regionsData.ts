@@ -39,16 +39,16 @@ export const REGIONS_DATA: RegionCityData[] = [
     plateCode: "01",
     seoWeightPct: 35,
     geoRegion: "TR-01",
-    geoPosition: "37.0314633;35.3113605",
-    distanceKm: "Merkez Mühendislik Ofisi (Mahfesığmaz / Çukurova)",
+    geoPosition: "37.0422;35.2890",
+    distanceKm: "Merkez Mühendislik Ofisi (Yurt Mahallesi / Çukurova)",
     deliverySchedule: "Aynı Gün Kuyu Keşfi & Hızlı Teknik Servis",
     heroBadge: "1. Öncelikli Bölge (%35) • Merkez Ofis",
     title: "Adana Asansör Firması: Montaj, Bakım, Tamir ve Modernizasyon",
     metaTitle: "Adana Asansör Firması – Montaj, Bakım ve Servis | Stil",
     metaDescription:
-      "Çukurova Mahfesığmaz merkezli Stil Asansör ile Seyhan, Çukurova, Yüreğir, Sarıçam ve tüm Adana ilçelerinde asansör montajı, bakım, tamir ve yeşil etiket revizyonu.",
+      "Çukurova Yurt Mahallesi merkezli Stil Asansör ile Seyhan, Çukurova, Yüreğir, Sarıçam ve tüm Adana ilçelerinde asansör montajı, bakım, tamir ve yeşil etiket revizyonu.",
     summary:
-      "Adana Çukurova (Mahfesığmaz Mah. 79006. Sk. No:1) merkezimizden Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan, Kozan ve tüm Adana ilçelerine TS EN 81-20 MRL yolcu asansörü kurulumu, hastane/otel/okul periyodik bakımları, arıza onarımı ve kırmızı etiket revizyonu sağlıyoruz.",
+      "Adana Çukurova (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) merkezimizden Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan, Kozan ve tüm Adana ilçelerine TS EN 81-20 MRL yolcu asansörü kurulumu, hastane/otel/okul periyodik bakımları, arıza onarımı ve kırmızı etiket revizyonu sağlıyoruz.",
     climateProfile: "Yüksek Yaz Sıcaklığı (+42°C) — Pano Termal Koruma Gereksinimi",
     recommendedGlass: "MRL Dişlisiz Senkron Motor + Termal Korumalı VVVF Pano",
     recommendedUValue: "TS EN 81-20 / CE",
@@ -110,7 +110,7 @@ export const REGIONS_DATA: RegionCityData[] = [
       {
         question: "Stil Asansör Adana'da nerededir ve hangi ilçelere hizmet verir?",
         answer:
-          "Merkezimiz Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana adresindedir. Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan ve Kozan başta olmak üzere Adana'nın 15 ilçesinin tamamına montaj, bakım, tamir ve revizyon hizmeti veriyoruz.",
+          "Merkezimiz Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana adresindedir. Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan ve Kozan başta olmak üzere Adana'nın 15 ilçesinin tamamına montaj, bakım, tamir ve revizyon hizmeti veriyoruz.",
       },
       {
         question: "Adana yaz sıcağında asansör arızalarını önlemek için ne yapılmalıdır?",

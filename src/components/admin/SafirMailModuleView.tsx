@@ -28,7 +28,6 @@ import type {
   MailboxQuota,
   MailTrackingInfo,
   QuoteFollowUpDraft,
-  ScheduledEmail,
   SendPayload,
   SendResult,
   TelegramLink,
@@ -87,7 +86,9 @@ const PREVIEW_MESSAGES: ListResult["messages"] = [
 const PREVIEW_DETAIL: MailMessage = {
   ...PREVIEW_MESSAGES[0],
   to: "info@stilasansor.com.tr",
+  cc: "",
   toEmails: ["info@stilasansor.com.tr"],
+  ccEmails: [],
   messageId: "<preview@stilasansor.com.tr>",
   attachments: [],
   html: "<p>Merhaba Stil Asansör Mühendislik Ekibi,</p><p>Binamızdaki iki adet asansör için yıllık TSE HYB periyodik bakım ve yeşil etiket uyumluluk keşfi talep ediyoruz.</p><p>İyi çalışmalar dileriz.</p>",
@@ -344,23 +345,6 @@ export function SafirMailModuleView({ initialComposePrefill }: SafirMailModuleVi
       }
       sendMail={(accountId, payload: SendPayload) =>
         api<SendResult>(`/api/accounts/${accountId}/send`, { method: "POST", body: payload })
-      }
-      loadScheduled={() =>
-        api<{ scheduled?: ScheduledEmail[] }>("/api/scheduled").then((d) => d.scheduled || [])
-      }
-      scheduleMail={(items, scheduledAt) =>
-        api<{ ok: boolean; scheduled: ScheduledEmail[] }>("/api/scheduled", {
-          method: "POST",
-          body: { items, scheduledAt },
-        })
-      }
-      cancelScheduledMail={(id) =>
-        api<{ ok: boolean }>(`/api/scheduled/${encodeURIComponent(id)}`, { method: "DELETE" })
-      }
-      sendScheduledNow={(id) =>
-        api<{ ok: boolean }>(`/api/scheduled/${encodeURIComponent(id)}/send-now`, {
-          method: "POST",
-        })
       }
       setSeen={(accountId, folder: FolderRole, uid, seen) =>
         api(`/api/accounts/${accountId}/messages/${uid}/seen`, {

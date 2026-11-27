@@ -142,9 +142,6 @@ export interface PublicLeadSubmissionResult {
   error?: string;
 }
 
-const DEFAULT_PUBLIC_LEAD_ENDPOINT =
-  "https://europe-west1-benimyaverim-tr.cloudfunctions.net/stilasansorSubmitPublicLead";
-
 const TENANT_ID = "stilasansor";
 const TRANSACTIONAL_QUERY_LIMIT = 250;
 const CATALOG_QUERY_LIMIT = 500;
@@ -2858,10 +2855,16 @@ export async function submitPublicLead(
 ): Promise<PublicLeadSubmissionResult> {
   const configuredEndpoint =
     (typeof import.meta !== "undefined" && import.meta.env?.VITE_PUBLIC_LEAD_ENDPOINT) || "";
+  const isTestEnv = Boolean(typeof import.meta !== "undefined" && import.meta.env?.VITEST);
+  const sameOriginEndpoint =
+    !isTestEnv && typeof window !== "undefined" && /^https?:$/i.test(window.location.protocol)
+      ? "/api/public-lead"
+      : "";
+  const leadEndpoint = configuredEndpoint || sameOriginEndpoint;
 
-  if (configuredEndpoint && configuredEndpoint !== DEFAULT_PUBLIC_LEAD_ENDPOINT) {
+  if (leadEndpoint) {
     try {
-      const response = await fetch(configuredEndpoint, {
+      const response = await fetch(leadEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

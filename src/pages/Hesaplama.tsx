@@ -267,7 +267,7 @@ export default function Hesaplama() {
     brand.textContent = "STİL ASANSÖR — Stil Asansör";
     const sub1 = doc.createElement("div");
     sub1.className = "sub";
-    sub1.textContent = "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana • Tel: (322) 224 16 16";
+    sub1.textContent = "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana • Tel: (322) 224 16 16";
     leftHeader.appendChild(brand);
     leftHeader.appendChild(sub1);
 

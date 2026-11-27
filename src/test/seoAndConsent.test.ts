@@ -119,7 +119,7 @@ describe("4. International SEO & GEO (AI Search Engines)", () => {
 
     const fullContent = fs.readFileSync(llmsFullPath, "utf-8");
     expect(fullContent).toContain("Stil Asansör");
-    expect(fullContent).toContain("Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana");
+    expect(fullContent).toContain("Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana");
     expect(fullContent).toContain("+90 (322) 224 16 16");
     expect(fullContent).toContain("+90 544 675 16 51");
     expect(fullContent).toContain("EN 81-20");

@@ -65,7 +65,7 @@ export default function UretimTeknolojisiPage() {
             Dikey Ulaşımda <span className="text-gradient">Yüksek Mühendislik</span>
           </h1>
           <p className="mt-4 text-slate-600 max-w-2xl text-base sm:text-lg font-normal">
-            Adana Çukurova (Mahfesığmaz Mah. 79006. Sk. No:1) merkezimizden konut, hastane, otel ve sanayi tesislerine en üst düzey mekanik ve elektronik emniyet standartlarıyla kurulum ve bakım sağlıyoruz.
+            Adana Çukurova (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) merkezimizden konut, hastane, otel ve sanayi tesislerine en üst düzey mekanik ve elektronik emniyet standartlarıyla kurulum ve bakım sağlıyoruz.
           </p>
         </div>
       </section>

@@ -60,7 +60,7 @@ const LOCALIZED_PAGE_META: Record<
     en: {
       title: "Stil Asansör | Adana Elevator Installation, 24/7 Maintenance & Modernization",
       description:
-        "Stil Asansör (Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana) delivers EN 81-20 passenger, panoramic, hospital stretcher, freight and villa elevators, plus 24/7 emergency maintenance and green-tag modernization.",
+        "Stil Asansör (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) delivers EN 81-20 passenger, panoramic, hospital stretcher, freight and villa elevators, plus 24/7 emergency maintenance and green-tag modernization.",
     },
     ar: {
       title: "ستيل للمصاعد (Stil Asansör) | تركيب وصيانة وتحديث المصاعد في أضنة على مدار 24 ساعة",
@@ -180,7 +180,7 @@ const LOCALIZED_PAGE_META: Record<
     en: {
       title: "Contact & 24/7 Dispatch Center | Stil Asansör Çukurova / Adana",
       description:
-        "Visit Stil Asansör at Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana, call +90 (322) 224 16 16 or message +90 544 675 16 51 on WhatsApp for free shaft inspection.",
+        "Visit Stil Asansör at Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana, call +90 (322) 224 16 16 or message +90 544 675 16 51 on WhatsApp for free shaft inspection.",
     },
     ar: {
       title: "اتصل بنا ومركز خدمة العملاء والطوارئ | ستيل للمصاعد أضنة",
@@ -195,7 +195,7 @@ const SERVED_CITIES_SCHEMA = [
     "@type": "City",
     name: "Adana",
     sameAs: ["https://tr.wikipedia.org/wiki/Adana", "https://www.wikidata.org/wiki/Q40939"],
-    geo: { "@type": "GeoCoordinates", latitude: 37.0314633, longitude: 35.3113605 },
+    geo: { "@type": "GeoCoordinates", latitude: 37.0422, longitude: 35.2890 },
   },
   {
     "@type": "AdministrativeArea",
@@ -420,7 +420,7 @@ export const SEO = ({
   noindex = false,
   geoPlacename = "Çukurova, Adana",
   geoRegion = "TR-01",
-  geoPosition = "37.0314633;35.3113605",
+  geoPosition = "37.0422;35.2890",
 }: SEOProps) => {
   const location = useLocation();
   const { currentLanguage } = useLanguage();
@@ -594,7 +594,7 @@ export const SEO = ({
         email: "info@stilasansor.com.tr",
         priceRange: "₺₺",
         inLanguage: ["tr", "en", "ar"],
-        hasMap: "https://www.google.com/maps?q=37.0314633,35.3113605",
+        hasMap: "https://www.google.com/maps?q=37.0422,35.2890",
         sameAs: [
           "https://www.facebook.com/stilhas",
           "https://www.instagram.com/stillasansorleri/",
@@ -618,13 +618,13 @@ export const SEO = ({
         ],
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Mahfesığmaz Mahallesi, 79006. Sk. No:1",
+          streetAddress: "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D",
           addressLocality: "Çukurova",
           addressRegion: "Adana",
           postalCode: "01170",
           addressCountry: "TR",
         },
-        geo: { "@type": "GeoCoordinates", latitude: 37.0314633, longitude: 35.3113605 },
+        geo: { "@type": "GeoCoordinates", latitude: 37.0422, longitude: 35.2890 },
         areaServed: SERVED_CITIES_SCHEMA,
         openingHoursSpecification: [
           {

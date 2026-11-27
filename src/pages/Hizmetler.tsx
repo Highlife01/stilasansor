@@ -13,7 +13,7 @@ export default function Hizmetler() {
     const specContent = `====================================================================
 STİL ASANSÖR — ADANA ASANSÖR SİSTEMLERİ & BAKIM ŞARTNAMESİ (2026)
 Stil Asansör Mühendislik ve Bakım Hizmetleri
-Adres: Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / ADANA
+Adres: Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana
 Merkez Tel: +90 (322) 224 16 16 | WhatsApp: +90 544 675 16 51
 E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
 ====================================================================

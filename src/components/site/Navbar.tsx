@@ -66,7 +66,7 @@ export const Navbar = () => {
             <span className="text-slate-700">|</span>
             <span className="flex items-center gap-1.5 text-slate-300">
               <MapPin className="h-3.5 w-3.5 text-sky-400" />
-              Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana
+              Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana
             </span>
           </div>
 

@@ -53,7 +53,7 @@ const DEFAULT_CORPORATE_PROFILES = [
     focus: 'İnsan, yük, panoramik, sedye, villa asansörü kurulumu ve keşif teklifleri',
     keywords: ['asansör', 'montaj', 'mrl', 'yolcu', 'yük', 'panoramik', 'sedye', 'villa', 'durak', 'kuyu', 'teklif', 'adana', 'mersin'],
     rules: 'Kuyu ölçüleri, durak sayısı, kapasite (kg/kişi), il/ilçe ve bina türü netleşmeden kesin montaj fiyatı verme; keşif randevusu öner.',
-    signature: 'Saygılarımızla,\nStil Asansör Mühendislik\nMahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana\nTel: +90 (322) 224 16 16 | info@stilasansor.com.tr',
+    signature: 'Saygılarımızla,\nStil Asansör Mühendislik\nYurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana\nTel: +90 (322) 224 16 16 | info@stilasansor.com.tr',
     approvedCatalog: 'MRL Dişlisiz Yolcu Asansörleri (EN 81-20), Ağır Hizmet Yük & Araç Asansörleri, Panoramik Lamine Cam Kabinler, AISI 304 Hastane Sedye Asansörleri, Villa Homelift & Engelli Platformları',
   },
   {

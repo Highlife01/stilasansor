@@ -88,7 +88,7 @@ export default function Hakkimizda() {
                   <div>
                     <div className="text-xs font-bold text-slate-900">Adana Merkez Ofis</div>
                     <div className="text-[11px] text-slate-600 font-medium">
-                      Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana
+                      Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana
                     </div>
                   </div>
                 </div>

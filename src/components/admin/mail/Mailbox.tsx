@@ -1174,7 +1174,7 @@ export default function Mailbox(props: Props) {
       subject: prefill.subject || '',
       body: prefill.body || '',
     });
-    setPanel('compose');
+    setPanel('read');
   }, [props.initialComposePrefill]);
 
   useEffect(() => {

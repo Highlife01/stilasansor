@@ -41,7 +41,7 @@
       "email": "info@stilasansor.com.tr",
       "priceRange": "₺₺",
       "inLanguage": ["tr", "en", "ar"],
-      "hasMap": "https://www.google.com/maps?q=37.0314633,35.3113605",
+      "hasMap": "https://www.google.com/maps?q=37.0422,35.2890",
       "sameAs": [
         "https://www.stilasansor.com.tr/",
         "https://www.facebook.com/stilhas",
@@ -62,7 +62,7 @@
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Mahfesığmaz Mahallesi, 79006. Sk. No:1",
+        "streetAddress": "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D",
         "addressLocality": "Çukurova",
         "addressRegion": "Adana",
         "postalCode": "01170",
@@ -70,8 +70,8 @@
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 37.0314633,
-        "longitude": 35.3113605
+        "latitude": 37.0422,
+        "longitude": 35.2890
       },
       "openingHoursSpecification": [
         {

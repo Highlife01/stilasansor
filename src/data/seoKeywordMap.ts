@@ -255,7 +255,7 @@ const CLUSTER_SPECS: readonly ClusterSpec[] = [
     defaultRelevance: 5,
     rows: [
       ["adana stil asansörleri çukurova merkez", "primary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/bolgeler/adana-asansor-firmasi"],
-      ["mahfesığmaz asansör firması 79006 sk", "primary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/bolgeler/adana-asansor-firmasi"],
+      ["yurt mahallesi asansör firması 71389 sk", "primary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/bolgeler/adana-asansor-firmasi"],
       ["mersin tarsus paslanmaz asansör firması", "primary", "ticari", "P0", "Çok Yüksek", "Mersin", "Tarsus", "/bolgeler/mersin-asansor-bakim"],
       ["osmaniye kadirli sismik asansör montaj", "primary", "ticari", "P1", "Yüksek", "Osmaniye", "Merkez", "/bolgeler/osmaniye-asansor-montaj"],
       ["hatay iskenderun antakya asansör servisi", "primary", "ticari", "P1", "Yüksek", "Hatay", "İskenderun", "/bolgeler/hatay-asansor-revizyon"],
@@ -275,7 +275,7 @@ const CLUSTER_SPECS: readonly ClusterSpec[] = [
     rows: [
       ["630 kg 8 kişilik asansör standart kuyu ölçüsü nedir", "primary", "bilgi", "P0", "Yüksek"],
       ["asansör kırmızı sarı yeşil etiket yönetmeliği", "primary", "bilgi", "P0", "Çok Yüksek"],
-      ["stil asansör kurumsal iletişim adresi mahfesığmaz", "secondary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/hakkimizda"],
+      ["stil asansör kurumsal iletişim adresi çukurova yurt mahallesi", "secondary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/hakkimizda"],
       ["stil asansör montaj ve arıza takip pin sorgulama", "secondary", "navigasyon", "P1", "Yüksek", "Adana", "Çukurova", "/siparis-takip"],
       ["stil asansör telefon 0322 224 16 16 ve whatsapp", "secondary", "navigasyon", "P0", "Çok Yüksek", "Adana", "Çukurova", "/iletisim"],
     ],

@@ -431,7 +431,7 @@ const Q_GROUPS: ReadonlyArray<{
     items: [
       [
         "Ücretsiz kuyu keşfi randevusu almak için ne yapmam gerekiyor?",
-        "Mahfesığmaz Mah. 79006. Sk. No:1 Çukurova / Adana adresindeki merkezimizden +90 (322) 224 16 16 veya 0544 675 16 51 WhatsApp hattımıza ulaşarak aynı veya ertesi iş günü ücretsiz keşif randevusu alabilirsiniz.",
+        "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana adresindeki merkezimizden +90 (322) 224 16 16 veya 0544 675 16 51 WhatsApp hattımıza ulaşarak aynı veya ertesi iş günü ücretsiz keşif randevusu alabilirsiniz.",
       ],
       [
         "630 kg (8 kişi) asansör için standart betonarme kuyu boşluğu ne olmalıdır?",
