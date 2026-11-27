@@ -369,10 +369,14 @@ export function QuotesPricingModuleView({
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!newItemName.trim()) return;
+                if (!(Number(newItemPrice) > 0)) {
+                  toast.error("Geçerli (0'dan büyük) bir birim fiyat girin.");
+                  return;
+                }
                 const created = addAdminPrice({
                   name: newItemName.trim(),
                   specification: newItemSpec,
-                  unitPrice: Number(newItemPrice) || 1450,
+                  unitPrice: Number(newItemPrice) || 0,
                 });
                 if (!created) {
                   toast.error("Yetkiniz yeni fiyat kalemi eklemeye uygun değil.");

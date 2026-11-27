@@ -64,7 +64,8 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
   const [stationFilter, setStationFilter] = useState<number | "all">("all");
   const [qrSearch, setQrSearch] = useState("");
   const [scrapModalOrder, setScrapModalOrder] = useState<QuoteItem | null>(null);
-  const [scrapQtyInput, setScrapQtyInput] = useState("1.5");
+  const [scrapQtyInput, setScrapQtyInput] = useState("1");
+  const [scrapUnitCostInput, setScrapUnitCostInput] = useState("");
   const [scrapReasonInput, setScrapReasonInput] = useState("Sac kesim / kaynak fire kaydı");
   const [scrapStationInput, setScrapStationInput] = useState("3. 4 Köşe Kaynak & Köşe Temizleme");
 
@@ -101,19 +102,18 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
 
   const handleRecordScrap = () => {
     if (!scrapModalOrder) return;
-    const addedScrap = Math.max(0.1, Number(scrapQtyInput) || 0);
+    const addedScrap = Math.max(1, Math.round(Number(scrapQtyInput) || 0));
     const prevScrap = scrapModalOrder.scrapQty || 0;
     const totalScrap = Number((prevScrap + addedScrap).toFixed(2));
-    const scrapCostAdd = Math.round(addedScrap * 650);
-    const baseEstimatedCost =
-      scrapModalOrder.estimatedCost || Math.round((scrapModalOrder.estimatedPrice || 0) * 0.68);
-    const nextActualCost = (scrapModalOrder.actualCost || baseEstimatedCost) + scrapCostAdd;
+    const scrapCostAdd = Math.max(0, Math.round(addedScrap * (Number(scrapUnitCostInput) || 0)));
+    const nextActualCost = (scrapModalOrder.actualCost ?? scrapModalOrder.estimatedCost ?? 0) + scrapCostAdd;
 
     updateAdminQuote(scrapModalOrder.id, {
       scrapQty: totalScrap,
       scrapReason: scrapReasonInput,
       scrapStation: scrapStationInput,
       actualCost: nextActualCost,
+      scrapCost: (scrapModalOrder.scrapCost || 0) + scrapCostAdd,
     });
 
     toast.success(
@@ -408,9 +408,21 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
                 <label className="text-slate-400 block mb-1">Fire / Hasar Miktarı (adet)</label>
                 <input
                   type="number"
-                  step="0.1"
+                  step="1"
+                  min="1"
                   value={scrapQtyInput}
                   onChange={(e) => setScrapQtyInput(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono"
+                />
+              </div>
+              <div>
+                <label className="text-slate-400 block mb-1">Birim Maliyet (₺ / adet) — gerçek maliyeti girin</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={scrapUnitCostInput}
+                  onChange={(e) => setScrapUnitCostInput(e.target.value)}
+                  placeholder="0"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono"
                 />
               </div>

@@ -8,11 +8,10 @@ import {
   setCookieConsent,
   resetCookieConsent,
   trackPageView,
-  getVisitorStats,
 } from "@/lib/analytics";
 import { SEO_KEYWORD_DATABASE, detectKeywordCannibalization } from "@/data/seoKeywordMap";
 import { GEO_QUESTIONS_DATABASE } from "@/data/geoQuestionsData";
-import { trackConversion, getCroStats } from "@/lib/conversionTracker";
+import { trackConversion } from "@/lib/conversionTracker";
 import fs from "fs";
 import path from "path";
 
@@ -23,33 +22,24 @@ describe("1. Multilingual Cookie Consent & First-Party Analytics", () => {
     resetCookieConsent();
   });
 
-  it("should not collect local or GA telemetry before consent or after revocation", () => {
+  it("should not load GA or store anything in localStorage before consent or after revocation", () => {
     expect(getCookieConsent()).toBeNull();
     trackPageView("/urunler/oncesi", "İzinsiz Ziyaret");
-    expect(getVisitorStats().totalPageviews).toBe(0);
-    expect(localStorage.getItem("stilasansor_visitor_telemetry_v2")).toBeNull();
+    expect(document.getElementById("ga4-script")).toBeNull();
 
     setCookieConsent("granted");
     expect(getCookieConsent()).toBe("granted");
-    expect(localStorage.getItem("stilasansor_cookie_consent")).toBe("granted");
+    expect(document.cookie).toContain("stilasansor_cookie_consent=granted");
     expect(document.getElementById("ga4-script")).not.toBeNull();
 
-    const afterGrantViews = getVisitorStats().totalPageviews;
-    trackPageView("/urunler/insan-asansorleri", "İnsan (Yolcu) Asansörleri");
-    const updatedStats = getVisitorStats();
-    expect(updatedStats.totalPageviews).toBe(afterGrantViews + 1);
-    expect(updatedStats.topPages.some((p) => p.path === "/urunler/insan-asansorleri")).toBe(true);
-
-    // Revoke consent and verify full telemetry wipe + GA disable + script removal
+    // Revoke consent: GA disabled, script removed
     setCookieConsent("denied");
     expect(getCookieConsent()).toBe("denied");
-    expect(getVisitorStats().totalPageviews).toBe(0);
-    expect(localStorage.getItem("stilasansor_visitor_telemetry_v2")).toBeNull();
     expect(document.getElementById("ga4-script")).toBeNull();
     expect((window as unknown as Record<string, unknown>)["ga-disable-G-STILASANSOR01"]).toBe(true);
 
-    trackPageView("/urunler/sonrasi", "Red Sonrası");
-    expect(getVisitorStats().totalPageviews).toBe(0);
+    // Hiçbir ziyaretçi/dönüşüm verisi localStorage'a yazılmamalı
+    expect(localStorage.length).toBe(0);
   });
 
   it("CookieConsent copy must accurately disclose third-party Google integrations", () => {
@@ -320,18 +310,24 @@ describe("6. SEO + GEO Master Audit, Keyword Strategy & CRO Conversion Gating", 
     expect(homeHtml).not.toContain("AggregateRating");
   });
 
-  it("CRO conversionTracker should strictly respect cookie consent and purge data on revocation", () => {
-    expect(getCroStats().whatsappClicks).toBe(0);
+  it("CRO conversionTracker forwards to GA only with consent and never stores counters locally", () => {
+    const calls: unknown[][] = [];
+    const win = window as unknown as { gtag?: (...a: unknown[]) => void };
+
     trackConversion("whatsapp_click", "İzinsiz Test");
-    expect(getCroStats().whatsappClicks).toBe(0);
+    expect(localStorage.length).toBe(0);
 
     setCookieConsent("granted");
+    win.gtag = (...args: unknown[]) => {
+      calls.push(args);
+    };
     trackConversion("whatsapp_click", "İzinli Test");
-    expect(getCroStats().whatsappClicks).toBe(1);
-    expect(getCroStats().recentEvents.length).toBe(1);
+    expect(calls.some((c) => c[0] === "event" && c[1] === "whatsapp_click")).toBe(true);
+    expect(localStorage.length).toBe(0);
 
     setCookieConsent("denied");
-    expect(getCroStats().whatsappClicks).toBe(0);
-    expect(localStorage.getItem("stilasansor_cro_funnel_v1")).toBeNull();
+    calls.length = 0;
+    trackConversion("whatsapp_click", "Red Sonrası");
+    expect(calls.length).toBe(0);
   });
 });

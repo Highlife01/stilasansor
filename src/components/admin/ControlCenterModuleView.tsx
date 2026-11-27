@@ -32,7 +32,6 @@ import {
   deleteAdminMessage,
   markMessageAsRead,
 } from "@/lib/adminStorage";
-import type { VisitorTelemetryStats } from "@/lib/analytics";
 import { maskPiiText, printProposalDocument } from "./PrintHelpers";
 import type { PrefillCustomerInfo } from "./QuoteConfiguratorModal";
 import { STATUS_LABELS, formatWhatsAppUrl } from "./adminUiHelpers";
@@ -40,7 +39,6 @@ import { STATUS_LABELS, formatWhatsAppUrl } from "./adminUiHelpers";
 interface ControlCenterModuleViewProps {
   quotes: QuoteItem[];
   messages: ContactMessage[];
-  telemetry: VisitorTelemetryStats;
   checks?: CheckInstrumentItem[];
   cashLedger?: CashLedgerItem[];
   staffPayments?: StaffPaymentItem[];
@@ -63,7 +61,6 @@ interface ControlCenterModuleViewProps {
 export function ControlCenterModuleView({
   quotes,
   messages,
-  telemetry,
   checks = [],
   cashLedger = [],
   staffPayments = [],
@@ -573,21 +570,6 @@ export function ControlCenterModuleView({
                 );
               })
             )}
-          </div>
-
-          {/* Site Trafik Özeti */}
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
-            <div className="text-xs font-extrabold text-sky-400 flex items-center gap-1.5">
-              <Activity className="h-4 w-4" /> Web Trafiği
-            </div>
-            <div className="flex items-center gap-4 text-xs">
-              <span>
-                Gösterim: <strong className="font-mono text-white">{telemetry.totalPageviews}</strong>
-              </span>
-              <span>
-                Tekil: <strong className="font-mono text-emerald-400">{telemetry.uniqueVisitors}</strong>
-              </span>
-            </div>
           </div>
         </div>
       </div>

@@ -45,8 +45,6 @@ import {
 } from "./erpTypes";
 import {
   ROLE_DEFINITIONS,
-  INITIAL_PRICES,
-  INITIAL_SERVICES,
   INITIAL_INVENTORY,
   INITIAL_CHECKS,
   INITIAL_CASH_LEDGER,
@@ -72,8 +70,6 @@ import { upgradeLegacyKeys } from "./legacyFieldMigration";
 
 export {
   ROLE_DEFINITIONS,
-  INITIAL_PRICES,
-  INITIAL_SERVICES,
   INITIAL_INVENTORY,
   INITIAL_CHECKS,
   INITIAL_CASH_LEDGER,
@@ -254,8 +250,8 @@ class ActiveDataStore {
   private directMessages: ContactMessage[] = [];
   private publicLeadMessages: ContactMessage[] = [];
   private publicLeadIds: Set<string> = new Set();
-  private prices: FactoryPriceItem[] = [...INITIAL_PRICES];
-  private services: FactoryServiceItem[] = [...INITIAL_SERVICES];
+  private prices: FactoryPriceItem[] = [];
+  private services: FactoryServiceItem[] = [];
   private customers: CustomerRecord[] = [];
   private opportunities: OpportunityItem[] = [];
   private activities: ActivityItem[] = [];
@@ -283,8 +279,6 @@ class ActiveDataStore {
     failedCount: 0,
   };
 
-  private pricesSeeded = false;
-  private servicesSeeded = false;
   private realtimeUnsubscribers: Unsubscribe[] = [];
 
   private quoteListeners: Set<(quotes: QuoteItem[]) => void> = new Set();
@@ -310,18 +304,9 @@ class ActiveDataStore {
   private staffUsersListeners: Set<(items: StaffUserRecord[]) => void> = new Set();
 
   constructor() {
-    this.cleanupLegacyFakeCache();
-    if (!isFirebaseConfigured) {
-      this.loadLiveLocalPersistence();
-      this.initCrossTabStorageListener();
-    } else {
-      this.wipeOperationalLocalStorage();
-    }
+    // İş verisi tarayıcıda saklanmaz: eski sürümlerden kalan yerel kopyaları temizle, yalnızca Firestore ile çalış
+    this.wipeOperationalLocalStorage();
     this.initRealtimeFirebaseSync();
-  }
-
-  private getScopedLocalKey(suffix: string): string {
-    return `stilasansor_iso_${this.sessionUid || "offline"}_${suffix}`;
   }
 
   private wipeOperationalLocalStorage(): void {
@@ -365,106 +350,29 @@ class ActiveDataStore {
     this.apartments = [...INITIAL_APARTMENTS];
     this.maintenanceLogs = [...INITIAL_MAINTENANCE_LOGS];
     this.staffUsers = [];
-    this.prices = [...INITIAL_PRICES];
-    this.services = [...INITIAL_SERVICES];
-    this.pricesSeeded = false;
-    this.servicesSeeded = false;
+    this.prices = [];
+    this.services = [];
     this.wipeOperationalLocalStorage();
 
     if (notifyListeners) {
-      this.notifyQuotes(false);
-      this.notifyMessages(false);
-      this.notifyCustomers(false);
-      this.notifyOpportunities(false);
-      this.notifyActivities(false);
+      this.notifyQuotes();
+      this.notifyMessages();
+      this.notifyCustomers();
+      this.notifyOpportunities();
+      this.notifyActivities();
       this.notifyInventory();
       this.notifyPurchases();
       this.notifyQuality();
       this.notifyAuditLogs();
-      this.notifyChecks(false);
-      this.notifyCashLedger(false);
-      this.notifyStaffPayments(false);
-      this.notifyApartments(false);
-      this.notifyMaintenanceLogs(false);
+      this.notifyChecks();
+      this.notifyCashLedger();
+      this.notifyStaffPayments();
+      this.notifyApartments();
+      this.notifyMaintenanceLogs();
       this.notifyPrices();
       this.notifyServices();
       this.notifyStaffUsers();
     }
-  }
-
-  private saveLocalKey(suffix: string, data: unknown): void {
-    // Never persist ERP PII/financial state in browser localStorage when Firebase Auth/Firestore is active
-    if (isFirebaseConfigured) return;
-    try {
-      if (typeof window !== "undefined" && window.localStorage) {
-        localStorage.setItem(this.getScopedLocalKey(suffix), JSON.stringify(data));
-      }
-    } catch {
-      // Ignore storage quota errors
-    }
-  }
-
-  private loadLocalKey<T extends { id: string }>(suffix: string): T[] {
-    if (isFirebaseConfigured) return [];
-    try {
-      if (typeof window !== "undefined" && window.localStorage) {
-        const raw = localStorage.getItem(this.getScopedLocalKey(suffix));
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          return (upgradeLegacyKeys(parsed) as T[]).filter((item) => item && !LEGACY_MOCK_IDS.has(item.id));
-        }
-      }
-    } catch {
-      // Ignore parse errors
-    }
-    return [];
-  }
-
-  private loadLiveLocalPersistence(): void {
-    this.quotes = this.loadLocalKey<QuoteItem>("quotes");
-    this.messages = this.loadLocalKey<ContactMessage>("messages");
-    this.checks = this.loadLocalKey<CheckInstrumentItem>("checks");
-    this.cashLedger = this.loadLocalKey<CashLedgerItem>("cash_ledger");
-    this.staffPayments = this.loadLocalKey<StaffPaymentItem>("staff_payments");
-    this.apartments = this.loadLocalKey<ApartmentElevatorRecord>("apartments");
-    this.maintenanceLogs = this.loadLocalKey<MaintenanceLogItem>("maintenance_logs");
-    this.customers = this.loadLocalKey<CustomerRecord>("customers");
-    this.opportunities = this.loadLocalKey<OpportunityItem>("opportunities");
-    this.activities = this.loadLocalKey<ActivityItem>("activities");
-  }
-
-  private initCrossTabStorageListener(): void {
-    if (typeof window === "undefined" || isFirebaseConfigured) return;
-    window.addEventListener("storage", (e) => {
-      if (!e.key) return;
-      if (e.key === this.getScopedLocalKey("messages")) {
-        this.messages = this.loadLocalKey<ContactMessage>("messages");
-        this.messageListeners.forEach((cb) => cb(this.getMessages()));
-      } else if (e.key === this.getScopedLocalKey("quotes")) {
-        this.quotes = this.loadLocalKey<QuoteItem>("quotes");
-        this.quoteListeners.forEach((cb) => cb(this.getQuotes()));
-      } else if (e.key === this.getScopedLocalKey("checks")) {
-        this.checks = this.loadLocalKey<CheckInstrumentItem>("checks");
-        this.checkListeners.forEach((cb) => cb(this.getChecks()));
-      } else if (e.key === this.getScopedLocalKey("cash_ledger")) {
-        this.cashLedger = this.loadLocalKey<CashLedgerItem>("cash_ledger");
-        this.cashLedgerListeners.forEach((cb) => cb(this.getCashLedger()));
-      } else if (e.key === this.getScopedLocalKey("staff_payments")) {
-        this.staffPayments = this.loadLocalKey<StaffPaymentItem>("staff_payments");
-        this.staffPaymentListeners.forEach((cb) => cb(this.getStaffPayments()));
-      } else if (e.key === this.getScopedLocalKey("apartments")) {
-        this.apartments = this.loadLocalKey<ApartmentElevatorRecord>("apartments");
-        this.apartmentListeners.forEach((cb) => cb(this.getApartments()));
-      } else if (e.key === this.getScopedLocalKey("maintenance_logs")) {
-        this.maintenanceLogs = this.loadLocalKey<MaintenanceLogItem>("maintenance_logs");
-        this.maintenanceLogListeners.forEach((cb) => cb(this.getMaintenanceLogs()));
-      }
-    });
-  }
-
-  private cleanupLegacyFakeCache(): void {
-    this.wipeOperationalLocalStorage();
   }
 
   private initRealtimeFirebaseSync(): void {
@@ -652,6 +560,7 @@ class ActiveDataStore {
       downtimeMinutes: po.downtimeMinutes,
       downtimeReason: po.downtimeReason,
       scrapQty: po.scrapQty,
+      scrapCost: po.scrapCost,
       scrapReason: po.scrapReason,
       scrapStation: po.scrapStation,
       reservedLotNo: po.reservedLotNo,
@@ -680,7 +589,7 @@ class ActiveDataStore {
     if (this.sessionUid && !this.canRoleReadQuotes(this.assignedBackendRole)) {
       this.quotes = this.productionOrders.map((po) => this.productionOrderToSafeQuote(po));
       this.quotes.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      this.notifyQuotes(false);
+      this.notifyQuotes();
       return;
     }
 
@@ -701,6 +610,7 @@ class ActiveDataStore {
         downtimeMinutes: po.downtimeMinutes ?? q.downtimeMinutes,
         downtimeReason: po.downtimeReason ?? q.downtimeReason,
         scrapQty: po.scrapQty ?? q.scrapQty,
+        scrapCost: po.scrapCost ?? q.scrapCost,
         scrapReason: po.scrapReason ?? q.scrapReason,
         scrapStation: po.scrapStation ?? q.scrapStation,
         reservedLotNo: po.reservedLotNo ?? q.reservedLotNo,
@@ -719,7 +629,7 @@ class ActiveDataStore {
       };
     });
     if (changed) {
-      this.notifyQuotes(true);
+      this.notifyQuotes();
     }
   }
 
@@ -767,27 +677,27 @@ class ActiveDataStore {
       // Enforce per-role memory slices so privileged data never survives a role downgrade
       if (!this.canRoleReadQuotes(resolvedRole)) {
         this.quotes = [];
-        this.notifyQuotes(false);
+        this.notifyQuotes();
       }
       if (!this.canRoleSell(resolvedRole)) {
         this.messages = [];
         this.opportunities = [];
         this.activities = [];
-        this.notifyMessages(false);
-        this.notifyOpportunities(false);
-        this.notifyActivities(false);
+        this.notifyMessages();
+        this.notifyOpportunities();
+        this.notifyActivities();
       }
       if (!(this.canRoleSell(resolvedRole) || this.canRoleFinance(resolvedRole))) {
         this.customers = [];
-        this.notifyCustomers(false);
+        this.notifyCustomers();
       }
       if (!this.canRoleFinance(resolvedRole)) {
         this.checks = [];
         this.cashLedger = [];
         this.staffPayments = [];
-        this.notifyChecks(false);
-        this.notifyCashLedger(false);
-        this.notifyStaffPayments(false);
+        this.notifyChecks();
+        this.notifyCashLedger();
+        this.notifyStaffPayments();
       }
       if (!this.canRolePurchases(resolvedRole)) {
         this.purchases = [];
@@ -867,7 +777,7 @@ class ActiveDataStore {
               merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
               this.quotes = merged;
               this.applyProductionOrdersMerge();
-              this.notifyQuotes(true);
+              this.notifyQuotes();
               this.recordSyncSuccess();
             },
             (err) => this.recordSyncError("Teklif/Sipariş dinleyicisi", err)
@@ -1000,15 +910,8 @@ class ActiveDataStore {
           boundedQuery(COLLECTIONS.PRICES, CATALOG_QUERY_LIMIT, false),
           (snapshot) => {
             if (snapshot.empty) {
-              if (!this.pricesSeeded && this.canEditPrices()) {
-                this.pricesSeeded = true;
-                INITIAL_PRICES.forEach((item) => {
-                  this.persistWrite(
-                    `Fiyat başlangıç yüklemesi (${item.id})`,
-                    setDoc(doc(db, COLLECTIONS.PRICES, item.id), stripUndefined(item))
-                  );
-                });
-              }
+              this.prices = [];
+              this.notifyPrices();
               return;
             }
             const items: FactoryPriceItem[] = [];
@@ -1022,12 +925,7 @@ class ActiveDataStore {
                 id: data.id || docSnap.id,
               });
             });
-            const orderMap = new Map(INITIAL_PRICES.map((p, idx) => [p.id, idx]));
-            items.sort((a, b) => {
-              const idxA = orderMap.has(a.id) ? orderMap.get(a.id)! : 999;
-              const idxB = orderMap.has(b.id) ? orderMap.get(b.id)! : 999;
-              return idxA - idxB;
-            });
+            items.sort((a, b) => (a.name || "").localeCompare(b.name || "", "tr"));
             this.prices = items;
             this.notifyPrices();
           },
@@ -1041,15 +939,8 @@ class ActiveDataStore {
           boundedQuery(COLLECTIONS.SERVICES, CATALOG_QUERY_LIMIT, false),
           (snapshot) => {
             if (snapshot.empty) {
-              if (!this.servicesSeeded && this.canEditPrices()) {
-                this.servicesSeeded = true;
-                INITIAL_SERVICES.forEach((item) => {
-                  this.persistWrite(
-                    `Hizmet başlangıç yüklemesi (${item.id})`,
-                    setDoc(doc(db, COLLECTIONS.SERVICES, item.id), stripUndefined(item))
-                  );
-                });
-              }
+              this.services = [];
+              this.notifyServices();
               return;
             }
             const items: FactoryServiceItem[] = [];
@@ -1061,12 +952,7 @@ class ActiveDataStore {
                 id: data.id || docSnap.id,
               });
             });
-            const orderMap = new Map(INITIAL_SERVICES.map((s, idx) => [s.id, idx]));
-            items.sort((a, b) => {
-              const idxA = orderMap.has(a.id) ? orderMap.get(a.id)! : 999;
-              const idxB = orderMap.has(b.id) ? orderMap.get(b.id)! : 999;
-              return idxA - idxB;
-            });
+            items.sort((a, b) => (a.ad || "").localeCompare(b.ad || "", "tr"));
             this.services = items;
             this.notifyServices();
           },
@@ -1630,7 +1516,7 @@ class ActiveDataStore {
     const generatedId = quote.id || generateOrderId(new Date(now).getFullYear());
     const trackingPin = quote.trackingPin || generateTrackingPin();
     const estimatedCost =
-      quote.estimatedCost ?? Math.round((quote.estimatedPrice || 0) * 0.68);
+      quote.estimatedCost ?? 0;
     const isStaffWrite = Boolean(this.sessionUid && this.isAuthorizedStaff);
     const newQuote: QuoteItem = {
       paymentStatus: "unpaid",
@@ -1862,15 +1748,8 @@ class ActiveDataStore {
     return () => this.quoteListeners.delete(callback);
   }
 
-  private notifyQuotes(persistLocal = true): void {
+  private notifyQuotes(): void {
     const current = this.getQuotes();
-    if (
-      persistLocal &&
-      !isFirebaseConfigured &&
-      (!this.sessionUid || this.canRoleReadQuotes(this.assignedBackendRole))
-    ) {
-      this.saveLocalKey("quotes", current);
-    }
     this.quoteListeners.forEach((cb) => cb(current));
   }
 
@@ -1922,11 +1801,8 @@ class ActiveDataStore {
     return () => this.customerListeners.delete(callback);
   }
 
-  private notifyCustomers(persistLocal = true): void {
+  private notifyCustomers(): void {
     const current = this.getCustomers();
-    if (persistLocal) {
-      this.saveLocalKey("customers", current);
-    }
     this.customerListeners.forEach((cb) => cb(current));
   }
 
@@ -1986,11 +1862,8 @@ class ActiveDataStore {
     return () => this.opportunityListeners.delete(callback);
   }
 
-  private notifyOpportunities(persistLocal = true): void {
+  private notifyOpportunities(): void {
     const current = this.getOpportunities();
-    if (persistLocal) {
-      this.saveLocalKey("opportunities", current);
-    }
     this.opportunityListeners.forEach((cb) => cb(current));
   }
 
@@ -2051,11 +1924,8 @@ class ActiveDataStore {
     return () => this.activityListeners.delete(callback);
   }
 
-  private notifyActivities(persistLocal = true): void {
+  private notifyActivities(): void {
     const current = this.getActivities();
-    if (persistLocal) {
-      this.saveLocalKey("activities", current);
-    }
     this.activityListeners.forEach((cb) => cb(current));
   }
 
@@ -2391,11 +2261,8 @@ class ActiveDataStore {
     return () => this.messageListeners.delete(callback);
   }
 
-  private notifyMessages(persistLocal = true): void {
+  private notifyMessages(): void {
     const current = this.getMessages();
-    if (persistLocal) {
-      this.saveLocalKey("messages", current);
-    }
     this.messageListeners.forEach((cb) => cb(current));
   }
 
@@ -2693,11 +2560,8 @@ class ActiveDataStore {
     return () => this.checkListeners.delete(callback);
   }
 
-  private notifyChecks(persistLocal = true): void {
+  private notifyChecks(): void {
     const current = this.getChecks();
-    if (persistLocal) {
-      this.saveLocalKey("checks", current);
-    }
     this.checkListeners.forEach((cb) => cb(current));
   }
 
@@ -2753,11 +2617,8 @@ class ActiveDataStore {
     return () => this.cashLedgerListeners.delete(callback);
   }
 
-  private notifyCashLedger(persistLocal = true): void {
+  private notifyCashLedger(): void {
     const current = this.getCashLedger();
-    if (persistLocal) {
-      this.saveLocalKey("cash_ledger", current);
-    }
     this.cashLedgerListeners.forEach((cb) => cb(current));
   }
 
@@ -2878,11 +2739,8 @@ class ActiveDataStore {
     return () => this.staffPaymentListeners.delete(callback);
   }
 
-  private notifyStaffPayments(persistLocal = true): void {
+  private notifyStaffPayments(): void {
     const current = this.getStaffPayments();
-    if (persistLocal) {
-      this.saveLocalKey("staff_payments", current);
-    }
     this.staffPaymentListeners.forEach((cb) => cb(current));
   }
 
@@ -2961,11 +2819,8 @@ class ActiveDataStore {
     return () => this.apartmentListeners.delete(callback);
   }
 
-  private notifyApartments(persistLocal = true): void {
+  private notifyApartments(): void {
     const current = this.getApartments();
-    if (persistLocal) {
-      this.saveLocalKey("apartments", current);
-    }
     this.apartmentListeners.forEach((cb) => cb(current));
   }
 
@@ -3052,11 +2907,8 @@ class ActiveDataStore {
     return () => this.maintenanceLogListeners.delete(callback);
   }
 
-  private notifyMaintenanceLogs(persistLocal = true): void {
+  private notifyMaintenanceLogs(): void {
     const current = this.getMaintenanceLogs();
-    if (persistLocal) {
-      this.saveLocalKey("maintenance_logs", current);
-    }
     this.maintenanceLogListeners.forEach((cb) => cb(current));
   }
 
@@ -3107,19 +2959,7 @@ class ActiveDataStore {
     this.notifyStaffPayments();
     this.notifyApartments();
     this.notifyMaintenanceLogs();
-    this.cleanupLegacyFakeCache();
-    try {
-      if (typeof window !== "undefined" && window.localStorage) {
-        [
-          "stilasansor_geo_visibility_log_v1",
-          "stilasansor_competitor_research_v1",
-          "stilasansor_cro_funnel_v1",
-          "stilasansor_visitor_telemetry_v2",
-        ].forEach((k) => window.localStorage.removeItem(k));
-      }
-    } catch {
-      // ignore storage cleanup errors
-    }
+    this.wipeOperationalLocalStorage();
 
     if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
       existingQuotes.forEach((q) => {

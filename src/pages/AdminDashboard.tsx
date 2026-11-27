@@ -115,7 +115,6 @@ import {
 } from "@/components/admin/QuoteConfiguratorModal";
 import { SEO } from "@/components/SEO";
 import { SeoGeoModuleView } from "@/components/admin/SeoGeoModuleView";
-import { getVisitorStats, subscribeVisitorStats, VisitorTelemetryStats } from "@/lib/analytics";
 
 function playNotificationChime(muted: boolean) {
   if (muted || typeof window === "undefined") return;
@@ -205,7 +204,6 @@ export default function AdminDashboard() {
   const [maintenanceLogs, setMaintenanceLogs] = useState<MaintenanceLogItem[]>(() =>
     getAdminMaintenanceLogs()
   );
-  const [telemetry, setTelemetry] = useState<VisitorTelemetryStats>(() => getVisitorStats());
 
   // Module 3 Navigation Filter States
   const [quotesSubTab, setQuotesSubTab] = useState<"quotes_list" | "pricing_catalog">("quotes_list");
@@ -253,8 +251,6 @@ export default function AdminDashboard() {
     const unsubStaffPay = subscribeAdminStaffPayments(setStaffPayments);
     const unsubApts = subscribeAdminApartments(setApartments);
     const unsubMaintLogs = subscribeAdminMaintenanceLogs(setMaintenanceLogs);
-    const unsubTelemetry = subscribeVisitorStats((updated) => setTelemetry(updated));
-
     return () => {
       unsubAuthState();
       unsubSync();
@@ -276,7 +272,6 @@ export default function AdminDashboard() {
       unsubStaffPay();
       unsubApts();
       unsubMaintLogs();
-      unsubTelemetry();
     };
   }, [soundMuted]);
 
@@ -989,7 +984,6 @@ export default function AdminDashboard() {
             <ControlCenterModuleView
               quotes={quotes}
               messages={messages}
-              telemetry={telemetry}
               checks={checks}
               cashLedger={cashLedger}
               staffPayments={staffPayments}
@@ -1093,7 +1087,7 @@ export default function AdminDashboard() {
           )}
 
           {/* MODÜL 6: SEO, GEO & RAKİP ANALİZİ */}
-          {activeModule === "seo_geo" && <SeoGeoModuleView telemetry={telemetry} />}
+          {activeModule === "seo_geo" && <SeoGeoModuleView />}
 
           {/* MODÜL 5: YETKİLER, ROLLER VE DENETİM İZİ */}
           {activeModule === "governance" && (

@@ -268,6 +268,11 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
     // 8. Prices, Services, Inventory, Purchasing, Quality, Finance & Audit
     // -------------------------------------------------------------------------
+    match /stilasansor_seo_research/{id} {
+      allow read: if canSell();
+      allow write: if canSell() && incomingTenantValid();
+    }
+
     match /stilasansor_prices/{id} {
       allow list: if isAdminOrStaff();
       allow get: if isAdminOrStaff() && isSameTenant(resource.data);

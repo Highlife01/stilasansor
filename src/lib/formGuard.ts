@@ -1,3 +1,4 @@
+import { getPref, removePref, setPref } from "@/lib/clientPrefs";
 const COOLDOWN_PREFIX = "stilasansor_form_cooldown_";
 const inMemoryCooldown = new Map<string, number>();
 
@@ -60,11 +61,9 @@ function readCooldownTimestamp(formKey: string): number {
   const mem = inMemoryCooldown.get(formKey);
   if (typeof mem === "number") return mem;
   try {
-    if (typeof window !== "undefined" && window.localStorage) {
-      const raw = window.localStorage.getItem(`${COOLDOWN_PREFIX}${formKey}`);
-      const parsed = raw ? Number(raw) : 0;
-      if (Number.isFinite(parsed) && parsed > 0) return parsed;
-    }
+    const raw = getPref(`${COOLDOWN_PREFIX}${formKey}`);
+    const parsed = raw ? Number(raw) : 0;
+    if (Number.isFinite(parsed) && parsed > 0) return parsed;
   } catch {
     // Ignore restricted storage contexts
   }
@@ -88,9 +87,7 @@ export function checkSubmissionCooldown(
 export function markFormSubmitted(formKey: string, now = Date.now()): void {
   inMemoryCooldown.set(formKey, now);
   try {
-    if (typeof window !== "undefined" && window.localStorage) {
-      window.localStorage.setItem(`${COOLDOWN_PREFIX}${formKey}`, String(now));
-    }
+    setPref(`${COOLDOWN_PREFIX}${formKey}`, String(now), 1);
   } catch {
     // Ignore restricted storage contexts
   }
@@ -100,9 +97,7 @@ export function resetSubmissionCooldown(formKey?: string): void {
   if (formKey) {
     inMemoryCooldown.delete(formKey);
     try {
-      if (typeof window !== "undefined" && window.localStorage) {
-        window.localStorage.removeItem(`${COOLDOWN_PREFIX}${formKey}`);
-      }
+      removePref(`${COOLDOWN_PREFIX}${formKey}`);
     } catch {
       // Ignore
     }

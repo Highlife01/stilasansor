@@ -492,7 +492,7 @@ export const FinanceModuleView: React.FC<FinanceModuleProps> = ({
     const paid = q.paymentStatus === "paid" ? rev : Math.min(rev, Number(q.paidAmount) || 0);
     const isCompletedWithoutInvoice = q.status === "completed" && !q.invoiceNo;
     const isInvoicedButUnpaid = Boolean(q.invoiceNo) && paid < rev;
-    const hasCostOverrun = (q.actualCost || 0) > (q.estimatedCost || Math.round(rev * 0.68));
+    const hasCostOverrun = (q.estimatedCost || 0) > 0 && (q.actualCost || 0) > (q.estimatedCost || 0);
     return isCompletedWithoutInvoice || isInvoicedButUnpaid || hasCostOverrun || !q.invoiceNo;
   });
 
@@ -1762,7 +1762,7 @@ export const FinanceModuleView: React.FC<FinanceModuleProps> = ({
                     const rev = q.estimatedPrice || 0;
                     const paid =
                       q.paymentStatus === "paid" ? rev : Math.min(rev, Number(q.paidAmount) || 0);
-                    const estCost = q.estimatedCost || Math.round(rev * 0.68);
+                    const estCost = q.estimatedCost || 0;
                     const actCost = q.actualCost || estCost;
                     const profit = rev - actCost;
                     return (
@@ -1859,7 +1859,7 @@ export const FinanceModuleView: React.FC<FinanceModuleProps> = ({
                 if (!q.invoiceNo) issues.push("Fatura Referansı Eksik");
                 if (paid < rev)
                   issues.push(`Açık Tahsilat Farkı: ₺${(rev - paid).toLocaleString("tr-TR")}`);
-                if ((q.actualCost || 0) > (q.estimatedCost || Math.round(rev * 0.68))) {
+                if ((q.estimatedCost || 0) > 0 && (q.actualCost || 0) > (q.estimatedCost || 0)) {
                   issues.push("Maliyet Sapması");
                 }
 
@@ -1939,6 +1939,7 @@ export const ReportsModuleView: React.FC<ReportsModuleProps> = ({
   const conversionRate = totalQuotes > 0 ? Math.round((wonQuotes / totalQuotes) * 100) : 0;
 
   const totalScrapQty = quotes.reduce((acc, q) => acc + (q.scrapQty || 0), 0);
+  const totalScrapCost = quotes.reduce((acc, q) => acc + (q.scrapCost || 0), 0);
   const totalDowntimeMin = quotes.reduce((acc, q) => acc + (q.downtimeMinutes || 0), 0);
   const qualityHoldCount = quotes.filter((q) => q.qualityHold).length;
   const criticalStockCount = inventory.filter((i) => i.availableQty < i.minStockLevel).length;
@@ -1985,7 +1986,7 @@ export const ReportsModuleView: React.FC<ReportsModuleProps> = ({
             {totalScrapQty.toFixed(2)} adet
           </div>
           <div className="text-xs text-slate-400 mt-1">
-            Fire Maliyet Etkisi: ₺{Math.round(totalScrapQty * 650).toLocaleString("tr-TR")}
+            Fire Maliyet Etkisi: ₺{Math.round(totalScrapCost).toLocaleString("tr-TR")}
           </div>
         </div>
 
@@ -2033,7 +2034,7 @@ export const ReportsModuleView: React.FC<ReportsModuleProps> = ({
             </thead>
             <tbody className="divide-y divide-slate-800/60">
               {quotes.map((q) => {
-                const est = q.estimatedCost || Math.round((q.estimatedPrice || 0) * 0.68);
+                const est = q.estimatedCost || 0;
                 const act = q.actualCost || est;
                 return (
                   <tr key={q.id}>

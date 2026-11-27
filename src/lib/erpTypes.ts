@@ -138,6 +138,7 @@ export interface QuoteItem {
   downtimeMinutes?: number;
   downtimeReason?: string;
   scrapQty?: number;
+  scrapCost?: number;
   scrapReason?: string;
   scrapStation?: string;
   reservedLotNo?: string;
@@ -186,6 +187,7 @@ export interface ProductionOrderItem {
   downtimeMinutes?: number;
   downtimeReason?: string;
   scrapQty?: number;
+  scrapCost?: number;
   scrapReason?: string;
   scrapStation?: string;
   reservedLotNo?: string;

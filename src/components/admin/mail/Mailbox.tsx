@@ -1,4 +1,5 @@
 import { type CSSProperties, FormEvent, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { getPref, removePref, setPref } from '@/lib/clientPrefs';
 import type { AdminOverview, AiSystemStatus, ArchiveRunOptions, ArchiveRunResult, BulkAction, BulkResult, ComposeAssistInput, ComposeAssistResult, ComposeAttachment, ConnectionTest, ContactItem, CorporateProfile, Draft, FollowUpItem, FolderRole, GlobalSearchResult, GrokEmailAnalysis, InboxPreview, ListResult, MailAccount, MailMessage, MailboxQuota, MailTrackingInfo, QuoteFollowUpDraft, SendPayload, SendResult, TelegramLink, TelegramSubscription, UnansweredQuoteItem, UserSettings } from './types';
 import { AUTO_SAVE_MS, REFRESH_GAP_MS, autoFormatRecipientChange, cleanRecipientText, composeFingerprint, emailKey, extractRecipientEmail, extractRecipientTokens, findInvalidRecipientTokens, findLastTopLevelSeparator, folderEmptyCopy, folderTitle as folderLabel, formatRecipientInput, forwardFields, isComposeBlank, isMailFolder, isValidRecipientEmail, parseRecipientToken, parseRecipientTokens, prepareNextRecipientInput, quotedHtml, replyAllFields, replyFields, visibleComposeText, withSignature } from './compose';
 import { fileKind, fileSize, formatFull, formatWhen, hasRemoteImages, htmlToText, initials, mailDocument, textToHtml } from './format';
@@ -464,13 +465,13 @@ export default function Mailbox(props: Props) {
   const [showContactsPage, setShowContactsPage] = useState(false);
   const [accountsWidth, setAccountsWidth] = useState<number | null>(() => {
     try {
-      const saved = Number(localStorage.getItem('safirmail_accounts_w'));
+      const saved = Number(getPref('safirmail_accounts_w'));
       return Number.isFinite(saved) && saved >= 180 && saved <= 440 ? saved : null;
     } catch { return null; }
   });
   const [listWidth, setListWidth] = useState<number | null>(() => {
     try {
-      const saved = Number(localStorage.getItem('safirmail_list_w'));
+      const saved = Number(getPref('safirmail_list_w'));
       return Number.isFinite(saved) && saved >= 260 && saved <= 1100 ? saved : null;
     } catch { return null; }
   });
@@ -3668,8 +3669,8 @@ export default function Mailbox(props: Props) {
   const persistPaneWidth = (pane: 'accounts' | 'list', value: number | null) => {
     const key = pane === 'accounts' ? 'safirmail_accounts_w' : 'safirmail_list_w';
     try {
-      if (value == null) localStorage.removeItem(key);
-      else localStorage.setItem(key, String(value));
+      if (value == null) removePref(key);
+      else setPref(key, String(value));
     } catch { /* ignore storage errors */ }
   };
 

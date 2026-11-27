@@ -27,13 +27,8 @@ import {
   type SeoKeywordEntry,
 } from "@/data/seoKeywordMap";
 import { GEO_QUESTIONS_DATABASE } from "@/data/geoQuestionsData";
-import { getCroStats, subscribeCroStats, type CroFunnelStats } from "@/lib/conversionTracker";
 import { buildSeoKeywordsCsv, escapeCsvCell } from "@/lib/csvExport";
-import type { VisitorTelemetryStats } from "@/lib/analytics";
-
-interface SeoGeoModuleViewProps {
-  telemetry: VisitorTelemetryStats;
-}
+import { migrateLegacyLocalSeoResearch, saveSeoResearch, subscribeSeoResearch } from "@/lib/seoResearchStore";
 
 type SeoTab = "overview" | "keywords" | "technical" | "geo_ai" | "competitors";
 
@@ -114,18 +109,6 @@ interface CompetitorEntry {
   status: "İncelenecek" | "Analiz Edildi" | "İçerik Açığı Planlandı";
 }
 
-const COMPETITOR_STORAGE_KEY = "stilasansor_competitor_research_v1";
-
-function loadCompetitors(): CompetitorEntry[] {
-  try {
-    const raw = localStorage.getItem(COMPETITOR_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as CompetitorEntry[];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
 type GeoEngine = "ChatGPT" | "Gemini" | "Perplexity" | "Bing Copilot";
 type GeoCheckStatus = "Ölçülmedi" | "Doğru Kaynaklandı" | "Kısmi / Eksik Bilgi" | "Görünmedi";
 
@@ -140,29 +123,6 @@ interface GeoVisibilityTestRow {
   testedAt: string;
 }
 
-const GEO_VISIBILITY_STORAGE_KEY = "stilasansor_geo_visibility_log_v1";
-
-function loadGeoTests(): GeoVisibilityTestRow[] {
-  try {
-    const raw = localStorage.getItem(GEO_VISIBILITY_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as GeoVisibilityTestRow[];
-    if (!Array.isArray(parsed)) return [];
-    // Purge previously auto-seeded placeholder rows so only genuine measurements stay
-    return parsed.filter(
-      (r) =>
-        !(
-          r &&
-          typeof r.id === "string" &&
-          r.id.startsWith("GEO-CHK-") &&
-          r.status === "Ölçülmedi" &&
-          r.testedAt === "Veri bekleniyor"
-        )
-    );
-  } catch {
-    return [];
-  }
-}
 
 const TECHNICAL_CHECKLIST_ITEMS = [
   {
@@ -207,9 +167,8 @@ const TECHNICAL_CHECKLIST_ITEMS = [
   },
 ];
 
-export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry }) => {
+export const SeoGeoModuleView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<SeoTab>("overview");
-  const [croStats, setCroStats] = useState<CroFunnelStats>(() => getCroStats());
 
   // Keyword manager filters
   const [kwSearch, setKwSearch] = useState("");
@@ -219,10 +178,29 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
   const [kwCity, setKwCity] = useState<string>("ALL");
 
   // GEO visibility test log (strictly user-recorded, zero pre-seeded mock rows)
-  const [geoTests, setGeoTests] = useState<GeoVisibilityTestRow[]>(() => loadGeoTests());
+  const [geoTests, setGeoTests] = useState<GeoVisibilityTestRow[]>([]);
   const [geoPromptInput, setGeoPromptInput] = useState("");
   const [geoEngineInput, setGeoEngineInput] = useState<GeoEngine>("ChatGPT");
-  const [competitors, setCompetitors] = useState<CompetitorEntry[]>(() => loadCompetitors());
+  const [competitors, setCompetitors] = useState<CompetitorEntry[]>([]);
+
+  // Gerçek veriler yalnızca Firestore'dan okunur / yazılır (localStorage kullanılmaz)
+  useEffect(() => {
+    void migrateLegacyLocalSeoResearch();
+    const unsubCompetitors = subscribeSeoResearch<CompetitorEntry>("competitors", setCompetitors, () =>
+      toast.error("Rakip kayıtları Firestore'dan okunamadı (yetki veya bağlantı).")
+    );
+    const unsubGeo = subscribeSeoResearch<GeoVisibilityTestRow>("geo_tests", setGeoTests, () =>
+      toast.error("GEO test kayıtları Firestore'dan okunamadı (yetki veya bağlantı).")
+    );
+    return () => {
+      unsubCompetitors();
+      unsubGeo();
+    };
+  }, []);
+
+  const persistResearch = (kind: "competitors" | "geo_tests", items: unknown[]) => {
+    saveSeoResearch(kind, items).catch(() => toast.error("Kayıt Firestore'a yazılamadı. Yetkinizi ve bağlantınızı kontrol edin."));
+  };
   const [compForm, setCompForm] = useState({
     firmName: "",
     website: "",
@@ -250,11 +228,7 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
       ...competitors,
     ];
     setCompetitors(next);
-    try {
-      localStorage.setItem(COMPETITOR_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore storage errors
-    }
+    persistResearch("competitors", next);
     setCompForm({ firmName: "", website: "", city: "Adana", topKeywords: "", keywordGapNote: "" });
     toast.success("Rakip analiz kaydı eklendi.");
   };
@@ -262,17 +236,8 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
   const handleDeleteCompetitor = (id: string) => {
     const next = competitors.filter((c) => c.id !== id);
     setCompetitors(next);
-    try {
-      localStorage.setItem(COMPETITOR_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore storage errors
-    }
+    persistResearch("competitors", next);
   };
-
-  useEffect(() => {
-    const unsub = subscribeCroStats(setCroStats);
-    return () => unsub();
-  }, []);
 
   const cannibalizationFindings = useMemo(() => detectKeywordCannibalization(), []);
   const clusterSummaries = useMemo(() => getKeywordClusterSummary(), []);
@@ -322,11 +287,7 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
         : row
     );
     setGeoTests(next);
-    try {
-      localStorage.setItem(GEO_VISIBILITY_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore storage errors
-    }
+    persistResearch("geo_tests", next);
   };
 
   const handleAddGeoTest = (e: React.FormEvent) => {
@@ -347,11 +308,7 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
     };
     const next = [created, ...geoTests];
     setGeoTests(next);
-    try {
-      localStorage.setItem(GEO_VISIBILITY_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore storage errors
-    }
+    persistResearch("geo_tests", next);
     setGeoPromptInput("");
     toast.success("Gerçek GEO gözlem kaydı eklendi.");
   };
@@ -359,11 +316,7 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
   const handleDeleteGeoRow = (id: string) => {
     const next = geoTests.filter((r) => r.id !== id);
     setGeoTests(next);
-    try {
-      localStorage.setItem(GEO_VISIBILITY_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // ignore storage errors
-    }
+    persistResearch("geo_tests", next);
   };
 
   const handleExportGeoCsv = () => {
@@ -402,14 +355,6 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
     toast.success("GEO (AI Arama) test kaydı CSV olarak indirildi.");
   };
 
-  const totalCroActions =
-    croStats.whatsappClicks +
-    croStats.phoneClicks +
-    croStats.quoteSubmits +
-    croStats.calculatorUses +
-    croStats.orderLookups +
-    croStats.regionCtaClicks +
-    croStats.catalogDownloads;
 
   return (
     <div className="space-y-6">
@@ -513,77 +458,13 @@ export const SeoGeoModuleView: React.FC<SeoGeoModuleViewProps> = ({ telemetry })
             </div>
           </div>
 
-          {/* CRO Funnel Live Counters */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-              <div>
-                <h3 className="text-base font-extrabold text-white">
-                  Rıza Kontrollü CRO Dönüşüm &amp; Tarayıcı Telemetrisi
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Bu tarayıcı oturumunda toplam <strong className="text-white">{telemetry.totalPageviews}</strong> sayfa görüntüleme ve{" "}
-                  <strong className="text-emerald-400">{totalCroActions}</strong> dönüşüm aksiyonu kaydedildi.
-                </p>
-              </div>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => setCroStats(getCroStats())}
-                className="border-slate-700 text-slate-300 text-xs"
-              >
-                <RefreshCw className="h-3.5 w-3.5 mr-1.5" /> Yenile
-              </Button>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
-              {[
-                { label: "WhatsApp Tık", val: croStats.whatsappClicks, icon: MessageCircle, color: "text-emerald-400" },
-                { label: "Telefon Ara", val: croStats.phoneClicks, icon: Phone, color: "text-sky-400" },
-                { label: "Form Gönderimi", val: croStats.quoteSubmits, icon: FileText, color: "text-indigo-400" },
-                { label: "Ölçü Robotu", val: croStats.calculatorUses, icon: Calculator, color: "text-amber-400" },
-                { label: "Sipariş Sorgu", val: croStats.orderLookups, icon: Search, color: "text-cyan-400" },
-                { label: "Bölge CTA", val: croStats.regionCtaClicks, icon: Globe, color: "text-violet-400" },
-                { label: "Katalog/PDF", val: croStats.catalogDownloads, icon: Download, color: "text-rose-400" },
-              ].map((m) => {
-                const Icon = m.icon;
-                return (
-                  <div key={m.label} className="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-                      <span>{m.label}</span>
-                      <Icon className={`h-3.5 w-3.5 ${m.color}`} />
-                    </div>
-                    <div className={`text-2xl font-extrabold font-mono ${m.color}`}>{m.val}</div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {croStats.recentEvents.length > 0 && (
-              <div className="overflow-x-auto pt-2">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
-                      <th className="py-2 pr-3">Zaman</th>
-                      <th className="py-2 pr-3">Olay Türü</th>
-                      <th className="py-2 pr-3">Etiket</th>
-                      <th className="py-2">Sayfa</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800/70 text-slate-300">
-                    {croStats.recentEvents.slice(0, 10).map((ev) => (
-                      <tr key={ev.id}>
-                        <td className="py-2 pr-3 font-mono text-[11px] text-slate-400">
-                          {new Date(ev.timestamp).toLocaleTimeString("tr-TR")}
-                        </td>
-                        <td className="py-2 pr-3 font-mono text-sky-400">{ev.type}</td>
-                        <td className="py-2 pr-3">{ev.label}</td>
-                        <td className="py-2 font-mono text-slate-400">{ev.path}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+          {/* Ziyaretçi & dönüşüm verileri: yalnızca Google Analytics (GA4) */}
+          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-2">
+            <h3 className="text-base font-extrabold text-white">Ziyaretçi &amp; Dönüşüm Verileri</h3>
+            <p className="text-xs text-slate-400">
+              Sayfa görüntüleme, WhatsApp/telefon tıklaması ve form dönüşümleri tarayıcıda saklanmaz; çerez izni verilen ziyaretçiler için
+              doğrudan Google Analytics (GA4) üzerinden toplanır. Gerçek rakamlar için GA4 raporlarını kullanın.
+            </p>
           </div>
         </div>
       )}

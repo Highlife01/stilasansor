@@ -7,6 +7,7 @@ import {
   isSupportedLanguage,
 } from "../i18n/languages";
 import { TRANSLATIONS, TranslationKeys } from "../i18n/translations";
+import { getPref, setPref } from "@/lib/clientPrefs";
 
 interface LanguageContextType {
   currentLanguage: LanguageInfo;
@@ -26,15 +27,15 @@ function getInitialLanguage(): SupportedLanguageCode {
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang")?.toLowerCase();
       if (isSupportedLanguage(urlLang)) {
-        localStorage.setItem(STORAGE_KEY, urlLang);
+        setPref(STORAGE_KEY, urlLang);
         return urlLang;
       }
     }
-    const saved = localStorage.getItem(STORAGE_KEY)?.toLowerCase();
+    const saved = getPref(STORAGE_KEY)?.toLowerCase();
     if (isSupportedLanguage(saved)) {
       return saved;
     }
-    localStorage.setItem(STORAGE_KEY, DEFAULT_LANGUAGE);
+    setPref(STORAGE_KEY, DEFAULT_LANGUAGE);
     return DEFAULT_LANGUAGE;
   } catch {
     return DEFAULT_LANGUAGE;
@@ -139,7 +140,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     if (!isSupportedLanguage(normalized)) return;
     setCurrentCode(normalized);
     try {
-      localStorage.setItem(STORAGE_KEY, normalized);
+      setPref(STORAGE_KEY, normalized);
     } catch {
       // ignore
     }

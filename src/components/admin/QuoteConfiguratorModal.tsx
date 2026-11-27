@@ -112,8 +112,8 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
             extraStops: 0,
             upsRescue: false,
             controlSystem: "MRL VVVF",
-            unitPrice: prices[0]?.unitPrice || 125000,
-            lineTotal: editingQuote.estimatedPrice || 125000,
+            unitPrice: prices[0]?.unitPrice ?? 0,
+            lineTotal: editingQuote.estimatedPrice || 0,
           },
         ]);
       }
@@ -142,8 +142,8 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
           extraStops: 0,
           upsRescue: false,
           controlSystem: "MRL VVVF",
-          unitPrice: p0?.unitPrice || 145000,
-          lineTotal: p0?.unitPrice || 145000,
+          unitPrice: p0?.unitPrice ?? 0,
+          lineTotal: p0?.unitPrice ?? 0,
         },
       ]);
     }
@@ -203,7 +203,7 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
       extraStops: preset?.extraStops || 0,
       upsRescue: false,
       controlSystem: "MRL VVVF",
-      unitPrice: p0?.unitPrice || 125000,
+      unitPrice: p0?.unitPrice ?? 0,
       lineTotal: 0,
     });
     setLines((prev) => [...prev, newLine]);
@@ -220,6 +220,10 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
   const saveQuoteRecord = (shouldPrintAfterSave: boolean) => {
     if (!customerName.trim() || !phone.trim()) {
       toast.error("Lütfen müşteri adı ve telefon numarasını girin.");
+      return;
+    }
+    if (lines.some((l) => !(l.unitPrice > 0))) {
+      toast.error("Fiyatı olmayan kalem var. Önce Fiyat Listesi modülünden gerçek fiyat kartlarını ekleyin.");
       return;
     }
 
@@ -339,6 +343,12 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
             <X className="h-5 w-5" />
           </button>
         </div>
+
+        {prices.length === 0 && (
+          <div className="p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-500/50 text-amber-300 text-xs font-bold">
+            Fiyat listesi boş. Teklif hazırlamadan önce Fiyat Listesi modülünden gerçek fiyat kartlarınızı ekleyin; uydurma fiyat kullanılmaz.
+          </div>
+        )}
 
         {/* Step 1: Customer & Site Header */}
         <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
