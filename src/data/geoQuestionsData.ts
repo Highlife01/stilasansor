@@ -412,7 +412,7 @@ const Q_GROUPS: ReadonlyArray<{
       ],
       [
         "Dar kuyu olan tarihi veya mevcut binalarda tek kanatlı kapı yapılabilir mi?",
-        "Evet, dar açıklıklarda yer tasarrufu sağlayan menteşeli panjur/cam kapı veya kompakt katlanır teleskopik otomatik kapı alternatifleri mevcuttur.",
+        "Evet, dar açıklıklarda yer tasarrufu sağlayan menteşeli yarı otomatik kat kapısı veya kompakt katlanır teleskopik otomatik kapı alternatifleri mevcuttur.",
       ],
       [
         "Adana, Mersin ve Çukurova yazlıkları için dış mekan paslanmaz engelli platformu var mı?",

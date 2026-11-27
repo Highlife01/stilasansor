@@ -264,7 +264,7 @@ export default function Hesaplama() {
     const leftHeader = doc.createElement("div");
     const brand = doc.createElement("div");
     brand.className = "brand";
-    brand.textContent = "STİL ASANSÖR — Stil Asansör";
+    brand.textContent = "STİL ASANSÖR — Mühendislik & Bakım Merkezi";
     const sub1 = doc.createElement("div");
     sub1.className = "sub";
     sub1.textContent = "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana • Tel: (322) 224 16 16";

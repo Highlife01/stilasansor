@@ -113,6 +113,7 @@ import {
   QuoteConfiguratorModal,
   PrefillCustomerInfo,
 } from "@/components/admin/QuoteConfiguratorModal";
+import { QrOrderLabelModal } from "@/components/admin/QrOrderLabelModal";
 import { SEO } from "@/components/SEO";
 import { SeoGeoModuleView } from "@/components/admin/SeoGeoModuleView";
 
@@ -212,6 +213,7 @@ export default function AdminDashboard() {
   const [configuratorOpen, setConfiguratorOpen] = useState(false);
   const [editingQuote, setEditingQuote] = useState<QuoteItem | null>(null);
   const [prefillCustomer, setPrefillCustomer] = useState<PrefillCustomerInfo | null>(null);
+  const [qrModalOrder, setQrModalOrder] = useState<QuoteItem | null>(null);
 
   const prevQuoteCountRef = useRef<number | null>(null);
   const prevMsgCountRef = useRef<number | null>(null);
@@ -1054,7 +1056,7 @@ export default function AdminDashboard() {
                 setEditingQuote(q);
                 setConfiguratorOpen(true);
               }}
-              onOpenQrModal={() => undefined}
+              onOpenQrModal={(q) => setQrModalOrder(q)}
             />
           )}
 
@@ -1115,6 +1117,8 @@ export default function AdminDashboard() {
           setPrefillCustomer(null);
         }}
       />
+
+      <QrOrderLabelModal order={qrModalOrder} onClose={() => setQrModalOrder(null)} />
     </div>
   );
 }

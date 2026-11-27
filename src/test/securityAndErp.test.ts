@@ -27,6 +27,7 @@ import {
   addAdminInventory,
   addAdminMaintenanceLog,
   addAdminMessage,
+  addAdminPrice,
   addAdminPurchase,
   addAdminQuality,
   addAdminQuote,
@@ -49,9 +50,12 @@ import {
   getAdminInventory,
   getAdminMaintenanceLogs,
   getAdminMessages,
+  getAdminPrices,
   getAdminPurchases,
   getAdminQuotes,
+  getAdminServices,
   getAdminStaffPayments,
+  getAdminSyncState,
   payAdminStaffPayment,
   releaseAdminQualityHold,
   saveAdminCustomer,
@@ -449,6 +453,35 @@ describe("ERP RBAC, Quality Hold Gate & Order Lookup Integration", () => {
     expect(getAdminCashLedger()).toEqual([]);
     expect(getAdminAuditLogs()).toEqual([]);
   });
+
+  it("rejects reads and phantom in-memory writes when an authenticated session is unauthorized", () => {
+    setLiveSession("uid-unauthorized-user");
+    expect(getAdminAuthState().isAuthorizedStaff).toBe(false);
+    expect(getAdminPrices()).toEqual([]);
+    expect(getAdminServices()).toEqual([]);
+
+    const priceRes = addAdminPrice({
+      name: "Yetkisiz Kalem",
+      specification: "Test",
+      unitPrice: 1000,
+    });
+    expect(priceRes).toBeNull();
+
+    addAdminQuote({
+      id: "STL-2026-UNAUTH",
+      customerName: "Yetkisiz Test",
+      phone: "05440000000",
+      city: "Adana",
+      productType: "Test",
+      specification: "Test",
+      dimensions: "Test",
+      totalQty: 1,
+      estimatedPrice: 1000,
+      status: "new",
+    });
+    expect(getAdminQuotes()).toEqual([]);
+    expect(getAdminSyncState().status).toBe("error");
+  });
 });
 
 describe("Firestore Security Rules & Data Isolation Contract Verification", () => {
@@ -504,8 +537,10 @@ describe("Firestore Security Rules & Data Isolation Contract Verification", () =
     expect(rules).toMatch(/match \/stilasansor_rate_limits\/\{id\}[\s\S]*allow read, write:\s*if\s*false/);
     expect(rules).toMatch(/match \/stilasansor_audit_logs\/\{id\}[\s\S]*allow update, delete:\s*if\s*false/);
     expect(rules).toMatch(/match \/stilasansor_audit_logs\/\{id\}[\s\S]*actorUid/);
-    expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow write:\s*if\s*isYonetici\(\)/);
-    expect(rules).toMatch(/match \/stilasansor_prices\/\{id\}[\s\S]*allow write:\s*if\s*canEditPrices\(\)/);
+    expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow create, update:\s*if\s*isYonetici\(\)/);
+    expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow delete:\s*if\s*isYonetici\(\)/);
+    expect(rules).toMatch(/match \/stilasansor_prices\/\{id\}[\s\S]*allow create, update:\s*if\s*canEditPrices\(\)/);
+    expect(rules).toMatch(/match \/stilasansor_prices\/\{id\}[\s\S]*allow delete:\s*if\s*canEditPrices\(\)/);
   });
 
   it("keeps reCAPTCHA / App Check completely removed from Firebase client and CSP", () => {
@@ -727,5 +762,12 @@ describe("Real-Data Staff Payroll, Promissory Notes, Stock/Orders & Apartment Ma
     setLiveSession(null);
     expect(getAdminApartments()).toEqual([]);
     expect(getAdminMaintenanceLogs()).toEqual([]);
+  });
+
+  it("ensures firestore.rules never pairs allow write with incomingTenantValid() so deleteDoc succeeds", () => {
+    const rulesText = fs.readFileSync(path.resolve(process.cwd(), "firestore.rules"), "utf-8");
+    expect(rulesText).not.toMatch(/allow\s+write:[^\n;]*incomingTenantValid\(/);
+    expect(rulesText).toMatch(/match\s+\/stilasansor_prices\/\{id\}[\s\S]*allow\s+delete:/);
+    expect(rulesText).toMatch(/match\s+\/stilasansor_services\/\{id\}[\s\S]*allow\s+delete:/);
   });
 });

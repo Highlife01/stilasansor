@@ -55,8 +55,8 @@ export const QrOrderLabelModal: React.FC<QrOrderLabelModalProps> = ({ order, onC
             <strong>Ölçü:</strong> {order.dimensions} ({order.totalQty} adet)
           </div>
           <div>
-            <strong>Palet / Lot:</strong> {order.palletNo || "SHP-01"} •{" "}
-            {order.reservedLotNo || "LOT-STD"}
+            <strong>Palet / Lot:</strong> {order.palletNo || "-"} •{" "}
+            {order.reservedLotNo || "-"}
           </div>
         </div>
 

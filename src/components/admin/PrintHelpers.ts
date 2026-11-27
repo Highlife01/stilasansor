@@ -126,7 +126,7 @@ export function printProposalDocument(q: QuoteItem): void {
   p2.textContent = `Hedef Termin: ${q.estimatedDeliveryDate || "Planlanıyor"}`;
   const p3 = doc.createElement("div");
   p3.className = "row";
-  p3.textContent = `Sevk Aracı / Palet: ${q.vehiclePlate || "-"} / ${q.palletNo || "SHP-Standart"}`;
+  p3.textContent = `Sevk Aracı / Palet: ${q.vehiclePlate || "-"} / ${q.palletNo || "-"}`;
   prodBox.append(prodTitle, p1, p2, p3);
 
   grid.append(custBox, prodBox);
@@ -135,7 +135,7 @@ export function printProposalDocument(q: QuoteItem): void {
   const table = doc.createElement("table");
   const thead = doc.createElement("thead");
   const trHead = doc.createElement("tr");
-  ["Kalem / Asansör Tipi", "Tahrik & Standart", "Durak / Kapasite", "Ünite", "Tutar (₺)"].forEach((h) => {
+  ["Kalem / Asansör Tipi", "Teknik Özellik & Kapsam", "Kuyu & Ek Durak", "Adet", "Tutar (₺)"].forEach((h) => {
     const th = doc.createElement("th");
     th.textContent = h;
     trHead.appendChild(th);
@@ -149,9 +149,9 @@ export function printProposalDocument(q: QuoteItem): void {
       const tr = doc.createElement("tr");
       const vals = [
         `${idx + 1}. ${line.productType} (${line.controlSystem})`,
-        `${line.specification} • Kapı: ${line.serviceScope} • Kuyu: ${line.widthMm}x${line.heightMm}mm`,
-        `${line.qty} Durak/Adet`,
-        `${line.qty} Ünite`,
+        `${line.specification} • ${line.serviceScope}${line.upsRescue ? " • UPS Kat Kurtarma" : ""}`,
+        `Kuyu ${line.widthMm}x${line.heightMm}mm${line.extraStops ? ` (+${line.extraStops} ek durak)` : ""}`,
+        `${line.qty} Adet`,
         `₺${line.lineTotal.toLocaleString("tr-TR")}`,
       ];
       vals.forEach((v) => {
@@ -281,10 +281,10 @@ export function printThermalLabelDocument(q: QuoteItem): void {
 
   addField("Müşteri / Şantiye", `${q.customerName} (${q.siteName || q.city})`);
   addField("Sistem Kombinasyonu", `${q.productType} • ${q.specification}`);
-  addField("İmalat Ölçüsü & Alan", `${q.dimensions} (${q.totalQty} adet)`);
+  addField("Kuyu Ölçüsü & Adet", `${q.dimensions} (${q.totalQty} adet)`);
   addField(
     "Palet / Lot / Termin",
-    `Palet: ${q.palletNo || "SHP-01"} • Lot: ${q.reservedLotNo || "STD"} • Termin: ${q.estimatedDeliveryDate || "-"}`
+    `Palet: ${q.palletNo || "-"} • Lot: ${q.reservedLotNo || "-"} • Termin: ${q.estimatedDeliveryDate || "-"}`
   );
 
   const pinQuery = q.trackingPin ? `&pin=${encodeURIComponent(q.trackingPin)}` : "";

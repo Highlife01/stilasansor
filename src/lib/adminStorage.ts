@@ -526,6 +526,36 @@ class ActiveDataStore {
     return this.sessionUid !== null && !this.isAuthorizedStaff;
   }
 
+  private get isVitestEnv(): boolean {
+    return (
+      (typeof import.meta !== "undefined" && Boolean(import.meta.env?.VITEST)) ||
+      (typeof process !== "undefined" && Boolean(process.env?.VITEST))
+    );
+  }
+
+  private canReadOperationalStore(): boolean {
+    if (this.isStaffSessionLockedOut()) return false;
+    if (isFirebaseConfigured && !this.isVitestEnv) {
+      return this.isAuthorizedStaff;
+    }
+    return true;
+  }
+
+  private canMutateStore(operation: string): boolean {
+    if (this.isStaffSessionLockedOut()) {
+      this.recordSyncError(operation, new Error("Yetkisiz hesap oturumu ile veri değiştirilemez."));
+      return false;
+    }
+    if (isFirebaseConfigured && !this.isVitestEnv && (!this.sessionUid || !this.isAuthorizedStaff)) {
+      this.recordSyncError(
+        operation,
+        new Error("Yetkili personel oturumu açılmadan değişiklik kaydedilemez.")
+      );
+      return false;
+    }
+    return true;
+  }
+
   private isVisibleToCurrentSalesRep(item: {
     assignedToUid?: string;
     createdByUid?: string;
@@ -1379,14 +1409,17 @@ class ActiveDataStore {
     return () => this.roleListeners.delete(callback);
   }
 
-  // --- Staff User Role Administration (`users/{uid}`) ---
+  // --- Staff User Role Administration (`stilasansor_users/{uid}`) ---
   public getStaffUsers(): StaffUserRecord[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && this.assignedBackendRole !== "yonetici") return [];
     return [...this.staffUsers];
   }
 
   public saveStaffUser(record: Omit<StaffUserRecord, "updatedAt">): { ok: boolean; error?: string } {
+    if (!this.canMutateStore("Personel yetkisi")) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (this.assignedBackendRole !== "yonetici" && this.sessionUid !== null) {
       return { ok: false, error: "Personel yetkilerini yalnızca Yönetici düzenleyebilir." };
     }
@@ -1423,6 +1456,9 @@ class ActiveDataStore {
   }
 
   public deleteStaffUser(uid: string): { ok: boolean; error?: string } {
+    if (!this.canMutateStore("Personel kaydı silme")) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (this.assignedBackendRole !== "yonetici" && this.sessionUid !== null) {
       return { ok: false, error: "Personel kaydını yalnızca Yönetici silebilir." };
     }
@@ -1450,7 +1486,7 @@ class ActiveDataStore {
 
   // --- Audit Log Recording ---
   public getAuditLogs(): AuditEventItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRoleAudit(this.assignedBackendRole)) return [];
     return [...this.auditLogs];
   }
@@ -1474,6 +1510,9 @@ class ActiveDataStore {
       timestamp: formatTrNow(),
       createdAt: now,
     };
+    if (!this.canReadOperationalStore()) {
+      return entry;
+    }
     this.auditLogs = [entry, ...this.auditLogs];
     this.notifyAuditLogs();
 
@@ -1499,7 +1538,7 @@ class ActiveDataStore {
 
   // --- Quotes & Orders Operations ---
   public getQuotes(): QuoteItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && this.isAuthorizedStaff) {
       if (!this.canRoleReadQuotes(this.assignedBackendRole)) {
         return [...this.quotes];
@@ -1545,6 +1584,9 @@ class ActiveDataStore {
       createdAt: now,
       date: formatTrNow(),
     };
+    if (!this.canMutateStore(`Yeni teklif/sipariş (${newQuote.id})`)) {
+      return newQuote;
+    }
     this.quotes = [newQuote, ...this.quotes.filter((q) => q.id !== generatedId)];
     this.notifyQuotes();
 
@@ -1566,6 +1608,9 @@ class ActiveDataStore {
   }
 
   public updateQuoteStatus(id: string, status: QuoteItem["status"]): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Sipariş durum güncelleme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     const existing = this.quotes.find((q) => q.id === id);
     if (!existing) return { ok: false, error: "Sipariş bulunamadı." };
 
@@ -1621,6 +1666,9 @@ class ActiveDataStore {
     fields: Partial<QuoteItem>,
     revisionReason?: string
   ): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Sipariş/Teklif güncelleme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     const existing = this.quotes.find((q) => q.id === id);
     if (!existing) return { ok: false, error: "Kayıt bulunamadı." };
 
@@ -1708,6 +1756,7 @@ class ActiveDataStore {
   }
 
   public cancelQuoteWithReason(id: string, reason: string): void {
+    if (!this.canMutateStore(`Sipariş iptali (${id})`)) return;
     const existing = this.quotes.find((q) => q.id === id);
     if (!existing) return;
     const cancelledBy = auth.currentUser?.email || ROLE_DEFINITIONS[this.activeRole].label;
@@ -1720,6 +1769,7 @@ class ActiveDataStore {
   }
 
   public deleteQuote(id: string): void {
+    if (!this.canMutateStore(`Sipariş silme (${id})`)) return;
     const existing = this.quotes.find((q) => q.id === id);
     this.quotes = this.quotes.filter((q) => q.id !== id);
     this.notifyQuotes();
@@ -1755,7 +1805,7 @@ class ActiveDataStore {
 
   // --- Customers (CRM 360) Operations ---
   public getCustomers(): CustomerRecord[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (
       this.sessionUid !== null &&
       !(this.canRoleSell(this.assignedBackendRole) || this.canRoleFinance(this.assignedBackendRole))
@@ -1783,6 +1833,9 @@ class ActiveDataStore {
       id,
       createdAt: now,
     };
+    if (!this.canMutateStore(`Müşteri kartı kaydetme (${id})`)) {
+      return fullRecord;
+    }
     this.customers = [fullRecord, ...this.customers.filter((c) => c.id !== id)];
     this.notifyCustomers();
 
@@ -1808,7 +1861,7 @@ class ActiveDataStore {
 
   // --- Opportunities (CRM Funnel) Operations ---
   public getOpportunities(): OpportunityItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRoleSell(this.assignedBackendRole)) return [];
     if (this.sessionUid !== null && this.assignedBackendRole === "satis") {
       return this.opportunities.filter((o) => this.isVisibleToCurrentSalesRep(o));
@@ -1832,6 +1885,9 @@ class ActiveDataStore {
       createdAt: now,
       date: formatTrNow(),
     };
+    if (!this.canMutateStore(`Fırsat ekleme (${id})`)) {
+      return created;
+    }
     this.opportunities = [created, ...this.opportunities];
     this.notifyOpportunities();
 
@@ -1845,6 +1901,7 @@ class ActiveDataStore {
   }
 
   public updateOpportunity(id: string, fields: Partial<OpportunityItem>): void {
+    if (!this.canMutateStore(`Fırsat güncelleme (${id})`)) return;
     this.opportunities = this.opportunities.map((o) => (o.id === id ? { ...o, ...fields } : o));
     this.notifyOpportunities();
 
@@ -1869,7 +1926,7 @@ class ActiveDataStore {
 
   // --- Activities Operations ---
   public getActivities(): ActivityItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRoleSell(this.assignedBackendRole)) return [];
     if (this.sessionUid !== null && this.assignedBackendRole === "satis") {
       return this.activities.filter((a) => this.isVisibleToCurrentSalesRep(a));
@@ -1889,6 +1946,9 @@ class ActiveDataStore {
       id: `AKT-${now.toString().slice(-6)}`,
       createdAt: now,
     };
+    if (!this.canMutateStore(`Aktivite ekleme (${created.id})`)) {
+      return created;
+    }
     this.activities = [created, ...this.activities];
     this.notifyActivities();
 
@@ -1902,6 +1962,7 @@ class ActiveDataStore {
   }
 
   public toggleActivityCompleted(id: string): void {
+    if (!this.canMutateStore(`Aktivite güncelleme (${id})`)) return;
     const target = this.activities.find((a) => a.id === id);
     if (!target) return;
     const nextState = !target.completed;
@@ -1931,7 +1992,7 @@ class ActiveDataStore {
 
   // --- Inventory & Stock Operations ---
   public getInventory(): InventoryItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     return [...this.inventory];
   }
 
@@ -1940,6 +2001,9 @@ class ActiveDataStore {
     fields: Partial<InventoryItem>,
     reason = "Stok hareketi / düzeltme"
   ): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Stok güncelleme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (!ROLE_DEFINITIONS[this.activeRole].permissions.canAdjustStock) {
       this.logAuditEvent(
         "RBAC_DENIED",
@@ -1970,7 +2034,10 @@ class ActiveDataStore {
 
   public addInventoryItem(item: Omit<InventoryItem, "id">): InventoryItem {
     const id = `stk-${Date.now().toString().slice(-6)}`;
-    const created: InventoryItem = { ...item, id, updatedAt: formatTrNow() };
+    const created: InventoryItem = { tenantId: TENANT_ID, ...item, id, updatedAt: formatTrNow() };
+    if (!this.canMutateStore(`Yeni stok kartı (${id})`)) {
+      return created;
+    }
     this.inventory = [...this.inventory, created];
     this.notifyInventory();
 
@@ -1985,6 +2052,9 @@ class ActiveDataStore {
   }
 
   public deleteInventoryItem(id: string): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Stok kartı silme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (!ROLE_DEFINITIONS[this.activeRole].permissions.canAdjustStock) {
       return {
         ok: false,
@@ -2018,7 +2088,7 @@ class ActiveDataStore {
 
   // --- Purchase Orders Operations ---
   public getPurchases(): PurchaseOrderItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRolePurchases(this.assignedBackendRole)) return [];
     return [...this.purchases];
   }
@@ -2035,6 +2105,9 @@ class ActiveDataStore {
       createdAt: now,
       date: formatTrNow(),
     };
+    if (!this.canMutateStore(`Satın alma emri (${created.id})`)) {
+      return created;
+    }
     this.purchases = [created, ...this.purchases];
     this.notifyPurchases();
 
@@ -2048,6 +2121,7 @@ class ActiveDataStore {
   }
 
   public updatePurchaseOrder(id: string, fields: Partial<PurchaseOrderItem>): void {
+    if (!this.canMutateStore(`Satın alma güncelleme (${id})`)) return;
     this.purchases = this.purchases.map((p) => (p.id === id ? { ...p, ...fields } : p));
     this.notifyPurchases();
 
@@ -2060,6 +2134,9 @@ class ActiveDataStore {
   }
 
   public deletePurchaseOrder(id: string): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Satın alma silme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (!this.canRolePurchases(this.activeRole)) {
       return {
         ok: false,
@@ -2091,7 +2168,7 @@ class ActiveDataStore {
 
   // --- Quality Control Operations ---
   public getQualityInspections(): QualityInspectionItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     return [...this.qualityInspections];
   }
 
@@ -2100,11 +2177,15 @@ class ActiveDataStore {
   ): QualityInspectionItem {
     const now = Date.now();
     const created: QualityInspectionItem = {
+      tenantId: TENANT_ID,
       ...q,
       id: `KAL-${now.toString().slice(-6)}`,
       createdAt: now,
       date: formatTrNow(),
     };
+    if (!this.canMutateStore(`Kalite kontrol kaydı (${created.id})`)) {
+      return created;
+    }
     this.qualityInspections = [created, ...this.qualityInspections];
     this.notifyQuality();
 
@@ -2140,6 +2221,9 @@ class ActiveDataStore {
     disposition: "Yeniden İşleme" | "Şartlı Kabul" | "Müşteri Onayı" | "Serbest",
     note: string
   ): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Kalite blokajı kaldırma (${orderId})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (!ROLE_DEFINITIONS[this.activeRole].permissions.canReleaseQualityHold) {
       this.logAuditEvent(
         "RBAC_DENIED",
@@ -2180,7 +2264,7 @@ class ActiveDataStore {
 
   // --- Messages Operations ---
   public getMessages(): ContactMessage[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRoleSell(this.assignedBackendRole)) return [];
     if (this.sessionUid !== null && this.assignedBackendRole === "satis") {
       return this.messages.filter((m) => !m.assignedToUid || m.assignedToUid === this.sessionUid);
@@ -2198,6 +2282,9 @@ class ActiveDataStore {
       date: formatTrNow(),
       isRead: false,
     };
+    if (!this.canMutateStore(`Mesaj kaydetme (${newMsg.id})`)) {
+      return newMsg;
+    }
     this.messages = [newMsg, ...this.messages];
     this.notifyMessages();
 
@@ -2211,6 +2298,7 @@ class ActiveDataStore {
   }
 
   public markMessageAsRead(id: string): void {
+    if (!this.canMutateStore(`Mesaj okundu (${id})`)) return;
     this.messages = this.messages.map((m) => (m.id === id ? { ...m, isRead: true } : m));
     this.directMessages = this.directMessages.map((m) => (m.id === id ? { ...m, isRead: true } : m));
     this.publicLeadMessages = this.publicLeadMessages.map((m) =>
@@ -2234,6 +2322,7 @@ class ActiveDataStore {
   }
 
   public deleteMessage(id: string): void {
+    if (!this.canMutateStore(`Mesaj silme (${id})`)) return;
     this.messages = this.messages.filter((m) => m.id !== id);
     this.directMessages = this.directMessages.filter((m) => m.id !== id);
     this.publicLeadMessages = this.publicLeadMessages.filter((m) => m.id !== id);
@@ -2268,10 +2357,14 @@ class ActiveDataStore {
 
   // --- Prices Operations (RBAC Protected) ---
   public getPrices(): FactoryPriceItem[] {
+    if (!this.canReadOperationalStore()) return [];
     return [...this.prices];
   }
 
   public updatePrice(id: string, newPrice: number): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Fiyat güncelleme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (!this.canEditPrices()) {
       this.logAuditEvent(
         "RBAC_DENIED",
@@ -2306,6 +2399,9 @@ class ActiveDataStore {
   }
 
   public updatePriceItem(id: string, fields: Partial<FactoryPriceItem>): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Fiyat kartı (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (!this.canEditPrices()) {
       this.logAuditEvent("RBAC_DENIED", id, "Yetkisiz fiyat kartı güncelleme denemesi engellendi.");
       return {
@@ -2330,6 +2426,9 @@ class ActiveDataStore {
   }
 
   public applyBulkPricePercentage(percentChange: number): { ok: boolean; error?: string } {
+    if (!this.canMutateStore("Toplu fiyat güncelleme")) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
     if (!this.canEditPrices()) {
       this.logAuditEvent("RBAC_DENIED", "ALL_PRICES", "Yetkisiz toplu fiyat güncelleme denemesi engellendi.");
       return {
@@ -2362,6 +2461,7 @@ class ActiveDataStore {
   }
 
   public addPriceItem(item: Omit<FactoryPriceItem, "id"> & { id?: string }): FactoryPriceItem | null {
+    if (!this.canMutateStore("Yeni fiyat kartı")) return null;
     if (!this.canEditPrices()) {
       this.logAuditEvent("RBAC_DENIED", "NEW_PRICE", "Yetkisiz yeni fiyat kalemi ekleme denemesi engellendi.");
       return null;
@@ -2376,6 +2476,7 @@ class ActiveDataStore {
         "-" +
         Date.now().toString().slice(-4);
     const created: FactoryPriceItem = {
+      tenantId: TENANT_ID,
       category: "Özel Asansör Sistemi",
       stock: "Mevcut",
       version: "2026-Liste-v1",
@@ -2396,6 +2497,7 @@ class ActiveDataStore {
   }
 
   public deletePriceItem(id: string): void {
+    if (!this.canMutateStore(`Fiyat kartı silme (${id})`)) return;
     if (!this.canEditPrices()) return;
     this.prices = this.prices.filter((p) => p.id !== id);
     this.notifyPrices();
@@ -2421,10 +2523,12 @@ class ActiveDataStore {
 
   // --- Extra Services Operations ---
   public getServices(): FactoryServiceItem[] {
+    if (!this.canReadOperationalStore()) return [];
     return [...this.services];
   }
 
   public updateService(id: string, fields: Partial<FactoryServiceItem>): void {
+    if (!this.canMutateStore(`Hizmet güncelleme (${id})`)) return;
     if (!this.canEditPrices()) return;
     this.services = this.services.map((s) => (s.id === id ? { ...s, ...fields } : s));
     this.notifyServices();
@@ -2441,6 +2545,7 @@ class ActiveDataStore {
   }
 
   public addService(item: Omit<FactoryServiceItem, "id"> & { id?: string }): FactoryServiceItem | null {
+    if (!this.canMutateStore("Yeni hizmet kartı")) return null;
     if (!this.canEditPrices()) return null;
     const slugId =
       item.id ||
@@ -2452,6 +2557,7 @@ class ActiveDataStore {
         "-" +
         Date.now().toString().slice(-4);
     const created: FactoryServiceItem = {
+      tenantId: TENANT_ID,
       birim: "İşlem",
       ...item,
       id: slugId,
@@ -2469,6 +2575,7 @@ class ActiveDataStore {
   }
 
   public deleteService(id: string): void {
+    if (!this.canMutateStore(`Hizmet kartı silme (${id})`)) return;
     if (!this.canEditPrices()) return;
     this.services = this.services.filter((s) => s.id !== id);
     this.notifyServices();
@@ -2494,7 +2601,7 @@ class ActiveDataStore {
 
   // --- Checks Portfolio Operations ---
   public getChecks(): CheckInstrumentItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRoleFinance(this.assignedBackendRole)) return [];
     return [...this.checks];
   }
@@ -2513,6 +2620,9 @@ class ActiveDataStore {
       issueDate: item.issueDate || formatTrNow().slice(0, 10),
       createdAt: now,
     };
+    if (!this.canMutateStore(`${kind} kaydı (${created.id})`)) {
+      return created;
+    }
     this.checks = [created, ...this.checks];
     this.notifyChecks();
 
@@ -2531,6 +2641,7 @@ class ActiveDataStore {
   }
 
   public updateCheck(id: string, fields: Partial<CheckInstrumentItem>): void {
+    if (!this.canMutateStore(`Çek güncelleme (${id})`)) return;
     this.checks = this.checks.map((c) => (c.id === id ? { ...c, ...fields } : c));
     this.notifyChecks();
 
@@ -2543,6 +2654,7 @@ class ActiveDataStore {
   }
 
   public deleteCheck(id: string): void {
+    if (!this.canMutateStore(`Çek silme (${id})`)) return;
     this.checks = this.checks.filter((c) => c.id !== id);
     this.notifyChecks();
 
@@ -2567,7 +2679,7 @@ class ActiveDataStore {
 
   // --- Cash & Bank Ledger Operations ---
   public getCashLedger(): CashLedgerItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRoleFinance(this.assignedBackendRole)) return [];
     return [...this.cashLedger];
   }
@@ -2582,6 +2694,9 @@ class ActiveDataStore {
       date: formatTrNow(),
       createdAt: now,
     };
+    if (!this.canMutateStore(`Kasa hareketi (${created.id})`)) {
+      return created;
+    }
     this.cashLedger = [created, ...this.cashLedger];
     this.notifyCashLedger();
 
@@ -2600,6 +2715,7 @@ class ActiveDataStore {
   }
 
   public deleteCashLedgerEntry(id: string): void {
+    if (!this.canMutateStore(`Kasa kaydı silme (${id})`)) return;
     this.cashLedger = this.cashLedger.filter((e) => e.id !== id);
     this.notifyCashLedger();
 
@@ -2624,7 +2740,7 @@ class ActiveDataStore {
 
   // --- Staff Payments (Personel Ödemeleri) Operations ---
   public getStaffPayments(): StaffPaymentItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRoleFinance(this.assignedBackendRole)) return [];
     return [...this.staffPayments];
   }
@@ -2635,6 +2751,14 @@ class ActiveDataStore {
   ): StaffPaymentItem {
     const now = Date.now();
     const id = `PRS-${now.toString().slice(-6)}`;
+    if (!this.canMutateStore(`Personel ödemesi (${id})`)) {
+      return {
+        tenantId: TENANT_ID,
+        ...item,
+        id,
+        createdAt: now,
+      };
+    }
     let cashLedgerId: string | undefined;
 
     if (item.status === "Ödendi" && options?.deductFromCash !== false) {
@@ -2681,6 +2805,7 @@ class ActiveDataStore {
   }
 
   public updateStaffPayment(id: string, fields: Partial<StaffPaymentItem>): void {
+    if (!this.canMutateStore(`Personel ödeme güncelleme (${id})`)) return;
     this.staffPayments = this.staffPayments.map((p) => (p.id === id ? { ...p, ...fields } : p));
     this.notifyStaffPayments();
 
@@ -2693,6 +2818,7 @@ class ActiveDataStore {
   }
 
   public payStaffPayment(id: string): void {
+    if (!this.canMutateStore(`Personel ödeme onayı (${id})`)) return;
     const existing = this.staffPayments.find((p) => p.id === id);
     if (!existing || existing.status === "Ödendi") return;
 
@@ -2718,6 +2844,7 @@ class ActiveDataStore {
   }
 
   public deleteStaffPayment(id: string, revertCash = true): void {
+    if (!this.canMutateStore(`Personel ödemesi silme (${id})`)) return;
     const existing = this.staffPayments.find((p) => p.id === id);
     this.staffPayments = this.staffPayments.filter((p) => p.id !== id);
     this.notifyStaffPayments();
@@ -2746,7 +2873,7 @@ class ActiveDataStore {
 
   // --- Apartment Elevators & Monthly Maintenance Logs Operations ---
   public getApartments(): ApartmentElevatorRecord[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     return [...this.apartments];
   }
 
@@ -2767,6 +2894,9 @@ class ActiveDataStore {
       createdAt: now,
       updatedAt: now,
     };
+    if (!this.canMutateStore(`Apartman asansör kaydı (${created.id})`)) {
+      return created;
+    }
     this.apartments = [created, ...this.apartments];
     this.notifyApartments();
 
@@ -2785,6 +2915,7 @@ class ActiveDataStore {
   }
 
   public updateApartment(id: string, fields: Partial<ApartmentElevatorRecord>): void {
+    if (!this.canMutateStore(`Apartman sicil güncelleme (${id})`)) return;
     const updatedAt = Date.now();
     this.apartments = this.apartments.map((a) =>
       a.id === id ? { ...a, ...fields, updatedAt } : a
@@ -2800,6 +2931,7 @@ class ActiveDataStore {
   }
 
   public deleteApartment(id: string): void {
+    if (!this.canMutateStore(`Apartman kaydı silme (${id})`)) return;
     this.apartments = this.apartments.filter((a) => a.id !== id);
     this.maintenanceLogs = this.maintenanceLogs.filter((l) => l.apartmentId !== id);
     this.notifyApartments();
@@ -2825,7 +2957,7 @@ class ActiveDataStore {
   }
 
   public getMaintenanceLogs(): MaintenanceLogItem[] {
-    if (this.isStaffSessionLockedOut()) return [];
+    if (!this.canReadOperationalStore()) return [];
     return [...this.maintenanceLogs];
   }
 
@@ -2842,6 +2974,9 @@ class ActiveDataStore {
       id,
       createdAt: now,
     };
+    if (!this.canMutateStore(`Bakım tutanağı (${created.id})`)) {
+      return created;
+    }
     this.maintenanceLogs = [created, ...this.maintenanceLogs];
     this.notifyMaintenanceLogs();
 
@@ -2890,6 +3025,7 @@ class ActiveDataStore {
   }
 
   public deleteMaintenanceLog(id: string): void {
+    if (!this.canMutateStore(`Bakım kaydı silme (${id})`)) return;
     this.maintenanceLogs = this.maintenanceLogs.filter((l) => l.id !== id);
     this.notifyMaintenanceLogs();
 
@@ -2913,6 +3049,7 @@ class ActiveDataStore {
   }
 
   public purgeAllTransactionalData(): void {
+    if (!this.canMutateStore("Toplu veri temizliği")) return;
     const existingQuotes = [...this.quotes];
     const leadIdSet = new Set(this.publicLeadIds);
     const msgIds = this.messages.map((m) => m.id);
@@ -3289,8 +3426,21 @@ export async function submitPublicLead(
         date,
       };
     } catch {
-      // Spark plan or offline named-DB state: return local CSPRNG tracking reference for WhatsApp dispatch
+      if (!isTestEnv) {
+        return {
+          ok: false,
+          error:
+            "Talebiniz sunucuya kaydedilemedi. Lütfen internet bağlantınızı kontrol edin veya +90 (322) 224 16 16 / 0544 675 16 51 üzerinden bize ulaşın.",
+        };
+      }
     }
+  }
+
+  if (!isTestEnv) {
+    return {
+      ok: false,
+      error: "Sunucu bağlantısı bulunamadı. Lütfen telefon veya WhatsApp hattımızdan bize ulaşın.",
+    };
   }
 
   return {

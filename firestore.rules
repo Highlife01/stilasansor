@@ -129,7 +129,8 @@ service cloud.firestore {
     match /stilasansor_users/{uid} {
       allow get: if signedIn() && request.auth.uid == uid && isSameTenant(resource.data);
       allow list: if isYonetici();
-      allow write: if isYonetici() && incomingTenantValid();
+      allow create, update: if isYonetici() && incomingTenantValid();
+      allow delete: if isYonetici() && isSameTenant(resource.data);
     }
 
     // -------------------------------------------------------------------------
@@ -270,31 +271,36 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
     match /stilasansor_seo_research/{id} {
       allow read: if canSell();
-      allow write: if canSell() && incomingTenantValid();
+      allow create, update: if canSell() && incomingTenantValid();
+      allow delete: if canSell() && isSameTenant(resource.data);
     }
 
     match /stilasansor_prices/{id} {
       allow list: if isAdminOrStaff();
       allow get: if isAdminOrStaff() && isSameTenant(resource.data);
-      allow write: if canEditPrices() && incomingTenantValid();
+      allow create, update: if canEditPrices() && incomingTenantValid();
+      allow delete: if canEditPrices() && isSameTenant(resource.data);
     }
 
     match /stilasansor_services/{id} {
       allow list: if isAdminOrStaff();
       allow get: if isAdminOrStaff() && isSameTenant(resource.data);
-      allow write: if canEditPrices() && incomingTenantValid();
+      allow create, update: if canEditPrices() && incomingTenantValid();
+      allow delete: if canEditPrices() && isSameTenant(resource.data);
     }
 
     match /stilasansor_inventory/{id} {
       allow list: if isAdminOrStaff();
       allow get: if isAdminOrStaff() && isSameTenant(resource.data);
-      allow write: if canAdjustStock() && incomingTenantValid();
+      allow create, update: if canAdjustStock() && incomingTenantValid();
+      allow delete: if canAdjustStock() && isSameTenant(resource.data);
     }
 
     match /stilasansor_purchases/{id} {
       allow list: if canManagePurchases();
       allow get: if canManagePurchases() && isSameTenant(resource.data);
-      allow write: if canManagePurchases() && incomingTenantValid();
+      allow create, update: if canManagePurchases() && incomingTenantValid();
+      allow delete: if canManagePurchases() && isSameTenant(resource.data);
     }
 
     match /stilasansor_quality/{id} {
@@ -307,19 +313,22 @@ service cloud.firestore {
     match /stilasansor_checks/{id} {
       allow list: if canManageFinance();
       allow get: if canManageFinance() && isSameTenant(resource.data);
-      allow write: if canManageFinance() && incomingTenantValid();
+      allow create, update: if canManageFinance() && incomingTenantValid();
+      allow delete: if canManageFinance() && isSameTenant(resource.data);
     }
 
     match /stilasansor_cash_ledger/{id} {
       allow list: if canManageFinance();
       allow get: if canManageFinance() && isSameTenant(resource.data);
-      allow write: if canManageFinance() && incomingTenantValid();
+      allow create, update: if canManageFinance() && incomingTenantValid();
+      allow delete: if canManageFinance() && isSameTenant(resource.data);
     }
 
     match /stilasansor_staff_payments/{id} {
       allow list: if canManageFinance();
       allow get: if canManageFinance() && isSameTenant(resource.data);
-      allow write: if canManageFinance() && incomingTenantValid();
+      allow create, update: if canManageFinance() && incomingTenantValid();
+      allow delete: if canManageFinance() && isSameTenant(resource.data);
     }
 
     match /stilasansor_apartments/{id} {

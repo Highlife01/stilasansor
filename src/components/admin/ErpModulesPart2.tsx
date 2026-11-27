@@ -66,8 +66,8 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
   const [scrapModalOrder, setScrapModalOrder] = useState<QuoteItem | null>(null);
   const [scrapQtyInput, setScrapQtyInput] = useState("1");
   const [scrapUnitCostInput, setScrapUnitCostInput] = useState("");
-  const [scrapReasonInput, setScrapReasonInput] = useState("Sac kesim / kaynak fire kaydı");
-  const [scrapStationInput, setScrapStationInput] = useState("3. 4 Köşe Kaynak & Köşe Temizleme");
+  const [scrapReasonInput, setScrapReasonInput] = useState("Kuyu montaj / malzeme fire & hasar kaydı");
+  const [scrapStationInput, setScrapStationInput] = useState<string>(STATIONS[2].name);
 
   const activeOrders = quotes.filter((q) => {
     if (q.status === "cancelled") return false;
@@ -158,7 +158,7 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
             type="text"
-            placeholder="Barkod / QR Okutun veya İş Emri No (TKF-...), Palet No (SHP-...), Lot No ara..."
+            placeholder="Barkod / QR Okutun veya İş Emri No (STL-...), Palet No, Lot No ara..."
             value={qrSearch}
             onChange={(e) => setQrSearch(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white font-mono"
@@ -281,7 +281,7 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
                     </label>
                     <input
                       type="text"
-                      placeholder="Örn: SHP-104"
+                      placeholder="Örn: PLT-01"
                       value={q.palletNo || ""}
                       onChange={(e) => updateAdminQuote(q.id, { palletNo: e.target.value })}
                       className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-white text-xs font-mono"

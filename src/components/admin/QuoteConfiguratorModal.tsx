@@ -97,23 +97,25 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
       if (editingQuote.lines && editingQuote.lines.length > 0) {
         setLines(editingQuote.lines);
       } else {
+        const matchedPrice = prices.find((p) => p.name === editingQuote.productType);
+        const qty = Math.max(1, Math.round(editingQuote.totalQty || 1));
+        const inferredUnitPrice =
+          matchedPrice?.unitPrice ??
+          (editingQuote.estimatedPrice > 0 ? Math.round(editingQuote.estimatedPrice / qty) : 0);
         setLines([
           {
             id: "line-1",
-            productType:
-              editingQuote.productType ||
-              prices[0]?.name ||
-              "MRL Dişlisiz İnsan Asansörü (8 Kişilik / 630 kg)",
-            specification: editingQuote.specification || "1.0 m/sn • EN 81-20",
+            productType: editingQuote.productType || prices[0]?.name || "",
+            specification: editingQuote.specification || matchedPrice?.specification || "Standart",
             widthMm: 1600,
             heightMm: 1600,
-            qty: Math.max(1, Math.round(editingQuote.totalQty || 1)),
+            qty,
             serviceScope: "Standart",
             extraStops: 0,
             upsRescue: false,
             controlSystem: "MRL VVVF",
-            unitPrice: prices[0]?.unitPrice ?? 0,
-            lineTotal: editingQuote.estimatedPrice || 0,
+            unitPrice: inferredUnitPrice,
+            lineTotal: editingQuote.estimatedPrice || inferredUnitPrice * qty,
           },
         ]);
       }
@@ -128,13 +130,13 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
       setDiscountRate("0");
       setExtraCost("0");
       setEstimatedDeliveryDate(new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10));
-      setVehiclePlate("01 STL 88 (Stil Asansör Mobil Montaj & Servis)");
+      setVehiclePlate("");
       const p0 = prices[0];
       setLines([
         {
           id: `line-${Date.now()}`,
-          productType: p0?.name || "İnsan (Yolcu) Asansörü — MRL Dişlisiz (8 Kişi / 630 kg)",
-          specification: p0?.specification || "1.0 m/sn • EN 81-20",
+          productType: p0?.name || "",
+          specification: p0?.specification || "Standart",
           widthMm: 1500,
           heightMm: 1500,
           qty: 1,
@@ -178,11 +180,13 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
       prev.map((l) => {
         if (l.id !== id) return l;
         const next = { ...l, ...patch };
-        if (patch.productType) {
+        if (patch.productType !== undefined) {
           const foundPrice = prices.find((p) => p.name === patch.productType);
           if (foundPrice) {
             next.unitPrice = foundPrice.unitPrice;
             next.specification = foundPrice.specification;
+          } else if (patch.productType === "") {
+            next.unitPrice = 0;
           }
         }
         return recalcLine(next);
@@ -194,8 +198,8 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
     const p0 = prices[0];
     const newLine: QuoteLineItem = recalcLine({
       id: `line-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-      productType: p0?.name || "İnsan (Yolcu) Asansörü — MRL Dişlisiz (8 Kişi / 630 kg)",
-      specification: p0?.specification || "1.0 m/sn • EN 81-20",
+      productType: p0?.name || "",
+      specification: p0?.specification || "Standart",
       widthMm: preset?.w || 1600,
       heightMm: preset?.h || 1700,
       qty: preset?.qty || 1,
@@ -468,6 +472,12 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
                     onChange={(e) => handleUpdateLine(line.id, { productType: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-bold"
                   >
+                    {prices.length === 0 && (
+                      <option value="">Fiyat Listesi Boş — Önce Kart Ekleyin</option>
+                    )}
+                    {line.productType && !prices.some((p) => p.name === line.productType) && (
+                      <option value={line.productType}>{line.productType} (Fiyat Listesinden Seçin)</option>
+                    )}
                     {prices.map((p) => (
                       <option key={p.id} value={p.name}>
                         {p.name} — ₺{p.unitPrice.toLocaleString("tr-TR")}

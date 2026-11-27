@@ -57,9 +57,6 @@ export interface QuoteLineItem {
   qty: number;
   serviceScope:
     | "Yok"
-    | "Rodaj"
-    | "Bizote"
-    | "Zımpara"
     | "Montaj Dahil"
     | "Proje + Montaj"
     | "Standart"
@@ -335,6 +332,7 @@ export interface InventoryItem {
   minStockLevel: number;
   unitCost: number;
   updatedAt?: string;
+  tenantId?: string;
 }
 
 export interface PurchaseOrderItem {
@@ -387,6 +385,7 @@ export interface QualityInspectionItem {
   inspector: string;
   date: string;
   createdAt: number;
+  tenantId?: string;
 }
 
 export interface AuditEventItem {
@@ -440,6 +439,7 @@ export interface FactoryPriceItem {
   category?: string;
   stock?: string;
   version?: string;
+  tenantId?: string;
 }
 
 export interface FactoryServiceItem {
@@ -448,6 +448,7 @@ export interface FactoryServiceItem {
   fiyat: number;
   birim?: string;
   aktif?: boolean;
+  tenantId?: string;
 }
 
 export interface CheckInstrumentItem {

@@ -164,7 +164,7 @@ export function QuotesPricingModuleView({
                   <tr className="border-b-2 border-slate-700 text-xs uppercase text-slate-200 bg-slate-950">
                     <th className="py-3.5 px-4">Teklif No</th>
                     <th className="py-3.5 px-4">Müşteri & Telefon</th>
-                    <th className="py-3.5 px-4">Ürün / Seri & Ölçü</th>
+                    <th className="py-3.5 px-4">Asansör Sistemi &amp; Kuyu Ölçüsü</th>
                     <th className="py-3.5 px-4">Net Tutar</th>
                     <th className="py-3.5 px-4">Durum Değiştir</th>
                     <th className="py-3.5 px-4 text-right">Hızlı İşlemler</th>
@@ -339,7 +339,7 @@ export function QuotesPricingModuleView({
                 Toplu Birim Fiyat Güncelleme
               </h4>
               <p className="text-xs text-slate-400">
-                Buradaki birim fiyatlar hem yeni teklif ekranında hem de sitedeki hesaplama aracında kullanılır.
+                Buradaki birim fiyatlar yeni teklif hazırlama ve revizyon ekranlarında doğrudan kullanılır.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -417,7 +417,12 @@ export function QuotesPricingModuleView({
             </form>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {prices.map((p) => (
+              {prices.length === 0 ? (
+                <div className="sm:col-span-2 lg:col-span-4 py-8 text-center text-xs text-slate-400 border border-dashed border-slate-800 rounded-2xl">
+                  Henüz kayıtlı gerçek fiyat kartı bulunmuyor. Yukarıdaki formdan asansör sistemi ve bakım fiyatlarınızı ekleyebilirsiniz.
+                </div>
+              ) : (
+                prices.map((p) => (
                 <div
                   key={p.id}
                   className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2.5 text-xs"
@@ -457,7 +462,8 @@ export function QuotesPricingModuleView({
                     </select>
                   </div>
                 </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
 
@@ -469,9 +475,14 @@ export function QuotesPricingModuleView({
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!newServiceName.trim()) return;
+                const parsedPrice = Number(newServicePrice);
+                if (newServicePrice.trim() === "" || !Number.isFinite(parsedPrice) || parsedPrice < 0) {
+                  toast.error("Geçerli (0 veya pozitif) bir ücret giriniz.");
+                  return;
+                }
                 const s = addAdminService({
                   ad: newServiceName.trim(),
-                  fiyat: Number(newServicePrice) || 150,
+                  fiyat: Math.round(parsedPrice),
                 });
                 if (!s) {
                   toast.error("Yetkiniz ek hizmet eklemeye uygun değil.");
@@ -479,6 +490,7 @@ export function QuotesPricingModuleView({
                 }
                 toast.success(`${s.ad} eklendi.`);
                 setNewServiceName("");
+                setNewServicePrice("");
               }}
               className="flex flex-wrap gap-2.5 text-xs"
             >
@@ -504,7 +516,12 @@ export function QuotesPricingModuleView({
               </Button>
             </form>
             <div className="grid sm:grid-cols-3 gap-3">
-              {services.map((srv) => (
+              {services.length === 0 ? (
+                <div className="sm:col-span-3 py-6 text-center text-xs text-slate-400 border border-dashed border-slate-800 rounded-2xl">
+                  Henüz ek hizmet tarifesi eklenmedi.
+                </div>
+              ) : (
+                services.map((srv) => (
                 <div
                   key={srv.id}
                   className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2 text-xs"
@@ -527,7 +544,8 @@ export function QuotesPricingModuleView({
                     </button>
                   </div>
                 </div>
-              ))}
+                ))
+              )}
             </div>
           </div>
         </div>

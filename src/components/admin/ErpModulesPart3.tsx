@@ -298,7 +298,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                     <td className="py-3.5 px-4 text-slate-300">{qi.inspectionType}</td>
                     <td className="py-3.5 px-4 text-[11px] text-slate-300">
                       Ölçü:{qi.dimensionToleranceOk ? "✓" : "✗"} • Yüzey:
-                      {qi.surfaceOk ? "✓" : "✗"} • Temper:{qi.chassisWeldOk ? "✓" : "✗"} •
+                      {qi.surfaceOk ? "✓" : "✗"} • Şasi:{qi.chassisWeldOk ? "✓" : "✗"} •
                       Emniyet:{qi.safetyDeviceOk ? "✓" : "✗"}
                     </td>
                     <td className="py-3.5 px-4">
@@ -339,12 +339,12 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
   const [podModalOrder, setPodModalOrder] = useState<QuoteItem | null>(null);
   const [podForm, setPodForm] = useState({
     receivedBy: "",
-    signatureRef: `IRS-2026-${Math.floor(Math.random() * 9000 + 1000)}`,
+    signatureRef: "",
     shippedQty: "",
-    packageCount: "4",
-    vehiclePlate: "01 STL 88 (Stil Asansör Mobil Montaj & Servis)",
-    driverName: "Mehmet Kaptan",
-    palletNo: "SHP-104",
+    packageCount: "1",
+    vehiclePlate: "",
+    driverName: "",
+    palletNo: "",
     damageNote: "Hasarsız / Eksiksiz Tam Teslimat",
     verifiedByQr: true,
   });
@@ -359,16 +359,13 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
     }
     setPodModalOrder(q);
     setPodForm({
-      receivedBy: q.deliveryProof?.receivedBy || `${q.customerName} Şantiye Şefi`,
-      signatureRef:
-        q.deliveryProof?.signatureRef ||
-        q.waybillNo ||
-        `IRS-2026-${Math.floor(Math.random() * 9000 + 1000)}`,
+      receivedBy: q.deliveryProof?.receivedBy || `${q.customerName} Şantiye Yetkilisi`,
+      signatureRef: q.deliveryProof?.signatureRef || q.waybillNo || "",
       shippedQty: String(q.deliveryProof?.shippedQty ?? q.totalQty),
-      packageCount: String(q.deliveryProof?.packageCount ?? q.packageCount ?? 4),
-      vehiclePlate: q.vehiclePlate || "01 STL 88 (Stil Asansör Mobil Montaj & Servis)",
-      driverName: q.driverName || "Mehmet Kaptan",
-      palletNo: q.palletNo || "SHP-104",
+      packageCount: String(q.deliveryProof?.packageCount ?? q.packageCount ?? 1),
+      vehiclePlate: q.vehiclePlate || "",
+      driverName: q.driverName || "",
+      palletNo: q.palletNo || "",
       damageNote: q.deliveryProof?.damageNote || "Hasarsız / Eksiksiz Tam Teslimat",
       verifiedByQr: true,
     });
@@ -444,7 +441,7 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
                     <td className="py-3.5 px-4 font-mono">
                       <div className="font-bold text-sky-400">{q.id}</div>
                       <div className="text-[11px] text-slate-400">
-                        Palet: {q.palletNo || "SHP-01"} • {q.totalQty} adet
+                        Palet: {q.palletNo || "-"} • {q.totalQty} adet
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
@@ -458,7 +455,7 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
                         {q.vehiclePlate || "Araç Atanmadı"}
                       </div>
                       <div className="text-[11px] text-slate-400">
-                        {q.driverName || "Vinçli Montaj Ekibi"}
+                        {q.driverName || "-"}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">

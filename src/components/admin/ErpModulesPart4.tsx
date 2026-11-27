@@ -2043,7 +2043,7 @@ export const ReportsModuleView: React.FC<ReportsModuleProps> = ({
                       {q.customerName} — {q.productType} ({q.totalQty} adet)
                     </td>
                     <td className="py-3 px-3 font-mono text-slate-300">
-                      {q.reservedLotNo || "LOT-2026-SC04"}
+                      {q.reservedLotNo || "-"}
                     </td>
                     <td className="py-3 px-3">
                       {q.scrapQty ? (
@@ -2109,7 +2109,7 @@ export const GovernanceModuleView: React.FC<GovernanceModuleProps> = ({
       toast.error(res.error || "Personel kaydı güncellenemedi.");
       return;
     }
-    toast.success("Firestore personel yetki kaydı (users/{uid}) güncellendi.");
+    toast.success("Firestore personel yetki kaydı (stilasansor_users/{uid}) güncellendi.");
     setStaffUid("");
     setStaffEmail("");
     setStaffName("");
@@ -2189,7 +2189,7 @@ export const GovernanceModuleView: React.FC<GovernanceModuleProps> = ({
             </h3>
             <p className="text-xs text-slate-400">
               {canSimulateRoles
-                ? "Yönetici yetkinizle arayüz rol simülasyonunu test edebilirsiniz. Gerçek yazma/okuma izinleri Firestore Security Rules (users/{uid} ve Custom Claims) tarafından backend tarafında zorlanır."
+                ? "Yönetici yetkinizle arayüz rol simülasyonunu test edebilirsiniz. Gerçek yazma/okuma izinleri Firestore Security Rules (stilasansor_users/{uid} ve Custom Claims) tarafından backend tarafında zorlanır."
                 : `Backend yetkiniz "${assignedBackendRole ? ROLE_DEFINITIONS[assignedBackendRole].label : "Personel"}" olarak kilitlenmiştir; yalnızca Yönetici rolü arayüz simülasyonu değiştirebilir.`}
             </p>
           </div>
@@ -2249,7 +2249,7 @@ export const GovernanceModuleView: React.FC<GovernanceModuleProps> = ({
           <div>
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-sky-400" />
-              Backend Personel Rol Ataması (Firestore users/&#123;uid&#125;)
+              Backend Personel Rol Ataması (Firestore stilasansor_users/&#123;uid&#125;)
             </h4>
             <p className="text-xs text-slate-400 mt-0.5">
               Firebase Authentication üzerinde oluşturduğunuz personel hesaplarının UID bilgisini buraya ekleyerek Firestore güvenlik kurallarında gerçek rol bazlı erişim tanımlayın.
@@ -2270,7 +2270,7 @@ export const GovernanceModuleView: React.FC<GovernanceModuleProps> = ({
               required
               value={staffEmail}
               onChange={(e) => setStaffEmail(e.target.value)}
-              placeholder="personel@stilasansor.com"
+              placeholder="personel@stilasansor.com.tr"
               className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs"
             />
             <input

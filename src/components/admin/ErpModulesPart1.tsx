@@ -91,10 +91,10 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
     taxNumber: "",
     city: "Adana",
     siteName: "",
-    customerType: "Kurumsal / Müteahhit" as CustomerRecord["customerType"],
+    customerType: "Site / Apartman Yönetimi" as CustomerRecord["customerType"],
     salesRep: "Merkez Satış Ekibi",
     paymentTerms: "%50 Avans + Teslimde" as CustomerRecord["paymentTerms"],
-    creditLimit: "250000",
+    creditLimit: "",
     kvkkConsent: true,
   });
 
@@ -105,9 +105,9 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
     city: "Adana",
     siteName: "",
     source: "Web Formu" as OpportunityItem["source"],
-    productGroup: "MRL Dişlisiz Yolcu Asansörü (8 Kişi / 630 kg)",
-    estimatedQty: "8",
-    estimatedAmount: "420000",
+    productGroup: "İnsan (Yolcu) Asansörü",
+    estimatedQty: "1",
+    estimatedAmount: "",
     targetDecisionDate: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
     competitor: "",
     nextAction: "Yerinde kuyu keşfi ve teknik detay onayı",
@@ -156,7 +156,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
         siteName: c.siteName || "-",
         customerType: c.customerType,
         paymentTerms: c.paymentTerms,
-        creditLimit: c.creditLimit || 250000,
+        creditLimit: Number(c.creditLimit) || 0,
         totalOrders: 0,
         totalQty: 0,
         totalRevenue: 0,
@@ -187,9 +187,9 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
           phone: q.phone,
           city: q.city || "Adana",
           siteName: q.siteName || "-",
-          customerType: q.customerType || "Kurumsal / Müteahhit",
+          customerType: q.customerType || "Site / Apartman Yönetimi",
           paymentTerms: q.paymentTerms || "%50 Avans + Teslimde",
-          creditLimit: 250000,
+          creditLimit: 0,
           totalOrders: 1,
           totalQty: Number(q.totalQty) || 0,
           totalRevenue: rev,
@@ -220,7 +220,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
       customerType: custForm.customerType,
       salesRep: custForm.salesRep,
       paymentTerms: custForm.paymentTerms,
-      creditLimit: Number(custForm.creditLimit) || 250000,
+      creditLimit: Math.max(0, Number(custForm.creditLimit) || 0),
       kvkkConsent: custForm.kvkkConsent,
     });
     toast.success("Müşteri / Şantiye 360° kartı kaydedildi.");
@@ -241,8 +241,8 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
       source: oppForm.source,
       stage: "new_lead",
       productGroup: oppForm.productGroup,
-      estimatedQty: Number(oppForm.estimatedQty) || 10,
-      estimatedAmount: Number(oppForm.estimatedAmount) || 15000,
+      estimatedQty: Math.max(1, Number(oppForm.estimatedQty) || 1),
+      estimatedAmount: Math.max(0, Number(oppForm.estimatedAmount) || 0),
       targetDecisionDate: oppForm.targetDecisionDate,
       competitor: oppForm.competitor.trim() || undefined,
       nextAction: oppForm.nextAction,
@@ -290,13 +290,13 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
       customerName: m.name,
       phone: m.phone,
       email: m.email,
-      city: "Adana",
+      city: m.city || "Adana",
       siteName: m.subject || "Web Talep Projesi",
       source: "Web Formu",
       stage: "new_lead",
-      productGroup: "MRL Dişlisiz Yolcu Asansörü (8 Kişi / 630 kg)",
-      estimatedQty: 8,
-      estimatedAmount: 420000,
+      productGroup: m.subject || "Asansör Keşif / Bakım Talebi",
+      estimatedQty: 1,
+      estimatedAmount: 0,
       targetDecisionDate: new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10),
       nextAction: m.message.slice(0, 120),
       assignedRep: "Web Satış Masası",
@@ -388,9 +388,9 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                 }
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white"
               >
-                <option value="Kurumsal / Müteahhit">Kurumsal / Müteahhit</option>
-                <option value="Bayi / Camcı">Bayi / Camcı</option>
-                <option value="Mimari Ofis">Mimari Ofis</option>
+                <option value="Site / Apartman Yönetimi">Site / Apartman Yönetimi</option>
+                <option value="Müteahhit / İnşaat">Müteahhit / İnşaat</option>
+                <option value="Hastane / Okul / Otel">Hastane / Okul / Otel</option>
                 <option value="Bireysel">Bireysel</option>
               </select>
               <select
@@ -457,7 +457,8 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                     </tr>
                   ) : (
                     unifiedCustomers.map((c) => {
-                      const riskExceeded = c.openBalance > c.creditLimit;
+                      const hasLimit = c.creditLimit > 0;
+                      const riskExceeded = hasLimit && c.openBalance > c.creditLimit;
                       return (
                         <tr
                           key={c.key}
@@ -487,7 +488,9 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                             ₺{c.openBalance.toLocaleString("tr-TR")}
                           </td>
                           <td className="py-3.5 px-4">
-                            {riskExceeded ? (
+                            {!hasLimit ? (
+                              <span className="text-slate-400 text-[11px]">Limit tanımlı değil</span>
+                            ) : riskExceeded ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 text-[11px] font-bold">
                                 <AlertTriangle className="h-3.5 w-3.5" />
                                 Limit Aşıldı (₺{c.creditLimit.toLocaleString("tr-TR")})
@@ -641,7 +644,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                 <option value="Web Formu">Kaynak: Web Formu</option>
                 <option value="Telefon">Kaynak: Telefon</option>
                 <option value="WhatsApp">Kaynak: WhatsApp</option>
-                <option value="Bayi Yönlendirmesi">Kaynak: Bayi Yönlendirmesi</option>
+                <option value="Site Yönetimi Referansı">Kaynak: Site Yönetimi Referansı</option>
                 <option value="Fuar">Kaynak: Fuar</option>
                 <option value="Mevcut Müşteri Tavsiyesi">Kaynak: Müşteri Tavsiyesi</option>
               </select>
@@ -969,7 +972,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                           customerName: m.name,
                           phone: m.phone,
                           email: m.email,
-                          city: "Adana",
+                          city: m.city || "Adana",
                           siteName: m.subject || "Web İletişim Talebi",
                           leadSource: "Web Formu",
                           productType: m.subject || "Asansör Keşif / Teklif (ürün teklif ekranında seçilecek)",
