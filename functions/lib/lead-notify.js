@@ -53,7 +53,7 @@ function buildLeadNotificationEmail(lead) {
     ['E-posta', lead.email || '-'],
     ['Şehir / Bölge', lead.city],
     ['Kaynak', lead.leadSource],
-    ['Kategori / Hizmet', lead.glassType],
+    ['Kategori / Hizmet', lead.productType || lead.glassType],
     ['Özet / Teknik Bilgi', lead.siteName || lead.dimensions],
     ['Notlar', lead.notes || '-'],
   ];

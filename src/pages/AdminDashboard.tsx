@@ -674,7 +674,7 @@ export default function AdminDashboard() {
                               <span className="font-mono font-bold text-sky-400 mr-2">{q.id}</span>
                               <span className="font-bold text-white">{q.customerName}</span>
                               <span className="block text-[11px] text-slate-400">
-                                {q.glassType} • {q.phone}
+                                {q.productType} • {q.phone}
                               </span>
                             </div>
                             <span className="font-mono font-extrabold text-emerald-400">

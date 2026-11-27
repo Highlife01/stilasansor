@@ -106,7 +106,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
     siteName: "",
     source: "Web Formu" as OpportunityItem["source"],
     productGroup: "MRL Dişlisiz Yolcu Asansörü (8 Kişi / 630 kg)",
-    estimatedAreaM2: "8",
+    estimatedQty: "8",
     estimatedAmount: "420000",
     targetDecisionDate: new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10),
     competitor: "",
@@ -138,7 +138,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
         paymentTerms: string;
         creditLimit: number;
         totalOrders: number;
-        totalM2: number;
+        totalQty: number;
         totalRevenue: number;
         totalPaid: number;
         openBalance: number;
@@ -158,7 +158,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
         paymentTerms: c.paymentTerms,
         creditLimit: c.creditLimit || 250000,
         totalOrders: 0,
-        totalM2: 0,
+        totalQty: 0,
         totalRevenue: 0,
         totalPaid: 0,
         openBalance: 0,
@@ -175,7 +175,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
         q.paymentStatus === "paid" ? rev : Math.min(rev, Number(q.paidAmount) || 0);
       if (existing) {
         existing.totalOrders += 1;
-        existing.totalM2 = Number((existing.totalM2 + (Number(q.totalArea) || 0)).toFixed(2));
+        existing.totalQty = Number((existing.totalQty + (Number(q.totalQty) || 0)).toFixed(2));
         existing.totalRevenue += rev;
         existing.totalPaid += paid;
         existing.openBalance = Math.max(0, existing.totalRevenue - existing.totalPaid);
@@ -191,7 +191,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
           paymentTerms: q.paymentTerms || "%50 Avans + Teslimde",
           creditLimit: 250000,
           totalOrders: 1,
-          totalM2: Number(q.totalArea) || 0,
+          totalQty: Number(q.totalQty) || 0,
           totalRevenue: rev,
           totalPaid: paid,
           openBalance: Math.max(0, rev - paid),
@@ -241,7 +241,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
       source: oppForm.source,
       stage: "new_lead",
       productGroup: oppForm.productGroup,
-      estimatedAreaM2: Number(oppForm.estimatedAreaM2) || 10,
+      estimatedQty: Number(oppForm.estimatedQty) || 10,
       estimatedAmount: Number(oppForm.estimatedAmount) || 15000,
       targetDecisionDate: oppForm.targetDecisionDate,
       competitor: oppForm.competitor.trim() || undefined,
@@ -271,10 +271,10 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
       siteName: opp.siteName,
       leadSource: opp.source,
       salesRep: opp.assignedRep,
-      glassType: opp.productGroup,
-      thickness: "Standart",
-      dimensions: `${opp.siteName} Projesi (${opp.estimatedAreaM2} adet)`,
-      totalArea: opp.estimatedAreaM2,
+      productType: opp.productGroup,
+      specification: "Standart",
+      dimensions: `${opp.siteName} Projesi (${opp.estimatedQty} adet)`,
+      totalQty: opp.estimatedQty,
       estimatedPrice: opp.estimatedAmount,
       status: "quoted",
       notes: `CRM Fırsatından (${opp.id}) dönüştürüldü. Sonraki aksiyon: ${opp.nextAction}`,
@@ -295,7 +295,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
       source: "Web Formu",
       stage: "new_lead",
       productGroup: "MRL Dişlisiz Yolcu Asansörü (8 Kişi / 630 kg)",
-      estimatedAreaM2: 8,
+      estimatedQty: 8,
       estimatedAmount: 420000,
       targetDecisionDate: new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10),
       nextAction: m.message.slice(0, 120),
@@ -478,7 +478,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                           </td>
                           <td className="py-3.5 px-4 font-mono">
                             <span className="text-white font-bold">{c.totalOrders} İş</span> •{" "}
-                            <span className="text-sky-400">{c.totalM2} adet</span>
+                            <span className="text-sky-400">{c.totalQty} adet</span>
                           </td>
                           <td className="py-3.5 px-4 font-mono font-bold text-white">
                             ₺{c.totalRevenue.toLocaleString("tr-TR")}
@@ -556,9 +556,9 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                     >
                       <div>
                         <span className="font-mono font-bold text-sky-400">{q.id}</span> (v
-                        {q.version || 1}) — {q.glassType}
+                        {q.version || 1}) — {q.productType}
                         <div className="text-[11px] text-slate-400">
-                          {q.totalArea} adet • ₺{(q.estimatedPrice || 0).toLocaleString("tr-TR")} • Aşama{" "}
+                          {q.totalQty} adet • ₺{(q.estimatedPrice || 0).toLocaleString("tr-TR")} • Aşama{" "}
                           {q.productionStage || 1}/6
                         </div>
                       </div>
@@ -648,8 +648,8 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
               <input
                 type="number"
                 placeholder="Tahmini Adet"
-                value={oppForm.estimatedAreaM2}
-                onChange={(e) => setOppForm({ ...oppForm, estimatedAreaM2: e.target.value })}
+                value={oppForm.estimatedQty}
+                onChange={(e) => setOppForm({ ...oppForm, estimatedQty: e.target.value })}
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono"
               />
               <input
@@ -713,7 +713,7 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                         <td className="py-3.5 px-4">
                           <div className="text-slate-200">{opp.productGroup}</div>
                           <div className="font-mono font-bold text-emerald-400">
-                            {opp.estimatedAreaM2} adet • ₺{opp.estimatedAmount.toLocaleString("tr-TR")}
+                            {opp.estimatedQty} adet • ₺{opp.estimatedAmount.toLocaleString("tr-TR")}
                           </div>
                         </td>
                         <td className="py-3.5 px-4">
@@ -972,10 +972,10 @@ export const CrmModuleView: React.FC<CrmModuleProps> = ({
                           city: "Adana",
                           siteName: m.subject || "Web İletişim Talebi",
                           leadSource: "Web Formu",
-                          glassType: "MRL Dişlisiz Yolcu Asansörü (8 Kişi / 630 kg)",
-                          thickness: "1.0 m/sn • TS EN 81-20",
+                          productType: "MRL Dişlisiz Yolcu Asansörü (8 Kişi / 630 kg)",
+                          specification: "1.0 m/sn • TS EN 81-20",
                           dimensions: "Web Form Talebi (Kuyu Ölçüsü Girilecek)",
-                          totalArea: 1,
+                          totalQty: 1,
                           estimatedPrice: 125000,
                           status: "new",
                           notes: m.message,
@@ -1105,7 +1105,7 @@ export const OrderManagementModuleView: React.FC<OrderModuleProps> = ({
                     <td className="py-3.5 px-4">
                       <div className="font-bold text-white">{q.customerName}</div>
                       <div className="text-[11px] text-slate-400">
-                        {q.siteName || q.city} • {q.glassType} ({q.totalArea} adet)
+                        {q.siteName || q.city} • {q.productType} ({q.totalQty} adet)
                       </div>
                     </td>
                     <td className="py-3.5 px-4 space-y-1">

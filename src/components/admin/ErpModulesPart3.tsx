@@ -39,9 +39,9 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
     inspectionType: "Final Kalite (Sevk Öncesi)" as QualityInspectionItem["inspectionType"],
     stationName: "Final Kalite Masası",
     dimensionToleranceOk: true,
-    opticalSurfaceOk: true,
-    temperStressOk: true,
-    sealantArgonOk: true,
+    surfaceOk: true,
+    chassisWeldOk: true,
+    safetyDeviceOk: true,
     result: "Kabul" as QualityInspectionItem["result"],
     defectReason: "",
     inspector: "Kalite Güvence Mühendisi",
@@ -63,9 +63,9 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
       inspectionType: form.inspectionType,
       stationName: form.stationName,
       dimensionToleranceOk: form.dimensionToleranceOk,
-      opticalSurfaceOk: form.opticalSurfaceOk,
-      temperStressOk: form.temperStressOk,
-      sealantArgonOk: form.sealantArgonOk,
+      surfaceOk: form.surfaceOk,
+      chassisWeldOk: form.chassisWeldOk,
+      safetyDeviceOk: form.safetyDeviceOk,
       result: form.result,
       defectReason: form.defectReason.trim() || undefined,
       inspector: form.inspector,
@@ -134,7 +134,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                   </div>
                   <p className="text-xs text-rose-200/80 mt-1">
                     Uygunsuzluk Nedeni: {hq.qualityHoldReason || "Ölçü / Kaynak Tolerans Sapması"} •{" "}
-                    {hq.glassType} ({hq.totalArea} adet)
+                    {hq.productType} ({hq.totalQty} adet)
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -177,7 +177,7 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
               .filter((q) => q.status !== "cancelled")
               .map((q) => (
                 <option key={q.id} value={q.id}>
-                  {q.id} — {q.customerName} ({q.totalArea} adet)
+                  {q.id} — {q.customerName} ({q.totalQty} adet)
                 </option>
               ))}
           </select>
@@ -232,24 +232,24 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
             <label className="flex items-center gap-1.5 cursor-pointer">
               <input
                 type="checkbox"
-                checked={form.opticalSurfaceOk}
-                onChange={(e) => setForm({ ...form, opticalSurfaceOk: e.target.checked })}
+                checked={form.surfaceOk}
+                onChange={(e) => setForm({ ...form, surfaceOk: e.target.checked })}
               />
               <span>Kabin Yüzey & Kaplama Kontrolü</span>
             </label>
             <label className="flex items-center gap-1.5 cursor-pointer">
               <input
                 type="checkbox"
-                checked={form.temperStressOk}
-                onChange={(e) => setForm({ ...form, temperStressOk: e.target.checked })}
+                checked={form.chassisWeldOk}
+                onChange={(e) => setForm({ ...form, chassisWeldOk: e.target.checked })}
               />
               <span>Taşıyıcı Şasi & Kaynak Mukavemeti</span>
             </label>
             <label className="flex items-center gap-1.5 cursor-pointer">
               <input
                 type="checkbox"
-                checked={form.sealantArgonOk}
-                onChange={(e) => setForm({ ...form, sealantArgonOk: e.target.checked })}
+                checked={form.safetyDeviceOk}
+                onChange={(e) => setForm({ ...form, safetyDeviceOk: e.target.checked })}
               />
               <span>Halat, Fren & Emniyet Tertibatı Testi</span>
             </label>
@@ -298,8 +298,8 @@ export const QualityModuleView: React.FC<QualityModuleProps> = ({
                     <td className="py-3.5 px-4 text-slate-300">{qi.inspectionType}</td>
                     <td className="py-3.5 px-4 text-[11px] text-slate-300">
                       Ölçü:{qi.dimensionToleranceOk ? "✓" : "✗"} • Yüzey:
-                      {qi.opticalSurfaceOk ? "✓" : "✗"} • Temper:{qi.temperStressOk ? "✓" : "✗"} •
-                      Emniyet:{qi.sealantArgonOk ? "✓" : "✗"}
+                      {qi.surfaceOk ? "✓" : "✗"} • Temper:{qi.chassisWeldOk ? "✓" : "✗"} •
+                      Emniyet:{qi.safetyDeviceOk ? "✓" : "✗"}
                     </td>
                     <td className="py-3.5 px-4">
                       <span
@@ -340,11 +340,11 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
   const [podForm, setPodForm] = useState({
     receivedBy: "",
     signatureRef: `IRS-2026-${Math.floor(Math.random() * 9000 + 1000)}`,
-    shippedM2: "",
+    shippedQty: "",
     packageCount: "4",
     vehiclePlate: "01 STL 88 (Stil Asansör Mobil Montaj & Servis)",
     driverName: "Mehmet Kaptan",
-    rackNo: "SHP-104",
+    palletNo: "SHP-104",
     damageNote: "Hasarsız / Eksiksiz Tam Teslimat",
     verifiedByQr: true,
   });
@@ -364,11 +364,11 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
         q.deliveryProof?.signatureRef ||
         q.waybillNo ||
         `IRS-2026-${Math.floor(Math.random() * 9000 + 1000)}`,
-      shippedM2: String(q.deliveryProof?.shippedM2 ?? q.totalArea),
+      shippedQty: String(q.deliveryProof?.shippedQty ?? q.totalQty),
       packageCount: String(q.deliveryProof?.packageCount ?? q.packageCount ?? 4),
       vehiclePlate: q.vehiclePlate || "01 STL 88 (Stil Asansör Mobil Montaj & Servis)",
       driverName: q.driverName || "Mehmet Kaptan",
-      rackNo: q.rackNo || "SHP-104",
+      palletNo: q.palletNo || "SHP-104",
       damageNote: q.deliveryProof?.damageNote || "Hasarsız / Eksiksiz Tam Teslimat",
       verifiedByQr: true,
     });
@@ -385,14 +385,14 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
       stationStatus: "completed",
       vehiclePlate: podForm.vehiclePlate,
       driverName: podForm.driverName,
-      rackNo: podForm.rackNo,
+      palletNo: podForm.palletNo,
       packageCount: Number(podForm.packageCount) || 1,
       waybillNo: podForm.signatureRef,
       deliveryProof: {
         deliveredAt,
         receivedBy: podForm.receivedBy,
         signatureRef: podForm.signatureRef,
-        shippedM2: Number(podForm.shippedM2) || podModalOrder.totalArea,
+        shippedQty: Number(podForm.shippedQty) || podModalOrder.totalQty,
         packageCount: Number(podForm.packageCount) || 1,
         damageNote: podForm.damageNote,
         verifiedByQr: podForm.verifiedByQr,
@@ -444,7 +444,7 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
                     <td className="py-3.5 px-4 font-mono">
                       <div className="font-bold text-sky-400">{q.id}</div>
                       <div className="text-[11px] text-slate-400">
-                        Palet: {q.rackNo || "SHP-01"} • {q.totalArea} adet
+                        Palet: {q.palletNo || "SHP-01"} • {q.totalQty} adet
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
@@ -572,8 +572,8 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
                 <input
                   type="number"
                   step="0.01"
-                  value={podForm.shippedM2}
-                  onChange={(e) => setPodForm({ ...podForm, shippedM2: e.target.value })}
+                  value={podForm.shippedQty}
+                  onChange={(e) => setPodForm({ ...podForm, shippedQty: e.target.value })}
                   className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono"
                 />
               </div>
@@ -588,8 +588,8 @@ export const ShipmentModuleView: React.FC<ShipmentModuleProps> = ({ quotes }) =>
                   />
                   <input
                     type="text"
-                    value={podForm.rackNo}
-                    onChange={(e) => setPodForm({ ...podForm, rackNo: e.target.value })}
+                    value={podForm.palletNo}
+                    onChange={(e) => setPodForm({ ...podForm, palletNo: e.target.value })}
                     className="flex-1 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono"
                   />
                 </div>

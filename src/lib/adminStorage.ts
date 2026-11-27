@@ -68,6 +68,7 @@ import {
   toProductionOrderItem,
   toPublicOrderTrackingItem,
 } from "./orderTracking";
+import { upgradeLegacyKeys } from "./legacyFieldMigration";
 
 export {
   ROLE_DEFINITIONS,
@@ -140,10 +141,10 @@ export interface PublicLeadSubmissionInput {
   city?: string;
   siteName?: string;
   leadSource?: string;
-  glassType?: string;
-  thickness?: string;
+  productType?: string;
+  specification?: string;
   dimensions?: string;
-  totalArea?: number;
+  totalQty?: number;
   notes?: string;
   subject?: string;
   message?: string;
@@ -411,7 +412,7 @@ class ActiveDataStore {
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          return (parsed as T[]).filter((item) => item && !LEGACY_MOCK_IDS.has(item.id));
+          return (upgradeLegacyKeys(parsed) as T[]).filter((item) => item && !LEGACY_MOCK_IDS.has(item.id));
         }
       }
     } catch {
@@ -638,10 +639,10 @@ class ActiveDataStore {
       customerName: `İş Emri #${po.id}`,
       phone: "",
       city: "Adana",
-      glassType: po.glassType,
-      thickness: po.thickness,
+      productType: po.productType,
+      specification: po.specification,
       dimensions: po.dimensions,
-      totalArea: po.totalArea,
+      totalQty: po.totalQty,
       estimatedPrice: 0,
       routeSteps: po.routeSteps,
       productionStage: po.productionStage,
@@ -650,7 +651,7 @@ class ActiveDataStore {
       machineName: po.machineName,
       downtimeMinutes: po.downtimeMinutes,
       downtimeReason: po.downtimeReason,
-      scrapM2: po.scrapM2,
+      scrapQty: po.scrapQty,
       scrapReason: po.scrapReason,
       scrapStation: po.scrapStation,
       reservedLotNo: po.reservedLotNo,
@@ -662,7 +663,7 @@ class ActiveDataStore {
       estimatedDeliveryDate: po.estimatedDeliveryDate,
       vehiclePlate: po.vehiclePlate,
       driverName: po.driverName,
-      rackNo: po.rackNo,
+      palletNo: po.palletNo,
       packageCount: po.packageCount,
       craneRequired: po.craneRequired,
       dueDate: po.dueDate,
@@ -699,7 +700,7 @@ class ActiveDataStore {
         machineName: po.machineName ?? q.machineName,
         downtimeMinutes: po.downtimeMinutes ?? q.downtimeMinutes,
         downtimeReason: po.downtimeReason ?? q.downtimeReason,
-        scrapM2: po.scrapM2 ?? q.scrapM2,
+        scrapQty: po.scrapQty ?? q.scrapQty,
         scrapReason: po.scrapReason ?? q.scrapReason,
         scrapStation: po.scrapStation ?? q.scrapStation,
         reservedLotNo: po.reservedLotNo ?? q.reservedLotNo,
@@ -711,7 +712,7 @@ class ActiveDataStore {
         estimatedDeliveryDate: po.estimatedDeliveryDate ?? q.estimatedDeliveryDate,
         vehiclePlate: po.vehiclePlate ?? q.vehiclePlate,
         driverName: po.driverName ?? q.driverName,
-        rackNo: po.rackNo ?? q.rackNo,
+        palletNo: po.palletNo ?? q.palletNo,
         packageCount: po.packageCount ?? q.packageCount,
         craneRequired: po.craneRequired ?? q.craneRequired,
         status: po.status ?? q.status,
@@ -859,7 +860,7 @@ class ActiveDataStore {
                   );
                   return;
                 }
-                const data = docSnap.data() as QuoteItem;
+                const data = upgradeLegacyKeys(docSnap.data()) as QuoteItem;
                 remoteMap.set(data.id || docId, { ...data, id: data.id || docId });
               });
               const merged = Array.from(remoteMap.values());
@@ -883,7 +884,7 @@ class ActiveDataStore {
             snapshot.forEach((docSnap) => {
               const docId = docSnap.id;
               if (LEGACY_MOCK_IDS.has(docId)) return;
-              const data = docSnap.data() as ProductionOrderItem;
+              const data = upgradeLegacyKeys(docSnap.data()) as ProductionOrderItem;
               list.push({ ...data, id: data.id || docId });
             });
             list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -939,7 +940,7 @@ class ActiveDataStore {
               const nextLeadIds = new Set<string>();
               snapshot.forEach((docSnap) => {
                 const docId = docSnap.id;
-                const d = docSnap.data() as {
+                const d = upgradeLegacyKeys(docSnap.data()) as {
                   id?: string;
                   customerName?: string;
                   phone?: string;
@@ -948,7 +949,7 @@ class ActiveDataStore {
                   siteName?: string;
                   leadSource?: string;
                   kind?: "quote" | "contact";
-                  glassType?: string;
+                  productType?: string;
                   dimensions?: string;
                   notes?: string;
                   message?: string;
@@ -971,7 +972,7 @@ class ActiveDataStore {
                   kind: d.kind || "contact",
                   subject:
                     d.subject ||
-                    `${d.city ? `[${d.city}] ` : ""}${d.glassType || "Asansör Keşif / İletişim Talebi"}`,
+                    `${d.city ? `[${d.city}] ` : ""}${d.productType || "Asansör Keşif / İletişim Talebi"}`,
                   message: [
                     d.siteName || d.dimensions,
                     d.notes || d.message || "Web iletişim / keşif formu üzerinden talep gönderildi.",
@@ -1012,7 +1013,7 @@ class ActiveDataStore {
             }
             const items: FactoryPriceItem[] = [];
             snapshot.forEach((docSnap) => {
-              const data = docSnap.data() as FactoryPriceItem;
+              const data = upgradeLegacyKeys(docSnap.data()) as FactoryPriceItem;
               items.push({
                 category: "Özel Asansör Sistemi",
                 stock: "Mevcut",
@@ -1081,7 +1082,7 @@ class ActiveDataStore {
             (snapshot) => {
               const items: CustomerRecord[] = [];
               snapshot.forEach((docSnap) => {
-                const data = docSnap.data() as CustomerRecord;
+                const data = upgradeLegacyKeys(docSnap.data()) as CustomerRecord;
                 items.push({ ...data, id: data.id || docSnap.id });
               });
               items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1101,7 +1102,7 @@ class ActiveDataStore {
             (snapshot) => {
               const items: OpportunityItem[] = [];
               snapshot.forEach((docSnap) => {
-                const data = docSnap.data() as OpportunityItem;
+                const data = upgradeLegacyKeys(docSnap.data()) as OpportunityItem;
                 items.push({ ...data, id: data.id || docSnap.id });
               });
               items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1145,7 +1146,7 @@ class ActiveDataStore {
                 );
                 return;
               }
-              const data = docSnap.data() as InventoryItem;
+              const data = upgradeLegacyKeys(docSnap.data()) as InventoryItem;
               items.push({ ...data, id: data.id || docId });
             });
             this.inventory = items;
@@ -1163,7 +1164,7 @@ class ActiveDataStore {
             (snapshot) => {
               const items: PurchaseOrderItem[] = [];
               snapshot.forEach((docSnap) => {
-                const data = docSnap.data() as PurchaseOrderItem;
+                const data = upgradeLegacyKeys(docSnap.data()) as PurchaseOrderItem;
                 items.push({ ...data, id: data.id || docSnap.id });
               });
               items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1182,7 +1183,7 @@ class ActiveDataStore {
           (snapshot) => {
             const items: QualityInspectionItem[] = [];
             snapshot.forEach((docSnap) => {
-              const data = docSnap.data() as QualityInspectionItem;
+              const data = upgradeLegacyKeys(docSnap.data()) as QualityInspectionItem;
               items.push({ ...data, id: data.id || docSnap.id });
             });
             items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1757,7 +1758,7 @@ class ActiveDataStore {
     const priceChanged =
       fields.estimatedPrice !== undefined && fields.estimatedPrice !== existing.estimatedPrice;
     const areaChanged =
-      fields.totalArea !== undefined && fields.totalArea !== existing.totalArea;
+      fields.totalQty !== undefined && fields.totalQty !== existing.totalQty;
     const dimChanged =
       fields.dimensions !== undefined && fields.dimensions !== existing.dimensions;
 
@@ -1767,7 +1768,7 @@ class ActiveDataStore {
         date: existing.date || formatTrNow(),
         updatedBy: auth.currentUser?.email || ROLE_DEFINITIONS[this.activeRole].label,
         previousTotal: existing.estimatedPrice || 0,
-        previousArea: existing.totalArea || 0,
+        previousQty: existing.totalQty || 0,
         dimensionsSummary: existing.dimensions || "-",
         discountRate: existing.discountRate || 0,
         priceListVersion: existing.priceListVersion || "2026-Liste-v1",
@@ -2417,7 +2418,7 @@ class ActiveDataStore {
     }
 
     const oldItem = this.prices.find((p) => p.id === id);
-    this.prices = this.prices.map((p) => (p.id === id ? { ...p, m2Price: newPrice } : p));
+    this.prices = this.prices.map((p) => (p.id === id ? { ...p, unitPrice: newPrice } : p));
     this.notifyPrices();
 
     if (isFirebaseConfigured && this.sessionUid && this.isAuthorizedStaff) {
@@ -2432,7 +2433,7 @@ class ActiveDataStore {
     this.logAuditEvent(
       "PRICE_CHANGE",
       id,
-      `${oldItem?.name || id} birim fiyatı ₺${oldItem?.m2Price || 0} -> ₺${newPrice} olarak güncellendi.`
+      `${oldItem?.name || id} birim fiyatı ₺${oldItem?.unitPrice || 0} -> ₺${newPrice} olarak güncellendi.`
     );
     return { ok: true };
   }
@@ -2473,7 +2474,7 @@ class ActiveDataStore {
     const factor = 1 + percentChange / 100;
     this.prices = this.prices.map((p) => ({
       ...p,
-      m2Price: Math.max(10, Math.round((p.m2Price * factor) / 5) * 5),
+      unitPrice: Math.max(10, Math.round((p.unitPrice * factor) / 5) * 5),
     }));
     this.notifyPrices();
 
@@ -2523,7 +2524,7 @@ class ActiveDataStore {
         setDoc(doc(db, COLLECTIONS.PRICES, created.id), stripUndefined(created))
       );
     }
-    this.logAuditEvent("PRICE_CHANGE", created.id, `Yeni sistem/bakım fiyat kartı eklendi: ${created.name} (₺${created.m2Price})`);
+    this.logAuditEvent("PRICE_CHANGE", created.id, `Yeni sistem/bakım fiyat kartı eklendi: ${created.name} (₺${created.unitPrice})`);
     return created;
   }
 
@@ -3428,10 +3429,10 @@ export async function submitPublicLead(
           city: (input.city || "Adana").trim().slice(0, 80),
           siteName: (input.siteName || "").trim().slice(0, 160) || undefined,
           leadSource: (input.leadSource || "web-form").trim().slice(0, 80),
-          glassType: (input.glassType || "Asansör Keşif & Teklif").trim().slice(0, 140),
-          thickness: (input.thickness || "Standart").trim().slice(0, 100),
+          productType: (input.productType || "Asansör Keşif & Teklif").trim().slice(0, 140),
+          specification: (input.specification || "Standart").trim().slice(0, 100),
           dimensions: (input.dimensions || "Adana / Çukurova").trim().slice(0, 160),
-          totalArea: Number(input.totalArea || 1),
+          totalQty: Number(input.totalQty || 1),
           notes: (input.notes || input.message || "").trim().slice(0, 1200) || undefined,
           subject: (input.subject || "").trim().slice(0, 180) || undefined,
           trackingPin,
@@ -3501,7 +3502,7 @@ export async function fetchPublicOrderTrackingWithStatus(
       try {
         const orderSnap = await getDocWithTimeout(doc(db, COLLECTIONS.ORDER_TRACKING, orderDocId));
         if (orderSnap.exists()) {
-          const item = orderSnap.data() as PublicOrderTrackingItem;
+          const item = upgradeLegacyKeys(orderSnap.data()) as PublicOrderTrackingItem;
           return {
             ok: true,
             items: [{ ...item, orderId: item.orderId || normalizedQueryId }],
@@ -3519,7 +3520,7 @@ export async function fetchPublicOrderTrackingWithStatus(
       try {
         const phoneSnap = await getDocWithTimeout(doc(db, COLLECTIONS.ORDER_TRACKING, phoneDocId));
         if (phoneSnap.exists()) {
-          const data = phoneSnap.data() as {
+          const data = upgradeLegacyKeys(phoneSnap.data()) as {
             entries?: Record<string, PublicOrderTrackingItem>;
           };
           const entriesMap = data.entries || {};

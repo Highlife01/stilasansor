@@ -77,7 +77,7 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
       return (
         q.id.toLowerCase().includes(s) ||
         q.customerName.toLowerCase().includes(s) ||
-        (q.rackNo || "").toLowerCase().includes(s) ||
+        (q.palletNo || "").toLowerCase().includes(s) ||
         (q.reservedLotNo || "").toLowerCase().includes(s)
       );
     }
@@ -102,7 +102,7 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
   const handleRecordScrap = () => {
     if (!scrapModalOrder) return;
     const addedScrap = Math.max(0.1, Number(scrapM2Input) || 0);
-    const prevScrap = scrapModalOrder.scrapM2 || 0;
+    const prevScrap = scrapModalOrder.scrapQty || 0;
     const totalScrap = Number((prevScrap + addedScrap).toFixed(2));
     const scrapCostAdd = Math.round(addedScrap * 650);
     const baseEstimatedCost =
@@ -110,7 +110,7 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
     const nextActualCost = (scrapModalOrder.actualCost || baseEstimatedCost) + scrapCostAdd;
 
     updateAdminQuote(scrapModalOrder.id, {
-      scrapM2: totalScrap,
+      scrapQty: totalScrap,
       scrapReason: scrapReasonInput,
       scrapStation: scrapStationInput,
       actualCost: nextActualCost,
@@ -206,9 +206,9 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
                         KALİTE BLOKAJI ({q.qualityHoldReason || "Karantina"})
                       </span>
                     )}
-                    {q.scrapM2 && q.scrapM2 > 0 ? (
+                    {q.scrapQty && q.scrapQty > 0 ? (
                       <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono font-bold">
-                        Fire: {q.scrapM2} adet ({q.scrapReason})
+                        Fire: {q.scrapQty} adet ({q.scrapReason})
                       </span>
                     ) : null}
                   </div>
@@ -240,7 +240,7 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
                     <div className="text-[10px] text-slate-500 uppercase font-bold">Müşteri & Ürün</div>
                     <div className="font-bold text-white truncate">{q.customerName}</div>
                     <div className="text-slate-400 truncate">
-                      {q.glassType} ({q.totalArea} adet)
+                      {q.productType} ({q.totalQty} adet)
                     </div>
                   </div>
 
@@ -282,8 +282,8 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
                     <input
                       type="text"
                       placeholder="Örn: SHP-104"
-                      value={q.rackNo || ""}
-                      onChange={(e) => updateAdminQuote(q.id, { rackNo: e.target.value })}
+                      value={q.palletNo || ""}
+                      onChange={(e) => updateAdminQuote(q.id, { palletNo: e.target.value })}
                       className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-white text-xs font-mono"
                     />
                   </div>
@@ -359,9 +359,9 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
                           inspectionType: "Proses Kontrol (İstasyon)",
                           stationName: STATIONS.find((s) => s.id === st)?.name || "Üretim Hattı",
                           dimensionToleranceOk: true,
-                          opticalSurfaceOk: false,
-                          temperStressOk: true,
-                          sealantArgonOk: true,
+                          surfaceOk: false,
+                          chassisWeldOk: true,
+                          safetyDeviceOk: true,
                           result: "Karantina (Blokaj)",
                           defectReason: "İstasyon operatörü yüzey çizik/kabarcık uyarısı",
                           inspector: q.assignedOperator || "Hat Operatörü",
@@ -497,7 +497,7 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
     code: "",
     name: "",
     category: "Motor & Tahrik" as InventoryItem["category"],
-    thickness: "",
+    specification: "",
     dimensions: "",
     supplier: "",
     warehouseLocation: "",
@@ -662,7 +662,7 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
         category: INVENTORY_CATEGORIES.includes(po.category as InventoryItem["category"])
           ? (po.category as InventoryItem["category"])
           : "Güvenlik & Yedek Parça",
-        thickness: "-",
+        specification: "-",
         dimensions: "-",
         supplier: po.supplier,
         warehouseLocation: "Merkez Depo / Adana",
@@ -834,7 +834,7 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
                 code: newStock.code.trim() || `STOK-${Date.now().toString().slice(-4)}`,
                 name: newStock.name.trim(),
                 category: newStock.category,
-                thickness: newStock.thickness.trim() || "-",
+                specification: newStock.specification.trim() || "-",
                 dimensions: newStock.dimensions.trim() || "-",
                 supplier: newStock.supplier.trim() || "-",
                 warehouseLocation: newStock.warehouseLocation.trim() || "Merkez Depo",
@@ -852,7 +852,7 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
                 ...newStock,
                 code: "",
                 name: "",
-                thickness: "",
+                specification: "",
                 dimensions: "",
                 supplier: "",
                 warehouseLocation: "",

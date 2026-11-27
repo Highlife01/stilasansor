@@ -114,7 +114,7 @@ export default function BolgeDetay() {
               <div className="space-y-2.5 text-xs">
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
                   <span className="text-slate-400 block text-[10px] uppercase font-bold">Önerilen Sistem Reçetesi</span>
-                  <span className="text-white font-bold mt-0.5 block">{region.recommendedGlass}</span>
+                  <span className="text-white font-bold mt-0.5 block">{region.recommendedSystem}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">

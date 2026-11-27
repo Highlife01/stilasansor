@@ -62,9 +62,9 @@ export function QuotesPricingModuleView({
   onOpenQrModal,
 }: QuotesPricingModuleViewProps) {
   const [quotesViewMode, setQuotesViewMode] = useState<"table" | "kanban">("table");
-  const [newGlassName, setNewGlassName] = useState("");
-  const [newGlassThickness, setNewGlassThickness] = useState("");
-  const [newGlassPrice, setNewGlassPrice] = useState("");
+  const [newItemName, setNewItemName] = useState("");
+  const [newItemSpec, setNewItemSpec] = useState("");
+  const [newItemPrice, setNewItemPrice] = useState("");
   const [newServiceName, setNewServiceName] = useState("");
   const [newServicePrice, setNewServicePrice] = useState("");
 
@@ -77,7 +77,7 @@ export function QuotesPricingModuleView({
       q.customerName.toLowerCase().includes(s) ||
       (q.phone || "").toLowerCase().includes(s) ||
       (q.siteName || "").toLowerCase().includes(s) ||
-      q.glassType.toLowerCase().includes(s)
+      q.productType.toLowerCase().includes(s)
     );
   });
 
@@ -194,7 +194,7 @@ export function QuotesPricingModuleView({
                           </div>
                         </td>
                         <td className="py-3.5 px-4">
-                          <div className="font-bold text-slate-200">{q.glassType}</div>
+                          <div className="font-bold text-slate-200">{q.productType}</div>
                           <div className="text-xs text-slate-400">
                             {q.dimensions}
                           </div>
@@ -241,7 +241,7 @@ export function QuotesPricingModuleView({
                             <a
                               href={formatWhatsAppUrl(
                                 q.phone,
-                                `Sayın ${q.customerName}, ${q.id} numaralı Stil Asansör teklifiniz (${q.glassType}) toplam ₺${(q.estimatedPrice || 0).toLocaleString("tr-TR")} olarak hazırlanmıştır.`
+                                `Sayın ${q.customerName}, ${q.id} numaralı Stil Asansör teklifiniz (${q.productType}) toplam ₺${(q.estimatedPrice || 0).toLocaleString("tr-TR")} olarak hazırlanmıştır.`
                               )}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -317,7 +317,7 @@ export function QuotesPricingModuleView({
                           {q.customerName}
                         </div>
                         <div className="text-xs text-slate-400 truncate">
-                          {q.glassType} • {q.dimensions}
+                          {q.productType} • {q.dimensions}
                         </div>
                         <div className="font-mono font-black text-emerald-400 pt-0.5">
                           ₺{(q.estimatedPrice || 0).toLocaleString("tr-TR")}
@@ -368,40 +368,40 @@ export function QuotesPricingModuleView({
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (!newGlassName.trim()) return;
+                if (!newItemName.trim()) return;
                 const created = addAdminPrice({
-                  name: newGlassName.trim(),
-                  thickness: newGlassThickness,
-                  m2Price: Number(newGlassPrice) || 1450,
+                  name: newItemName.trim(),
+                  specification: newItemSpec,
+                  unitPrice: Number(newItemPrice) || 1450,
                 });
                 if (!created) {
                   toast.error("Yetkiniz yeni fiyat kalemi eklemeye uygun değil.");
                   return;
                 }
                 toast.success(`${created.name} fiyat listesine eklendi.`);
-                setNewGlassName("");
+                setNewItemName("");
               }}
               className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs"
             >
               <input
                 type="text"
                 placeholder="Yeni Asansör Sistemi / Hizmet Adı *"
-                value={newGlassName}
-                onChange={(e) => setNewGlassName(e.target.value)}
+                value={newItemName}
+                onChange={(e) => setNewItemName(e.target.value)}
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white sm:col-span-2"
               />
               <input
                 type="text"
                 placeholder="Teknik Özellik (Örn: 1.0 m/sn • EN 81-20)"
-                value={newGlassThickness}
-                onChange={(e) => setNewGlassThickness(e.target.value)}
+                value={newItemSpec}
+                onChange={(e) => setNewItemSpec(e.target.value)}
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono"
               />
               <input
                 type="number"
                 placeholder="Birim Fiyat (₺)"
-                value={newGlassPrice}
-                onChange={(e) => setNewGlassPrice(e.target.value)}
+                value={newItemPrice}
+                onChange={(e) => setNewItemPrice(e.target.value)}
                 className="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono"
               />
               <Button
@@ -428,11 +428,11 @@ export function QuotesPricingModuleView({
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
-                  <div className="text-xs text-slate-400 font-mono">{p.thickness}</div>
+                  <div className="text-xs text-slate-400 font-mono">{p.specification}</div>
                   <div className="flex items-center gap-2 pt-1">
                     <input
                       type="number"
-                      value={p.m2Price}
+                      value={p.unitPrice}
                       onChange={(e) => {
                         const res = updateAdminPrice(p.id, Number(e.target.value) || 0);
                         if (!res.ok) toast.error(res.error);

@@ -175,10 +175,10 @@ export default function Hesaplama() {
       phone: phone.trim(),
       city,
       leadSource: "Asansör Keşif & Bakım Robotu",
-      glassType: `${rows[0]?.serviceKind} — ${rows[0]?.elevatorModel}`,
-      thickness: `${rows[0]?.speedSpec} • ${rows[0]?.cabinFinish}`,
+      productType: `${rows[0]?.serviceKind} — ${rows[0]?.elevatorModel}`,
+      specification: `${rows[0]?.speedSpec} • ${rows[0]?.cabinFinish}`,
       dimensions: summaryDims,
-      totalArea: totalShafts,
+      totalQty: totalShafts,
       website: websiteTrap,
       formElapsedMs: Date.now() - formLoadedAtRef.current,
     });

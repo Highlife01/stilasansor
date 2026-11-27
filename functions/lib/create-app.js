@@ -1006,9 +1006,9 @@ function createApp(options = {}) {
     const email = textField(body.email, 120);
     const city = textField(body.city || 'Adana', 80);
     const siteName = textField(body.siteName, 160);
-    const glassType = textField(body.glassType || 'Asansör Keşif & Teklif', 140);
+    const productType = textField(body.productType || body.glassType || 'Asansör Keşif & Teklif', 140);
     const dimensions = textField(body.dimensions || city, 160);
-    const subject = textField(body.subject || `[${city}] ${glassType}`, 180);
+    const subject = textField(body.subject || `[${city}] ${productType}`, 180);
     const notes = String(body.notes || body.message || '').trim().slice(0, 1200);
 
     const store = admin.firestore();
@@ -1023,10 +1023,10 @@ function createApp(options = {}) {
         city,
         ...(siteName ? { siteName } : {}),
         leadSource: textField(body.leadSource || 'İletişim Formu', 80),
-        glassType,
-        thickness: textField(body.thickness || 'TS EN 81-20', 100),
+        productType,
+        specification: textField(body.specification || body.thickness || 'TS EN 81-20', 100),
         dimensions,
-        totalArea: Number(body.totalArea || 1),
+        totalQty: Number(body.totalQty || body.totalArea || 1),
         ...(notes ? { notes } : {}),
         subject,
         trackingPin,
@@ -1062,7 +1062,7 @@ function createApp(options = {}) {
         city,
         siteName,
         leadSource: textField(body.leadSource || 'İletişim Formu', 80),
-        glassType,
+        productType,
         dimensions,
         notes,
         trackingPin,

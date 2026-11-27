@@ -49,13 +49,13 @@ export const QrOrderLabelModal: React.FC<QrOrderLabelModalProps> = ({ order, onC
             <strong>Müşteri:</strong> {order.customerName} ({order.siteName || order.city})
           </div>
           <div>
-            <strong>Ürün:</strong> {order.glassType} • {order.thickness}
+            <strong>Ürün:</strong> {order.productType} • {order.specification}
           </div>
           <div>
-            <strong>Ölçü:</strong> {order.dimensions} ({order.totalArea} adet)
+            <strong>Ölçü:</strong> {order.dimensions} ({order.totalQty} adet)
           </div>
           <div>
-            <strong>Palet / Lot:</strong> {order.rackNo || "SHP-01"} •{" "}
+            <strong>Palet / Lot:</strong> {order.palletNo || "SHP-01"} •{" "}
             {order.reservedLotNo || "LOT-STD"}
           </div>
         </div>

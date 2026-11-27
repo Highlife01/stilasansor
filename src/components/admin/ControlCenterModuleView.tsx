@@ -536,7 +536,7 @@ export function ControlCenterModuleView({
                     </div>
 
                     <div className="text-xs text-slate-300">
-                      {q.glassType} • {q.dimensions}
+                      {q.productType} • {q.dimensions}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -559,7 +559,7 @@ export function ControlCenterModuleView({
                       <a
                         href={formatWhatsAppUrl(
                           q.phone,
-                          `Sayın ${q.customerName}, ${q.id} numaralı Stil Asansör teklifiniz (${q.glassType}) toplam ₺${(q.estimatedPrice || 0).toLocaleString("tr-TR")} olarak hazırlanmıştır.`
+                          `Sayın ${q.customerName}, ${q.id} numaralı Stil Asansör teklifiniz (${q.productType}) toplam ₺${(q.estimatedPrice || 0).toLocaleString("tr-TR")} olarak hazırlanmıştır.`
                         )}
                         target="_blank"
                         rel="noopener noreferrer"

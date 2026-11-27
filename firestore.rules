@@ -195,9 +195,10 @@ service cloud.firestore {
         && request.resource.data.phone.size() <= 24
         && request.resource.data.keys().hasOnly([
           'id', 'tenantId', 'kind', 'customerName', 'phone', 'email', 'city',
-          'siteName', 'leadSource', 'glassType', 'thickness', 'dimensions',
-          'totalArea', 'notes', 'subject', 'message', 'status', 'trackingPin',
-          'date', 'createdAt'
+          'siteName', 'leadSource', 'productType', 'specification', 'dimensions',
+          'totalQty', 'notes', 'subject', 'message', 'status', 'trackingPin',
+          'date', 'createdAt',
+          'glassType', 'thickness', 'totalArea'
         ]);
       allow update: if canSell() && isSameTenant(resource.data);
       allow delete: if isYonetici();

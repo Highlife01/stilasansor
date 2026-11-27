@@ -1938,7 +1938,7 @@ export const ReportsModuleView: React.FC<ReportsModuleProps> = ({
   const wonQuotes = quotes.filter((q) => q.status === "approved" || q.status === "completed").length;
   const conversionRate = totalQuotes > 0 ? Math.round((wonQuotes / totalQuotes) * 100) : 0;
 
-  const totalScrapM2 = quotes.reduce((acc, q) => acc + (q.scrapM2 || 0), 0);
+  const totalScrapQty = quotes.reduce((acc, q) => acc + (q.scrapQty || 0), 0);
   const totalDowntimeMin = quotes.reduce((acc, q) => acc + (q.downtimeMinutes || 0), 0);
   const qualityHoldCount = quotes.filter((q) => q.qualityHold).length;
   const criticalStockCount = inventory.filter((i) => i.availableQty < i.minStockLevel).length;
@@ -1982,10 +1982,10 @@ export const ReportsModuleView: React.FC<ReportsModuleProps> = ({
             Üretim Fire & Hasar (Kabul Testi #6)
           </div>
           <div className="text-3xl font-black text-amber-400 font-mono mt-1">
-            {totalScrapM2.toFixed(2)} adet
+            {totalScrapQty.toFixed(2)} adet
           </div>
           <div className="text-xs text-slate-400 mt-1">
-            Fire Maliyet Etkisi: ₺{Math.round(totalScrapM2 * 650).toLocaleString("tr-TR")}
+            Fire Maliyet Etkisi: ₺{Math.round(totalScrapQty * 650).toLocaleString("tr-TR")}
           </div>
         </div>
 
@@ -2039,15 +2039,15 @@ export const ReportsModuleView: React.FC<ReportsModuleProps> = ({
                   <tr key={q.id}>
                     <td className="py-3 px-3 font-mono font-bold text-sky-400">{q.id}</td>
                     <td className="py-3 px-3 text-white">
-                      {q.customerName} — {q.glassType} ({q.totalArea} adet)
+                      {q.customerName} — {q.productType} ({q.totalQty} adet)
                     </td>
                     <td className="py-3 px-3 font-mono text-slate-300">
                       {q.reservedLotNo || "LOT-2026-SC04"}
                     </td>
                     <td className="py-3 px-3">
-                      {q.scrapM2 ? (
+                      {q.scrapQty ? (
                         <span className="text-amber-400 font-bold">
-                          {q.scrapM2} adet ({q.scrapReason} - {q.scrapStation})
+                          {q.scrapQty} adet ({q.scrapReason} - {q.scrapStation})
                         </span>
                       ) : (
                         <span className="text-emerald-400">0 adet (Firesiz)</span>

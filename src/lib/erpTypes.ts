@@ -50,13 +50,12 @@ export interface StaffUserRecord {
 
 export interface QuoteLineItem {
   id: string;
-  glassType: string;
-  thickness: string;
+  productType: string;
+  specification: string;
   widthMm: number;
   heightMm: number;
   qty: number;
-  m2: number;
-  edgeWork:
+  serviceScope:
     | "Yok"
     | "Rodaj"
     | "Bizote"
@@ -65,10 +64,9 @@ export interface QuoteLineItem {
     | "Proje + Montaj"
     | "Standart"
     | "Otomatik Teleskopik";
-  holesCount: number;
-  tempered: boolean;
-  laminatedOrIgu: string;
-  wastePct: number;
+  extraStops: number;
+  upsRescue: boolean;
+  controlSystem: string;
   unitPrice: number;
   lineTotal: number;
 }
@@ -78,7 +76,7 @@ export interface QuoteRevision {
   date: string;
   updatedBy: string;
   previousTotal: number;
-  previousArea: number;
+  previousQty: number;
   dimensionsSummary: string;
   discountRate: number;
   priceListVersion: string;
@@ -89,7 +87,7 @@ export interface DeliveryProof {
   deliveredAt: string;
   receivedBy: string;
   signatureRef: string;
-  shippedM2: number;
+  shippedQty: number;
   packageCount: number;
   damageNote?: string;
   verifiedByQr: boolean;
@@ -105,10 +103,10 @@ export interface QuoteItem {
   customerType?: "Site / Apartman Yönetimi" | "Müteahhit / İnşaat" | "Hastane / Okul / Otel" | "Bireysel";
   salesRep?: string;
   leadSource?: string;
-  glassType: string;
-  thickness: string;
+  productType: string;
+  specification: string;
   dimensions: string;
-  totalArea: number;
+  totalQty: number;
   estimatedPrice: number;
   discountRate?: number;
   extraCost?: number;
@@ -139,7 +137,7 @@ export interface QuoteItem {
   machineName?: string;
   downtimeMinutes?: number;
   downtimeReason?: string;
-  scrapM2?: number;
+  scrapQty?: number;
   scrapReason?: string;
   scrapStation?: string;
   reservedLotNo?: string;
@@ -157,7 +155,7 @@ export interface QuoteItem {
   estimatedDeliveryDate?: string;
   vehiclePlate?: string;
   driverName?: string;
-  rackNo?: string;
+  palletNo?: string;
   packageCount?: number;
   craneRequired?: boolean;
   deliveryAddress?: string;
@@ -176,10 +174,10 @@ export interface QuoteItem {
 export interface ProductionOrderItem {
   id: string;
   trackingPin?: string;
-  glassType: string;
-  thickness: string;
+  productType: string;
+  specification: string;
   dimensions: string;
-  totalArea: number;
+  totalQty: number;
   routeSteps?: number[];
   productionStage: 1 | 2 | 3 | 4 | 5 | 6;
   stationStatus?: QuoteItem["stationStatus"];
@@ -187,7 +185,7 @@ export interface ProductionOrderItem {
   machineName?: string;
   downtimeMinutes?: number;
   downtimeReason?: string;
-  scrapM2?: number;
+  scrapQty?: number;
   scrapReason?: string;
   scrapStation?: string;
   reservedLotNo?: string;
@@ -199,7 +197,7 @@ export interface ProductionOrderItem {
   estimatedDeliveryDate?: string;
   vehiclePlate?: string;
   driverName?: string;
-  rackNo?: string;
+  palletNo?: string;
   packageCount?: number;
   craneRequired?: boolean;
   dueDate?: string;
@@ -272,7 +270,7 @@ export interface OpportunityItem {
     | "Mevcut Müşteri Tavsiyesi";
   stage: OpportunityStage;
   productGroup: string;
-  estimatedAreaM2: number;
+  estimatedQty: number;
   estimatedAmount: number;
   targetDecisionDate: string;
   competitor?: string;
@@ -322,7 +320,7 @@ export interface InventoryItem {
   code: string;
   name: string;
   category: "Motor & Tahrik" | "Kumanda & Elektronik" | "Kabin & Kapı" | "Halat & Ray" | "Güvenlik & Yedek Parça";
-  thickness: string;
+  specification: string;
   dimensions: string;
   supplier: string;
   warehouseLocation: string;
@@ -373,9 +371,9 @@ export interface QualityInspectionItem {
     | "Final Kalite (Sevk Öncesi)";
   stationName: string;
   dimensionToleranceOk: boolean;
-  opticalSurfaceOk: boolean;
-  temperStressOk: boolean;
-  sealantArgonOk: boolean;
+  surfaceOk: boolean;
+  chassisWeldOk: boolean;
+  safetyDeviceOk: boolean;
   result:
     | "Kabul"
     | "Karantina (Blokaj)"
@@ -435,8 +433,8 @@ export interface ContactMessage {
 export interface FactoryPriceItem {
   id: string;
   name: string;
-  m2Price: number;
-  thickness: string;
+  unitPrice: number;
+  specification: string;
   category?: string;
   stock?: string;
   version?: string;

@@ -128,7 +128,7 @@ export default function Bolgeler() {
 
                 <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
                   <span className="font-bold text-slate-800 block">Önerilen Mühendislik Paketi:</span>
-                  <span className="text-sky-700 font-semibold">{reg.recommendedGlass}</span>
+                  <span className="text-sky-700 font-semibold">{reg.recommendedSystem}</span>
                 </div>
 
                 <ul className="space-y-2 pt-1">
@@ -191,7 +191,7 @@ export default function Bolgeler() {
                       </Link>
                     </td>
                     <td className="py-3.5 px-4 text-slate-600">{r.climateProfile}</td>
-                    <td className="py-3.5 px-4 font-semibold text-slate-800">{r.recommendedGlass}</td>
+                    <td className="py-3.5 px-4 font-semibold text-slate-800">{r.recommendedSystem}</td>
                     <td className="py-3.5 px-4 font-mono font-bold text-emerald-700">{r.recommendedUValue}</td>
                     <td className="py-3.5 px-4 text-slate-600">{r.deliverySchedule}</td>
                   </tr>

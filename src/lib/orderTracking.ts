@@ -216,10 +216,10 @@ export function toProductionOrderItem(q: QuoteItem): ProductionOrderItem {
 
   const item: ProductionOrderItem = {
     id: q.id,
-    glassType: q.glassType || "İnsan (Yolcu) Asansörü",
-    thickness: q.thickness || "MRL Dişlisiz • EN 81-20/50",
+    productType: q.productType || "İnsan (Yolcu) Asansörü",
+    specification: q.specification || "MRL Dişlisiz • EN 81-20/50",
     dimensions: q.dimensions || "Kuyu Ölçümü Bekleniyor",
-    totalArea: Number(q.totalArea || 0),
+    totalQty: Number(q.totalQty || 0),
     productionStage: stage,
     status: q.status,
     date: q.date || "",
@@ -234,7 +234,7 @@ export function toProductionOrderItem(q: QuoteItem): ProductionOrderItem {
   if (q.machineName) item.machineName = q.machineName;
   if (q.downtimeMinutes !== undefined) item.downtimeMinutes = q.downtimeMinutes;
   if (q.downtimeReason) item.downtimeReason = q.downtimeReason;
-  if (q.scrapM2 !== undefined) item.scrapM2 = q.scrapM2;
+  if (q.scrapQty !== undefined) item.scrapQty = q.scrapQty;
   if (q.scrapReason) item.scrapReason = q.scrapReason;
   if (q.scrapStation) item.scrapStation = q.scrapStation;
   if (q.reservedLotNo) item.reservedLotNo = q.reservedLotNo;
@@ -246,7 +246,7 @@ export function toProductionOrderItem(q: QuoteItem): ProductionOrderItem {
   if (q.estimatedDeliveryDate) item.estimatedDeliveryDate = q.estimatedDeliveryDate;
   if (q.vehiclePlate) item.vehiclePlate = q.vehiclePlate;
   if (q.driverName) item.driverName = q.driverName;
-  if (q.rackNo) item.rackNo = q.rackNo;
+  if (q.palletNo) item.palletNo = q.palletNo;
   if (q.packageCount !== undefined) item.packageCount = q.packageCount;
   if (q.craneRequired !== undefined) item.craneRequired = q.craneRequired;
   if (q.dueDate) item.dueDate = q.dueDate;
@@ -267,7 +267,7 @@ export function toPublicOrderTrackingItem(q: QuoteItem | ProductionOrderItem): P
     status: q.status,
     productionStage: stage,
     qualityHold: Boolean(q.qualityHold),
-    systemCategory: inferSystemCategory(q.glassType),
+    systemCategory: inferSystemCategory(q.productType),
     date: q.date || "",
     updatedAt: Date.now(),
   };

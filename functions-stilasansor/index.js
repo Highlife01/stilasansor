@@ -320,15 +320,15 @@ functions.http("stilasansorSubmitPublicLead", async (req, res) => {
     const city = cleanStr(body.city, 80) || "Adana";
     const siteName = cleanStr(body.siteName, 120);
     const leadSource = cleanStr(body.leadSource, 60) || (kind === "contact" ? "İletişim Formu" : "Web Teklif Formu");
-    const glassType = cleanStr(body.glassType, 160) || "İnsan (Yolcu) Asansörü";
-    const thickness = cleanStr(body.thickness, 120) || "MRL Dişlisiz • EN 81-20/50";
+    const productType = cleanStr(body.productType ?? body.glassType, 160) || "İnsan (Yolcu) Asansörü";
+    const specification = cleanStr(body.specification ?? body.thickness, 120) || "MRL Dişlisiz • EN 81-20/50";
     const dimensions = cleanStr(body.dimensions, 500) || "Keşif / Kuyu Ölçümü Bekleniyor";
     const notes = cleanStr(body.notes, 2000);
-    const subject = cleanStr(body.subject, 200) || `Teklif / Servis Talebi: ${glassType}`;
+    const subject = cleanStr(body.subject, 200) || `Teklif / Servis Talebi: ${productType}`;
     const messageBody = cleanStr(body.message, 2500) || notes || "Web formu üzerinden asansör keşif/bakım talebi.";
 
-    const rawArea = Number(body.totalArea);
-    const totalArea = Number.isFinite(rawArea) && rawArea >= 0 && rawArea <= 50000
+    const rawArea = Number(body.totalQty ?? body.totalArea);
+    const totalQty = Number.isFinite(rawArea) && rawArea >= 0 && rawArea <= 50000
       ? Number(rawArea.toFixed(2))
       : 0;
 
@@ -348,10 +348,10 @@ functions.http("stilasansorSubmitPublicLead", async (req, res) => {
       city,
       ...(siteName ? { siteName } : {}),
       leadSource,
-      glassType,
-      thickness,
+      productType,
+      specification,
       dimensions,
-      totalArea,
+      totalQty,
       estimatedPrice: 0,
       estimatedCost: 0,
       actualCost: 0,
@@ -376,10 +376,10 @@ functions.http("stilasansorSubmitPublicLead", async (req, res) => {
       id: orderId,
       tenantId: TENANT_ID,
       trackingPin,
-      glassType,
-      thickness,
+      productType,
+      specification,
       dimensions,
-      totalArea,
+      totalQty,
       routeSteps: [1, 2, 3, 4, 5, 6],
       productionStage: 1,
       stationStatus: "waiting",
@@ -397,7 +397,7 @@ functions.http("stilasansorSubmitPublicLead", async (req, res) => {
       productionStage: 1,
       stationStatus: "waiting",
       qualityHold: false,
-      systemCategory: inferSystemCategory(glassType),
+      systemCategory: inferSystemCategory(productType),
       date: dateStr,
       updatedAt: now,
     };

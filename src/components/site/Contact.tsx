@@ -21,7 +21,7 @@ export const Contact = () => {
   const [buildingType, setBuildingType] = useState("Apartman / Site");
   const [floorCount, setFloorCount] = useState("8");
   const [elevatorCount, setElevatorCount] = useState("1");
-  const [glassType, setGlassType] = useState("İnsan (Yolcu) Asansörü Kurulumu (EN 81-20)");
+  const [productType, setProductType] = useState("İnsan (Yolcu) Asansörü Kurulumu (EN 81-20)");
   const [details, setDetails] = useState("");
   const [kvkkApproved, setKvkkApproved] = useState(true);
   const [websiteTrap, setWebsiteTrap] = useState("");
@@ -68,11 +68,11 @@ export const Contact = () => {
       city: fullCityLabel,
       siteName: `${buildingType} (${elevatorCount} Asansör • ${floorCount} Durak)`,
       leadSource: "İletişim Formu",
-      glassType,
-      thickness: "TS EN 81-20 / VVVF Dişlisiz & TSE HYB",
+      productType,
+      specification: "TS EN 81-20 / VVVF Dişlisiz & TSE HYB",
       dimensions: `${floorCount} Durak / ${elevatorCount} Asansör (${buildingType})`,
-      totalArea: Math.max(1, Number(elevatorCount || 1)),
-      subject: `Stil Asansör Talebi (${fullCityLabel}): ${glassType}`,
+      totalQty: Math.max(1, Number(elevatorCount || 1)),
+      subject: `Stil Asansör Talebi (${fullCityLabel}): ${productType}`,
       message: `${fullCityLabel} • ${buildingType} • ${floorCount} Kat / ${elevatorCount} Asansör${
         details.trim() ? `\nNot: ${details.trim()}` : ""
       }`,
@@ -89,7 +89,7 @@ export const Contact = () => {
     }
 
     markFormSubmitted("contact_lead_form");
-    trackConversion("quote_form_submit", `İletişim Formu (${city}): ${glassType}`);
+    trackConversion("quote_form_submit", `İletişim Formu (${city}): ${productType}`);
     const trackingPin = result.trackingPin || "";
     setLastTicket({ id: result.id, trackingPin });
     toast.success(
@@ -102,12 +102,12 @@ export const Contact = () => {
   };
 
   const handleSendWhatsAppDirect = () => {
-    trackConversion("whatsapp_click", `İletişim Formu WhatsApp: ${glassType}`);
+    trackConversion("whatsapp_click", `İletişim Formu WhatsApp: ${productType}`);
     const text = encodeURIComponent(
       `Merhaba Stil Asansör,\nWeb siteniz üzerinden keşif/bakım teklifi iletiyorum:\n\n` +
         `• Ad Soyad / Site / Firma: ${name || "-"}\n` +
         `• Telefon: ${phone || "-"}\n` +
-        `• Hizmet Türü: ${glassType}\n` +
+        `• Hizmet Türü: ${productType}\n` +
         `• Durak Sayısı, Kapasite & Notlar: ${details || "Belirtilmedi"}`
     );
     window.open(`https://wa.me/905446751651?text=${text}`, "_blank");
@@ -274,8 +274,8 @@ export const Contact = () => {
                   Hizmet Kategorisi
                 </label>
                 <select
-                  value={glassType}
-                  onChange={(e) => setGlassType(e.target.value)}
+                  value={productType}
+                  onChange={(e) => setProductType(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-sky-600 focus:bg-white transition-colors text-sm font-semibold"
                 >
                   <option className="bg-white">İnsan (Yolcu) Asansörü Kurulumu (EN 81-20)</option>

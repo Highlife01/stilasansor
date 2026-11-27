@@ -135,10 +135,10 @@ export const Hero = () => {
       phone: customerPhone.trim(),
       city: "Çukurova / Adana (Asansör Konfigüratörü)",
       leadSource: "Ana Sayfa Asansör Konfigüratörü",
-      glassType: `[${selectedDrive}] ${selectedModel.name} [${cabinFinish}]`,
-      thickness: `${speedSpec} • ${doorType} • EN 81-20`,
+      productType: `[${selectedDrive}] ${selectedModel.name} [${cabinFinish}]`,
+      specification: `${speedSpec} • ${doorType} • EN 81-20`,
       dimensions: `${stopsCount} Durak / ${capacityKg} kg (${shaftCount} Kuyu)`,
-      totalArea: shaftCount,
+      totalQty: shaftCount,
       website: websiteTrap,
       formElapsedMs: Date.now() - formLoadedAtRef.current,
     });

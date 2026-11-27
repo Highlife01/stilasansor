@@ -16,7 +16,7 @@ export interface RegionCityData {
   metaDescription: string;
   summary: string;
   climateProfile: string;
-  recommendedGlass: string;
+  recommendedSystem: string;
   recommendedUValue: string;
   recommendedSolarFactor: string;
   districts: string[];
@@ -50,7 +50,7 @@ export const REGIONS_DATA: RegionCityData[] = [
     summary:
       "Adana Çukurova (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) merkezimizden Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan, Kozan ve tüm Adana ilçelerine TS EN 81-20 MRL yolcu asansörü kurulumu, hastane/otel/okul periyodik bakımları, arıza onarımı ve kırmızı etiket revizyonu sağlıyoruz.",
     climateProfile: "Yüksek Yaz Sıcaklığı (+42°C) — Pano Termal Koruma Gereksinimi",
-    recommendedGlass: "MRL Dişlisiz Senkron Motor + Termal Korumalı VVVF Pano",
+    recommendedSystem: "MRL Dişlisiz Senkron Motor + Termal Korumalı VVVF Pano",
     recommendedUValue: "TS EN 81-20 / CE",
     recommendedSolarFactor: "%40 VVVF Enerji Tasarrufu & UPS Kurtarma",
     districts: [
@@ -137,7 +137,7 @@ export const REGIONS_DATA: RegionCityData[] = [
     summary:
       "Adana merkezimizden 45 dakikalık mesafedeki Mersin Yenişehir, Mezitli, Akdeniz, Toroslar, Tarsus, Erdemli ve Silifke'de yüksek katlı sahil rezidansları, lojistik depolar ve turizm tesisleri için korozyona tam dayanıklı AISI 304 paslanmaz kabinli asansörler kuruyoruz.",
     climateProfile: "Yüksek Deniz Nemi & Tuzlu Sahil Korozyon Etkisi",
-    recommendedGlass: "AISI 304/316 Paslanmaz Çelik Kabin + 1.6 m/sn VVVF MRL",
+    recommendedSystem: "AISI 304/316 Paslanmaz Çelik Kabin + 1.6 m/sn VVVF MRL",
     recommendedUValue: "IP54 Nem Korumalı Pano",
     recommendedSolarFactor: "Korozyon Önleyici Halat & Ray Kaplama",
     districts: [
@@ -205,7 +205,7 @@ export const REGIONS_DATA: RegionCityData[] = [
     summary:
       "Osmaniye Merkez, Kadirli, Düziçi ve Bahçe'deki yeni yapılaşma alanları ile Osmaniye OSB sanayi tesislerine EN 81-77 sismik güvenlik opsiyonlu yolcu, sedye ve yük asansörleri kuruyor, düzenli bakım ve revizyon hizmeti veriyoruz.",
     climateProfile: "Yüksek Sismik Güvenlik Gereksinimi & Sıcak Yazlar",
-    recommendedGlass: "EN 81-77 Sismik Sensörlü MRL & Çelik Konsollu Ray",
+    recommendedSystem: "EN 81-77 Sismik Sensörlü MRL & Çelik Konsollu Ray",
     recommendedUValue: "EN 81-20 + Deprem Emniyeti",
     recommendedSolarFactor: "UPS Acil Kat Tahliyesi",
     districts: ["Merkez", "Kadirli", "Düziçi", "Bahçe", "Toprakkale", "Hasanbeyli", "Sumbas"],
@@ -254,7 +254,7 @@ export const REGIONS_DATA: RegionCityData[] = [
     summary:
       "Antakya, İskenderun, Defne, Arsuz, Dörtyol, Payas ve tüm Hatay ilçelerinde yükselen yeni konut projeleri, sağlık kuruluşları ve sanayi tesislerine depreme dayanıklı çelik konstrüksiyonlu, EN 81-20 & EN 81-77 uyumlu asansör montajı ve modernizasyon hizmeti sağlıyoruz.",
     climateProfile: "Deprem Güvenliği Öncelikli & Yüksek Nemli Sahil Şeridi",
-    recommendedGlass: "EN 81-77 Sismik Pano + Takviyeli Karşı Ağırlık Kılavuzu",
+    recommendedSystem: "EN 81-77 Sismik Pano + Takviyeli Karşı Ağırlık Kılavuzu",
     recommendedUValue: "TS EN 81-20 & 81-77",
     recommendedSolarFactor: "UPS Kurtarma + Çelik Kuyu Opsiyonu",
     districts: [
@@ -319,7 +319,7 @@ export const REGIONS_DATA: RegionCityData[] = [
     summary:
       "Adana–Niğde Otoyolu üzerinden 1 saat 45 dakikalık erişimle Niğde Merkez, Bor, Ulukışla, Çiftlik, Altunhisar ve Çamardı'daki apartman, bağ/villa evi, okul ve ticari yapılara yeni MRL yolcu asansörleri, villa Homelift ve yeşil etiket modernizasyonu ulaştırıyoruz.",
     climateProfile: "Soğuk Karasal Kışlar & Müstakil/Çok Katlı Karma Yapı",
-    recommendedGlass: "Düşük Enerjili 220V Homelift & 630 kg MRL",
+    recommendedSystem: "Düşük Enerjili 220V Homelift & 630 kg MRL",
     recommendedUValue: "TS EN 81-20 / 81-41",
     recommendedSolarFactor: "Düşük İlk Kurulum & Bakım Maliyeti",
     districts: ["Merkez", "Bor", "Ulukışla", "Çiftlik", "Altunhisar", "Çamardı"],
@@ -367,7 +367,7 @@ export const REGIONS_DATA: RegionCityData[] = [
     summary:
       "Kayseri Melikgazi, Kocasinan, Talas, İncesu, Hacılar, Develi, Bünyan, Yahyalı ve Pınarbaşı'ndaki yüksek katlı konut blokları, özel klinikler ve Organize Sanayi tesisleri için soğuk iklim uyumlu VVVF dişlisiz yolcu, sedye ve ağır hizmet yük asansörleri kuruyoruz.",
     climateProfile: "Sert Kış Koşulları & Çok Katlı Konut Trafiği",
-    recommendedGlass: "1.6–2.0 m/sn Grup Kumandalı VVVF + Soğuk İklim Pano Termostatı",
+    recommendedSystem: "1.6–2.0 m/sn Grup Kumandalı VVVF + Soğuk İklim Pano Termostatı",
     recommendedUValue: "EN 81-20 & EN 81-58",
     recommendedSolarFactor: "Yüksek İvme Konforu",
     districts: [
@@ -424,7 +424,7 @@ export const REGIONS_DATA: RegionCityData[] = [
     summary:
       "Gaziantep Şehitkamil, Şahinbey ve Başpınar Organize Sanayi Bölgesi'ndeki büyük tekstil/gıda fabrikaları ile konut komplekslerine yüksek kapasiteli yük, forklift ve panoramik yolcu asansörü çözümleri sunuyoruz.",
     climateProfile: "Yüksek Tonajlı Endüstriyel Kullanım & Karasal İklim",
-    recommendedGlass: "2000–5000 kg Ağır Hizmet Yük & Çift Halatlı Sistem",
+    recommendedSystem: "2000–5000 kg Ağır Hizmet Yük & Çift Halatlı Sistem",
     recommendedUValue: "IP54 Toz Korumalı Motor",
     recommendedSolarFactor: "Rejeneratif Sürücü Seçeneği",
     districts: ["Şehitkamil", "Şahinbey", "Nizip", "İslahiye", "Oğuzeli"],

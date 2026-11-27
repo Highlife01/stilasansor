@@ -114,7 +114,7 @@ describe("Stil Asansör SafirMail UI, Compose & Security Regression Suite", () =
       phone: "05446751651",
       email: "ahmet@firma.com",
       city: "Adana",
-      glassType: "Asansör Keşif",
+      productType: "Asansör Keşif",
       dimensions: "8 Durak",
       subject: "Bilgi Talebi",
       message: "Keşif talep ediyorum",
