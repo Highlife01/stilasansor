@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "benimyaverim-tr"
+  },
+  "targets": {
+    "benimyaverim-tr": {
+      "hosting": {
+        "stilasansor": [
+          "stilasansor"
+        ]
+      }
+    }
+  }
+}

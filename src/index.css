@@ -1,0 +1,1050 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Fresh Luminous Architectural Palette: Pure Glass, Sky Blue, Crisp Slate & Emerald */
+    --background: 210 40% 98%; /* #F8FAFC Soft Crisp Slate/Sky White */
+    --foreground: 222 47% 11%; /* #0F172A Deep Architectural Navy/Slate */
+
+    --card: 0 0% 100%; /* #FFFFFF Pure White */
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 206 85% 42%; /* #0B4F9C Rich Architectural Brand Blue */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 160 84% 39%; /* #10B981 Fresh Emerald/Mint */
+
+    --secondary: 210 40% 96%; /* #F1F5F9 Fresh Ice Slate */
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%; /* #64748B Crisp Readable Slate */
+
+    --accent: 199 89% 48%; /* #0284C7 Vibrant Azure Cyan */
+    --accent-foreground: 0 0% 100%;
+
+    --gold: 38 95% 50%;
+
+    --destructive: 359 90% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%; /* #E2E8F0 Clean Crisp Border */
+    --input: 214 32% 91%;
+    --ring: 206 85% 42%;
+
+    --radius: 1.25rem;
+
+    /* Fresh Architectural Gradients */
+    --gradient-hero: radial-gradient(ellipse at 50% -10%, rgba(56, 189, 248, 0.2) 0%, transparent 65%),
+                     radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.15) 0%, transparent 55%),
+                     linear-gradient(180deg, #F0F9FF 0%, #F8FAFC 50%, #FFFFFF 100%);
+    --gradient-text: linear-gradient(135deg, #0F172A 0%, #0369A1 50%, #0284C7 100%);
+    --gradient-gold-text: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+    --gradient-primary: linear-gradient(135deg, #0B4F9C 0%, #0284C7 50%, #059669 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.9) 100%);
+    --gradient-card: linear-gradient(160deg, #FFFFFF 0%, #F8FAFC 100%);
+    --gradient-border: linear-gradient(135deg, rgba(2, 132, 199, 0.4), rgba(16, 185, 129, 0.35), rgba(226, 232, 240, 0.9));
+
+    /* Crisp High-Definition Shadows */
+    --shadow-glow: 0 10px 30px -8px rgba(2, 132, 199, 0.3);
+    --shadow-glow-cyan: 0 10px 30px -8px rgba(56, 189, 248, 0.3);
+    --shadow-elegant: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 0 1px 1px rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.06), 0 0 1px 1px rgba(15, 23, 42, 0.04);
+
+    /* Transitions */
+    --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100vw;
+    width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-sky-500/20 selection:text-sky-950;
+    font-family: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.006em;
+    overflow-x: hidden;
+    max-width: 100vw;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  html[lang="ar"],
+  html[dir="rtl"] {
+    font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Safe Text Wrapping and High Legibility */
+  p, h1, h2, h3, h4, h5, h6, span {
+    overflow-wrap: break-word;
+  }
+
+  /* Custom Clean Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F1F5F9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(2, 132, 199, 0.35);
+    border-radius: 9999px;
+    border: 2px solid #F1F5F9;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(2, 132, 199, 0.65);
+  }
+}
+
+@layer utilities {
+  .font-display,
+  .font-serif {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, sans-serif;
+    letter-spacing: -0.022em;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-gold {
+    background: var(--gradient-gold-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #0F172A 0%, #0284C7 50%, #0369A1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-emerald {
+    background: linear-gradient(135deg, #0F172A 0%, #059669 50%, #047857 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-sunset {
+    background: linear-gradient(135deg, #D97706 0%, #EA580C 50%, #E11D48 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #9333EA 0%, #7C3AED 50%, #4F46E5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-rainbow {
+    background: linear-gradient(90deg, #0284C7 0%, #10B981 25%, #F59E0B 50%, #F97316 75%, #8B5CF6 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .animate-gradient-text {
+    animation: gradientShift 6s ease infinite;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-primary { background: var(--gradient-primary); }
+  .bg-gradient-glass { background: var(--gradient-glass); }
+  .bg-gradient-card { background: var(--gradient-card); }
+
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-glow-cyan { box-shadow: var(--shadow-glow-cyan); }
+  .shadow-glow-emerald { box-shadow: 0 10px 30px -8px rgba(16, 185, 129, 0.35); }
+  .shadow-glow-purple { box-shadow: 0 10px 30px -8px rgba(147, 51, 234, 0.3); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  }
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+  }
+  .glass-crystal {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.88) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(186, 230, 253, 0.7);
+    box-shadow: 0 8px 24px -4px rgba(2, 132, 199, 0.08);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2, 132, 199, 0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 65%, transparent 95%);
+  }
+
+  .nav-link {
+    @apply relative text-sm tracking-wide text-slate-700 transition-colors hover:text-sky-600 font-semibold;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute left-0 -bottom-1 h-[2px] w-0 bg-gradient-primary transition-all duration-300 rounded-full;
+  }
+  .nav-link:hover::after { @apply w-full; }
+
+  .reveal-border {
+    position: relative;
+  }
+  .reveal-border::before {
+    content: '';
+    position: absolute; inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: var(--gradient-border);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  /* Interactive Hover Card Lift & Sheen */
+  .glass-hover-effect {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  }
+  /* Google Translate widget reset & clean integration */
+  .goog-te-banner-frame.skiptranslate,
+  .goog-te-banner-frame {
+    display: none !important;
+  }
+  body {
+    top: 0px !important;
+  }
+  .skiptranslate iframe {
+    display: none !important;
+  }
+  #goog-gt-tt,
+  .goog-te-balloon-frame {
+    display: none !important;
+  }
+  .goog-text-highlight {
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  /* RTL Support for Arabic, Persian, Hebrew, Urdu */
+  html[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+  }
+  html[dir="rtl"] .ltr-only {
+    direction: ltr;
+    text-align: left;
+  }
+  .glass-hover-effect:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 20px 35px -10px rgba(2, 132, 199, 0.15), 0 0 15px 1px rgba(16, 185, 129, 0.1);
+  }
+
+  /* Shimmering Ambient Light on Glass Cards */
+  .shimmer-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      60deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 70%
+    );
+    transform: rotate(30deg) translateY(-100%);
+    transition: transform 0.8s ease-in-out;
+  }
+  .shimmer-card:hover::after {
+    transform: rotate(30deg) translateY(100%);
+  }
+
+  /* Mobil yatay kaydırma alanlarında kaydırma çubuğunu gizle */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Mobil cihazlarda yüksek backdrop-blur kaynaklı ekran kopmalarını ve takılmaları önle */
+  @media (max-width: 768px) {
+    .glass,
+    .glass-strong,
+    .glass-crystal {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  }
+}
+
+/* ==========================================================================
+   ADMIN ERP + CRM EVRENSEL OKUNABİLİRLİK KATMANI (.admin-shell)
+   ========================================================================== */
+.admin-shell {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-shell .text-\[10px\] {
+  font-size: 0.76rem !important;
+  line-height: 1.4 !important;
+}
+
+.admin-shell .text-\[11px\] {
+  font-size: 0.8125rem !important;
+  line-height: 1.45 !important;
+}
+
+.admin-shell .text-xs {
+  font-size: 0.85rem !important;
+  line-height: 1.45 !important;
+}
+
+.admin-shell table th,
+.admin-shell table td {
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   ADMIN ERP + CRM YÜKSEK KONTRASTLI AYDINLIK TEMA (.admin-light-theme)
+   ========================================================================== */
+.admin-light-theme {
+  /* Net mimari açık gri zemin: Saf beyaz kartların keskin biçimde ayrışmasını sağlar */
+  background: #dfe7f0 !important;
+  color: #020617 !important;
+}
+
+/* Giriş Ekranı (Login Card) Aydınlık Tema Kontrastı */
+.admin-light-theme .admin-login-card {
+  background-color: #ffffff !important;
+  border: 2px solid #64748b !important;
+  color: #020617 !important;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22) !important;
+}
+
+.admin-light-theme .admin-login-card h1,
+.admin-light-theme .admin-login-card label {
+  color: #020617 !important;
+  font-weight: 700 !important;
+}
+
+.admin-light-theme .admin-login-card p {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+}
+
+/* Sol Menü (Sidebar): Yüksek Kontrastlı Aydınlık Görünüm */
+.admin-light-theme aside {
+  background-color: #ffffff !important;
+  border-right: 2px solid #475569 !important;
+  box-shadow: 6px 0 24px -4px rgba(15, 23, 42, 0.14) !important;
+}
+
+.admin-light-theme aside .admin-sidebar-header {
+  background-color: #f1f5f9 !important;
+  border-bottom: 2px solid #64748b !important;
+}
+
+.admin-light-theme aside .admin-sidebar-footer {
+  background-color: #f1f5f9 !important;
+  border-top: 2px solid #64748b !important;
+}
+
+.admin-light-theme aside .admin-group-label {
+  color: #334155 !important;
+  font-weight: 800 !important;
+}
+
+.admin-light-theme aside .admin-nav-btn {
+  background-color: #f8fafc !important;
+  border: 1.5px solid #94a3b8 !important;
+  color: #020617 !important;
+  font-weight: 700 !important;
+}
+
+.admin-light-theme aside .admin-nav-btn svg {
+  color: #0369a1 !important;
+}
+
+.admin-light-theme aside .admin-nav-btn .admin-nav-sub {
+  color: #334155 !important;
+}
+
+.admin-light-theme aside .admin-nav-btn:hover {
+  background-color: #e0f2fe !important;
+  border-color: #0284c7 !important;
+  color: #0369a1 !important;
+}
+
+.admin-light-theme aside .admin-nav-btn-active {
+  background-color: #0369a1 !important;
+  border: 2px solid #075985 !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(3, 105, 161, 0.35) !important;
+}
+
+.admin-light-theme aside .admin-nav-btn-active span,
+.admin-light-theme aside .admin-nav-btn-active svg,
+.admin-light-theme aside .admin-nav-btn-active .admin-nav-sub {
+  color: #ffffff !important;
+}
+
+.admin-light-theme aside .admin-nav-badge {
+  background-color: #dbeafe !important;
+  color: #0369a1 !important;
+  border: 1.5px solid #38bdf8 !important;
+  font-weight: 800 !important;
+}
+
+.admin-light-theme aside .admin-nav-badge-active {
+  background-color: #ffffff !important;
+  color: #0369a1 !important;
+  font-weight: 900 !important;
+}
+
+/* Üst Hızlı Araç / Modül Çubuğu */
+.admin-light-theme .admin-quick-nav {
+  background-color: #f1f5f9 !important;
+  border-bottom: 2px solid #64748b !important;
+}
+
+.admin-light-theme .admin-quick-pill {
+  background-color: #ffffff !important;
+  border: 1.5px solid #64748b !important;
+  color: #020617 !important;
+  font-weight: 700 !important;
+}
+
+.admin-light-theme .admin-quick-pill:hover {
+  background-color: #e0f2fe !important;
+  border-color: #0284c7 !important;
+  color: #0369a1 !important;
+}
+
+.admin-light-theme .admin-quick-pill-active {
+  background-color: #0369a1 !important;
+  border: 1.5px solid #075985 !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+.admin-light-theme .admin-quick-pill-active span,
+.admin-light-theme .admin-quick-pill-active svg {
+  color: #ffffff !important;
+}
+
+/* Üst Bar (Header) & Araçlar Popover */
+.admin-light-theme header {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid #64748b !important;
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.1) !important;
+}
+
+.admin-light-theme .admin-tools-popover {
+  background-color: #ffffff !important;
+  border: 2px solid #475569 !important;
+  color: #020617 !important;
+  box-shadow: 0 20px 38px -6px rgba(15, 23, 42, 0.25) !important;
+}
+
+/* Ana Kartlar: Saf Beyaz Zemin + Güçlü #64748b Çerçeve */
+.admin-light-theme main .bg-slate-900,
+.admin-light-theme main .bg-slate-900\/95,
+.admin-light-theme main .bg-slate-900\/90,
+.admin-light-theme main .bg-slate-900\/80,
+.admin-light-theme main .bg-slate-900\/70,
+.admin-light-theme main .bg-slate-900\/60,
+.admin-light-theme main .bg-slate-900\/50,
+.admin-light-theme main .bg-slate-900\/40,
+.admin-light-theme .fixed:not(aside) .bg-slate-900,
+.admin-light-theme .fixed:not(aside) .bg-slate-900\/95,
+.admin-light-theme .fixed:not(aside) .bg-slate-900\/90,
+.admin-light-theme .fixed:not(aside) .bg-slate-900\/80 {
+  background-color: #ffffff !important;
+  border: 2px solid #64748b !important;
+  color: #020617 !important;
+  box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* İç Paneller & Alt Kutular: Karttan Net Ayrışan #f1f5f9 Zemin */
+.admin-light-theme main .bg-slate-950:not(.fixed),
+.admin-light-theme main .bg-slate-950\/90,
+.admin-light-theme main .bg-slate-950\/85,
+.admin-light-theme main .bg-slate-950\/80,
+.admin-light-theme main .bg-slate-950\/70,
+.admin-light-theme main .bg-slate-950\/60,
+.admin-light-theme main .bg-slate-950\/50,
+.admin-light-theme main .bg-slate-950\/40,
+.admin-light-theme header .bg-slate-950,
+.admin-light-theme .fixed:not(aside) .bg-slate-950:not(.fixed),
+.admin-light-theme .fixed:not(aside) .bg-slate-950\/80:not(.fixed),
+.admin-light-theme .fixed:not(aside) .bg-slate-950\/60:not(.fixed) {
+  background-color: #f1f5f9 !important;
+  border: 1.5px solid #64748b !important;
+  color: #020617 !important;
+}
+
+.admin-light-theme .fixed.bg-slate-950\/85,
+.admin-light-theme .fixed.bg-slate-950\/80,
+.admin-light-theme .fixed.bg-slate-950\/60 {
+  background-color: rgba(2, 6, 23, 0.7) !important;
+}
+
+/* İkincil Butonlar, Sekme Barları ve İç Etiket Kutuları */
+.admin-light-theme main .bg-slate-800,
+.admin-light-theme main .bg-slate-800\/80,
+.admin-light-theme main .bg-slate-800\/70,
+.admin-light-theme main .bg-slate-800\/60,
+.admin-light-theme main .bg-slate-800\/50,
+.admin-light-theme main .bg-slate-800\/40,
+.admin-light-theme main .bg-slate-700,
+.admin-light-theme header .bg-slate-800,
+.admin-light-theme .fixed:not(aside) .bg-slate-800,
+.admin-light-theme .fixed:not(aside) .bg-slate-800\/80,
+.admin-light-theme .fixed:not(aside) .bg-slate-800\/70,
+.admin-light-theme .fixed:not(aside) .bg-slate-800\/40,
+.admin-light-theme .fixed:not(aside) .bg-slate-700 {
+  background-color: #e2e8f0 !important;
+  color: #020617 !important;
+  border: 1.5px solid #64748b !important;
+  font-weight: 700 !important;
+}
+
+.admin-light-theme main .hover\:bg-slate-800\/40:hover,
+.admin-light-theme main .hover\:bg-slate-800\/70:hover,
+.admin-light-theme main .hover\:bg-slate-800:hover,
+.admin-light-theme header .hover\:bg-slate-700:hover {
+  background-color: #dbeafe !important;
+  color: #0369a1 !important;
+}
+
+/* Kırmızı / Alarm Uyarı Panelleri */
+.admin-light-theme .bg-rose-950,
+.admin-light-theme .bg-rose-950\/60,
+.admin-light-theme .bg-rose-950\/30,
+.admin-light-theme .bg-rose-950\/25 {
+  background-color: #ffe4e6 !important;
+  border: 2px solid #e11d48 !important;
+  color: #881337 !important;
+}
+
+.admin-light-theme .text-rose-200,
+.admin-light-theme .text-rose-200\/80 {
+  color: #9f1239 !important;
+  font-weight: 700 !important;
+}
+
+/* Çerçeveler ve Tablo Satır Çizgileri: Yüksek Kontrast */
+.admin-light-theme main .border-slate-800,
+.admin-light-theme main .border-slate-800\/60,
+.admin-light-theme main .border-slate-700,
+.admin-light-theme header .border-slate-800,
+.admin-light-theme header .border-slate-700,
+.admin-light-theme .fixed:not(aside) .border-slate-800,
+.admin-light-theme .fixed:not(aside) .border-slate-700 {
+  border-color: #64748b !important;
+}
+
+.admin-light-theme .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]),
+.admin-light-theme .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #94a3b8 !important;
+}
+
+/* Tablo Okunabilirliği: Koyu Başlık + Zebra Satır + Hover Vurgusu */
+.admin-light-theme thead tr {
+  background-color: #cbd5e1 !important;
+  border-bottom: 2px solid #334155 !important;
+}
+
+.admin-light-theme thead th {
+  color: #020617 !important;
+  font-weight: 800 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.02em;
+}
+
+.admin-light-theme tbody tr:nth-child(even) {
+  background-color: #f8fafc !important;
+}
+
+.admin-light-theme tbody tr:hover {
+  background-color: #e0f2fe !important;
+}
+
+/* Tipografi: Simsiyah Birincil Metin ve Koyu Okunaklı İkincil Metin */
+.admin-light-theme main .text-white:not(.bg-rose-600):not(.bg-rose-500):not(.bg-slate-900):not(.bg-sky-600):not(.bg-sky-500):not(.bg-emerald-600):not(.bg-emerald-500):not(.bg-amber-600):not(.bg-amber-500):not(.bg-indigo-600):not(.bg-indigo-500):not(.bg-purple-600):not(.bg-purple-500),
+.admin-light-theme header .text-white:not(.bg-rose-600):not(.bg-rose-500):not(.bg-sky-600):not(.bg-sky-500):not(.bg-emerald-600):not(.bg-emerald-500),
+.admin-light-theme .fixed:not(aside) .text-white:not(.bg-rose-600):not(.bg-rose-500):not(.bg-slate-900):not(.bg-sky-600):not(.bg-sky-500):not(.bg-emerald-600):not(.bg-emerald-500):not(.bg-amber-600):not(.bg-amber-500):not(.bg-indigo-600):not(.bg-indigo-500),
+.admin-light-theme main .text-slate-100,
+.admin-light-theme main .text-slate-200,
+.admin-light-theme header .text-slate-200,
+.admin-light-theme .fixed:not(aside) .text-slate-100,
+.admin-light-theme .fixed:not(aside) .text-slate-200 {
+  color: #020617 !important;
+}
+
+.admin-light-theme main .text-slate-300,
+.admin-light-theme header .text-slate-300,
+.admin-light-theme .fixed:not(aside) .text-slate-300 {
+  color: #0f172a !important;
+  font-weight: 700;
+}
+
+.admin-light-theme main .text-slate-400,
+.admin-light-theme header .text-slate-400,
+.admin-light-theme .fixed:not(aside) .text-slate-400 {
+  color: #1e293b !important;
+  font-weight: 600;
+}
+
+.admin-light-theme main .text-slate-500,
+.admin-light-theme header .text-slate-500,
+.admin-light-theme .fixed:not(aside) .text-slate-500 {
+  color: #334155 !important;
+  font-weight: 600;
+}
+
+/* Vurgu Renkleri: Beyaz Zemin Üzerinde WCAG AAA Uyumlu Koyu Tonlar */
+.admin-light-theme main .text-sky-400,
+.admin-light-theme main .text-sky-300,
+.admin-light-theme header .text-sky-400,
+.admin-light-theme .fixed:not(aside) .text-sky-400,
+.admin-light-theme .fixed:not(aside) .text-sky-300 {
+  color: #0369a1 !important;
+  font-weight: 800;
+}
+
+.admin-light-theme main .text-emerald-400,
+.admin-light-theme main .text-emerald-300,
+.admin-light-theme header .text-emerald-400,
+.admin-light-theme .fixed:not(aside) .text-emerald-400,
+.admin-light-theme .fixed:not(aside) .text-emerald-300 {
+  color: #047857 !important;
+  font-weight: 800;
+}
+
+.admin-light-theme main .text-amber-400,
+.admin-light-theme main .text-amber-300,
+.admin-light-theme header .text-amber-400,
+.admin-light-theme .fixed:not(aside) .text-amber-400,
+.admin-light-theme .fixed:not(aside) .text-amber-300 {
+  color: #b45309 !important;
+  font-weight: 800;
+}
+
+.admin-light-theme main .text-rose-400,
+.admin-light-theme main .text-rose-300,
+.admin-light-theme main .text-rose-500,
+.admin-light-theme header .text-rose-400,
+.admin-light-theme .fixed:not(aside) .text-rose-400,
+.admin-light-theme .fixed:not(aside) .text-rose-300 {
+  color: #be123c !important;
+  font-weight: 800;
+}
+
+.admin-light-theme main .text-purple-400,
+.admin-light-theme main .text-purple-300,
+.admin-light-theme .fixed:not(aside) .text-purple-400 {
+  color: #6d28d9 !important;
+  font-weight: 800;
+}
+
+.admin-light-theme main .text-indigo-400,
+.admin-light-theme main .text-indigo-300,
+.admin-light-theme .fixed:not(aside) .text-indigo-400 {
+  color: #3730a3 !important;
+  font-weight: 800;
+}
+
+.admin-light-theme main .text-cyan-400,
+.admin-light-theme .fixed:not(aside) .text-cyan-400 {
+  color: #0e7490 !important;
+  font-weight: 800;
+}
+
+.admin-light-theme main .text-orange-400,
+.admin-light-theme .fixed:not(aside) .text-orange-400 {
+  color: #c2410c !important;
+  font-weight: 800;
+}
+
+/* Birincil Dolu Butonlar: Koyu Zemin + Net Beyaz Yazı */
+.admin-light-theme .bg-sky-600,
+.admin-light-theme .bg-sky-500,
+.admin-light-theme .bg-sky-400 {
+  background-color: #0369a1 !important;
+  color: #ffffff !important;
+  border-color: #075985 !important;
+  box-shadow: 0 4px 12px rgba(3, 105, 161, 0.3) !important;
+}
+
+.admin-light-theme .bg-sky-600 span,
+.admin-light-theme .bg-sky-600 svg,
+.admin-light-theme .bg-sky-500 span,
+.admin-light-theme .bg-sky-500 svg,
+.admin-light-theme .bg-sky-400 span,
+.admin-light-theme .bg-sky-400 svg {
+  color: #ffffff !important;
+}
+
+.admin-light-theme .bg-sky-600:hover,
+.admin-light-theme .bg-sky-500:hover,
+.admin-light-theme .bg-sky-400:hover {
+  background-color: #075985 !important;
+}
+
+.admin-light-theme .bg-emerald-600,
+.admin-light-theme .bg-emerald-500,
+.admin-light-theme .bg-emerald-400 {
+  background-color: #047857 !important;
+  color: #ffffff !important;
+  border-color: #065f46 !important;
+  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3) !important;
+}
+
+.admin-light-theme .bg-emerald-600 span,
+.admin-light-theme .bg-emerald-600 svg,
+.admin-light-theme .bg-emerald-500 span,
+.admin-light-theme .bg-emerald-500 svg {
+  color: #ffffff !important;
+}
+
+.admin-light-theme .bg-emerald-600:hover,
+.admin-light-theme .bg-emerald-500:hover {
+  background-color: #065f46 !important;
+}
+
+.admin-light-theme .bg-amber-600,
+.admin-light-theme .bg-amber-500,
+.admin-light-theme .bg-amber-400 {
+  background-color: #b45309 !important;
+  color: #ffffff !important;
+}
+
+.admin-light-theme .bg-amber-600 span,
+.admin-light-theme .bg-amber-600 svg,
+.admin-light-theme .bg-amber-500 span,
+.admin-light-theme .bg-amber-500 svg {
+  color: #ffffff !important;
+}
+
+.admin-light-theme .bg-rose-600,
+.admin-light-theme .bg-rose-500 {
+  background-color: #be123c !important;
+  color: #ffffff !important;
+}
+
+.admin-light-theme .bg-rose-600 span,
+.admin-light-theme .bg-rose-600 svg,
+.admin-light-theme .bg-rose-500 span,
+.admin-light-theme .bg-rose-500 svg {
+  color: #ffffff !important;
+}
+
+.admin-light-theme .bg-indigo-600,
+.admin-light-theme .bg-indigo-500 {
+  background-color: #4338ca !important;
+  color: #ffffff !important;
+}
+
+.admin-light-theme .bg-purple-600,
+.admin-light-theme .bg-purple-500 {
+  background-color: #6d28d9 !important;
+  color: #ffffff !important;
+}
+
+/* Rozet ve Uyarı Kutuları Kontrast Güçlendirmesi */
+.admin-light-theme main .bg-sky-500\/10,
+.admin-light-theme main .bg-sky-500\/15,
+.admin-light-theme main .bg-sky-500\/20,
+.admin-light-theme main .bg-sky-500\/30,
+.admin-light-theme .fixed:not(aside) .bg-sky-500\/15,
+.admin-light-theme .fixed:not(aside) .bg-sky-500\/20 {
+  background-color: #e0f2fe !important;
+  border-color: #0284c7 !important;
+}
+
+.admin-light-theme main .bg-emerald-500\/10,
+.admin-light-theme main .bg-emerald-500\/15,
+.admin-light-theme main .bg-emerald-500\/20 {
+  background-color: #d1fae5 !important;
+  border-color: #059669 !important;
+}
+
+.admin-light-theme main .bg-amber-500\/10,
+.admin-light-theme main .bg-amber-500\/15,
+.admin-light-theme main .bg-amber-500\/20,
+.admin-light-theme .fixed:not(aside) .bg-amber-500\/15 {
+  background-color: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+
+.admin-light-theme main .bg-rose-500\/10,
+.admin-light-theme main .bg-rose-500\/15,
+.admin-light-theme main .bg-rose-500\/20,
+.admin-light-theme main .bg-rose-500\/30,
+.admin-light-theme .fixed:not(aside) .bg-rose-500\/15 {
+  background-color: #ffe4e6 !important;
+  border-color: #e11d48 !important;
+}
+
+.admin-light-theme main .bg-purple-500\/15 {
+  background-color: #f3e8ff !important;
+  border-color: #7c3aed !important;
+}
+
+.admin-light-theme main .bg-indigo-500\/15 {
+  background-color: #e0e7ff !important;
+  border-color: #4f46e5 !important;
+}
+
+.admin-light-theme main .bg-cyan-500\/15 {
+  background-color: #cffafe !important;
+  border-color: #0891b2 !important;
+}
+
+.admin-light-theme main .bg-orange-500\/15 {
+  background-color: #ffedd5 !important;
+  border-color: #ea580c !important;
+}
+
+/* Form Girdileri (Input, Select, Textarea): Kalın Çerçeve ve Simsiyah Yazı */
+.admin-light-theme input,
+.admin-light-theme select,
+.admin-light-theme textarea {
+  background-color: #ffffff !important;
+  border: 2px solid #475569 !important;
+  color: #020617 !important;
+  font-weight: 700 !important;
+}
+
+.admin-light-theme input:focus,
+.admin-light-theme select:focus,
+.admin-light-theme textarea:focus {
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.28) !important;
+  outline: none !important;
+}
+
+.admin-light-theme input::placeholder,
+.admin-light-theme textarea::placeholder {
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+
+.admin-light-theme option {
+  background-color: #ffffff !important;
+  color: #020617 !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   ADMIN ERP + CRM YÜKSEK KONTRASTLI KOYU TEMA (.admin-dark-theme)
+   ========================================================================== */
+.admin-dark-theme {
+  background-color: #020617 !important;
+  color: #f8fafc !important;
+}
+
+.admin-dark-theme aside {
+  background-color: #0b1324 !important;
+  border-right: 1.5px solid #334155 !important;
+}
+
+.admin-dark-theme header {
+  background-color: #0b1324 !important;
+  border-bottom: 1.5px solid #334155 !important;
+}
+
+.admin-dark-theme main .bg-slate-900,
+.admin-dark-theme main .bg-slate-900\/95,
+.admin-dark-theme main .bg-slate-900\/90,
+.admin-dark-theme .fixed:not(aside) .bg-slate-900 {
+  background-color: #0f172a !important;
+  border: 1.5px solid #475569 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+.admin-dark-theme main .bg-slate-950:not(.fixed),
+.admin-dark-theme .fixed:not(aside) .bg-slate-950:not(.fixed) {
+  background-color: #020617 !important;
+  border: 1.5px solid #334155 !important;
+}
+
+.admin-dark-theme main .text-slate-400,
+.admin-dark-theme main .text-slate-500,
+.admin-dark-theme header .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+.admin-dark-theme thead tr {
+  background-color: #1e293b !important;
+  border-bottom: 2px solid #64748b !important;
+}
+
+.admin-dark-theme thead th {
+  color: #f8fafc !important;
+  font-weight: 800 !important;
+}
+
+.admin-dark-theme tbody tr:nth-child(even) {
+  background-color: rgba(30, 41, 59, 0.45) !important;
+}
+
+.admin-dark-theme tbody tr:hover {
+  background-color: rgba(14, 116, 144, 0.25) !important;
+}
+
+.admin-dark-theme input,
+.admin-dark-theme select,
+.admin-dark-theme textarea {
+  background-color: #020617 !important;
+  border: 1.5px solid #64748b !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.admin-dark-theme input:focus,
+.admin-dark-theme select:focus,
+.admin-dark-theme textarea:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
+  outline: none !important;
+}
+
+/* ==========================================================================
+   STİL ASANSÖR AÇILIŞ İNTRO ANİMASYONLARI (Reduced-Motion Uyumlu)
+   ========================================================================== */
+@keyframes stilasansorIntroCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stilasansorIntroLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stilasansorIntroBeam {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(420%) skewX(-20deg);
+  }
+}
+
+@keyframes stilasansorIntroProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.stilasansor-intro-card-in {
+  animation: stilasansorIntroCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stilasansor-intro-logo-in {
+  animation: stilasansorIntroLogoIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stilasansor-intro-beam {
+  animation: stilasansorIntroBeam 1.3s ease-in-out 0.25s forwards;
+}
+
+.stilasansor-intro-progress {
+  animation: stilasansorIntroProgress 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stilasansor-intro-card-in,
+  .stilasansor-intro-logo-in,
+  .stilasansor-intro-beam,
+  .stilasansor-intro-progress {
+    animation: none !important;
+  }
+}

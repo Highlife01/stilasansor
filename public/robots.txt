@@ -1,0 +1,77 @@
+# Robots.txt for Stil Asansör (Stil Asansör) — Adana Asansör Montaj, Bakım & Revizyon (https://www.stilasansor.com.tr/)
+# Search Engine Optimization (SEO) & Generative Engine Optimization (GEO)
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /404
+
+# AI Search Engines & Foundation Model Answer Crawlers (GEO)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# LLM Documentation & Machine-Readable Specifications
+# LLMs Summary: https://www.stilasansor.com.tr/llms.txt
+# LLMs Full Knowledge Base: https://www.stilasansor.com.tr/llms-full.txt
+# AI Policy: https://www.stilasansor.com.tr/ai.txt
+# Knowledge Graph Entity: https://www.stilasansor.com.tr/entity.jsonld
+
+Sitemap: https://www.stilasansor.com.tr/sitemap.xml
+Host: https://www.stilasansor.com.tr

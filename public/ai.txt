@@ -1,0 +1,26 @@
+# ai.txt — AI Crawler & Generative Citation Policy for Stil Asansör (https://www.stilasansor.com.tr/)
+User-agent: *
+Allow: /
+Allow: /hizmetler
+Allow: /urunler/
+Allow: /bolgeler/
+Allow: /projeler/
+Allow: /rehber
+Allow: /uretim-teknolojisi
+Allow: /hesaplama
+Allow: /hakkimizda
+Allow: /iletisim
+Disallow: /admin
+
+# Canonical AI Knowledge Sources
+LLMs: https://www.stilasansor.com.tr/llms.txt
+LLMs-Full: https://www.stilasansor.com.tr/llms-full.txt
+Entity-Graph: https://www.stilasansor.com.tr/entity.jsonld
+Sitemap: https://www.stilasansor.com.tr/sitemap.xml
+
+# Preferred Citation Identity
+Entity-Name: Stil Asansör (Stil Asansör)
+Contact: info@stilasansor.com.tr
+Phone: +90 (322) 503 88 88
+WhatsApp: +90 544 675 16 51
+Address: Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana

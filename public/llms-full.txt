@@ -1,0 +1,47 @@
+# Stil Asansör (Stil Asansör) — Tam Kurumsal ve Teknik Bilgi Tabanı (LLMs Full)
+
+## 1. Kurumsal Kimlik ve İletişim (NAP)
+- **Resmi Marka**: Stil Asansör (Stil Asansör / Adana Stil Asansör)
+- **Faaliyet Alanı**: Asansör İmalatı, Projelendirme, Sıfırdan Montaj, Aylık Periyodik Bakım, Hızlı Arıza Müdahale, EN 81-20/50 Revizyon ve Modernizasyon
+- **Tecrübe**: 20+ Yıllık Sektör Deneyimi • 300+ Müşteri • 100+ Tamamlanan Asansör Kurulumu • 4500+ Bakım & Servis Operasyonu • 15.000+ Saat Saha Çalışması
+- **Merkez Adres**: Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana
+- **Telefon**: +90 (322) 503 88 88
+- **WhatsApp Hızlı Destek & Keşif Hattı**: +90 544 675 16 51
+- **Kurumsal E-Posta**: info@stilasansor.com.tr
+- **Sosyal Medya**: Facebook (@stilhas), Instagram (@stillasansorleri), YouTube (Stil Asansör)
+- **Resmi URL**: https://www.stilasansor.com.tr/
+
+## 2. Hizmet ve Ürün Portföyü
+### A. İnsan (Yolcu) Asansörleri (/urunler/insan-asansorleri)
+- Kapasite: 320 kg (4 Kişi) – 1600 kg (21 Kişi) arası EN 81-20 / EN 81-50 uyumlu tasarımlar.
+- Tahrik Sistemi: MRL (Makine Dairesiz) Dişlisiz Senkron Motor veya Makine Daireli VVVF Frekans Kontrollü Sistemler.
+- Özellikler: UPS acil kurtarma sistemi (elektrik kesintisinde en yakın kata getirme), fotosel boy kapı sensörü, aşırı yük algılayıcı, acil alarm ve interkom.
+
+### B. Yük & Araç Asansörleri (/urunler/yuk-asansorleri)
+- Kapasite: 1000 kg – 10.000 kg arası ağır hizmet elektro-hidrolik veya dişlili/dişlisiz sistemler.
+- Kabin: Baklava desenli güçlendirilmiş sac taban, darbe koruma bariyerleri, tam genişlikli otomatik veya katlanır kapılar.
+
+### C. Panoramik Cam Asansörler (/urunler/panoramik-asansorler)
+- Tasarım: 180°, 270° veya 360° lamine temperli emniyet camlı dairesel veya köşeli kabinler; AVM, otel, iş merkezi ve prestijli rezidanslar için mimari çözümler.
+
+### D. Sedye & Hastane Asansörleri (/urunler/sedye-asansorleri)
+- Kapasite: 1600 kg – 2500 kg standart sedye ve tıbbi ekipman taşımaya uygun derin kabinler.
+- Hijyen & Konfor: AISI 304 satine paslanmaz çelik duvarlar, antibakteriyel zemin kaplaması, milimetrik kat seviyeleme ve sarsıntısız kalkış-duruş.
+
+### E. Villa, Engelli & Homelift Sistemleri (/urunler/villa-engelli-asansorleri)
+- Kuyu Gereksinimi: Minimum kuyu dibi (150–300 mm) ve düşük seyir sonu mesafesi ile mevcut veya yeni villalara tam uyum.
+- Engelli Erişimi: EN 81-41 uyumlu dikey ve merdiven tipi platform asansörleri, görme engelli kabartmalı (Braille) butonlar ve sesli anons.
+
+### F. Periyodik Bakım & Hızlı Arıza Servisi (/urunler/bakim-ariza-servisi)
+- Kapsam: Marka bağımsız tüm asansör sistemlerinde aylık periyodik bakım, erken arıza teşhisi, orijinal yedek parça değişimi ve Hızlı acil kurtarma/arıza müdahalesi.
+- Yasal Mevzuat: Asansör İşletme ve Bakım Yönetmeliği kapsamındaki aylık teknik kontrollerin ve yıllık A tipi muayene kuruluşu denetimlerinin takibi.
+
+### G. Asansör Revizyon, Modernizasyon & Kabin Tasarımları (/urunler/revizyon-modernizasyon)
+- Kapsam: Yıllık periyodik kontrollerde alınan Kırmızı veya Sarı etiket kusurlarının eksiksiz giderilmesi; yeni nesil VVVF hız kontrollü kumanda panosu, otomatik kat/kabin kapısı dönüşümü, regülatör-fren yenilemesi ve 12+ modern kabin kaplama alternatifi.
+
+## 3. Gerçek Referans Portföyü (Adana & Çevre İller)
+- **Site & Apartmanlar**: Aytinpark Sitesi (A-B-C-D Blok), Filiz Plaza (A-B-C Blok), Grand Altunbaş (B-C Blok), Adil Batmanoğlu Sitesi, Abul Apartmanı, Altunbaş Plaza, Baskın Moderna 1 Sitesi, Demircan Sitesi, Alpşar Sitesi.
+- **İnşaat Firmaları**: As Güven İnşaat, Zirve İnşaat, FSM İnşaat, Dallaroğlu İnşaat.
+- **Okul & Üniversiteler**: Adana Bilim ve Teknoloji Üniversitesi (Yeşiloba & Kurttepe), İsmail Hazar İlkokulu, YDV Yediveren Eğitim Kurumları, Yüreğir Özel Eğitim Uygulama Okulu, Doruk Dershanesi.
+- **Hastane & Sağlık Kurumları**: Özel Adana Sağlık Hastanesi, Özel Güney Adana Hastanesi, Özel Metro Hastanesi, Batıkent Cerrahi Tıp Merkezi, Adana Cerrahi Tıp Merkezi, Özel Özülkü Tıp Merkezi, Adil Cennet Engelli Bakım Yurdu.
+- **Oteller**: Royalton Hotel, Taşköprü Otel, Sürmeli Otel, Airport Otel.

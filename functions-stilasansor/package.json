@@ -1,0 +1,14 @@
+{
+  "name": "stilasansor-staff-claims-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated Cloud Function Gen2 syncing Firestore stilasansor_users/{uid} roles to Firebase Auth stilasansorRole custom claims on project benimyaverim-tr.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^3.4.5",
+    "firebase-admin": "^13.0.0"
+  }
+}

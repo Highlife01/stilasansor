@@ -1,0 +1,130 @@
+{
+  "hosting": {
+    "site": "stilasansor",
+    "public": "dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "redirects": [
+      { "source": "/kurumsal", "destination": "/hakkimizda", "type": 301 },
+      { "source": "/hizmetlerimiz", "destination": "/hizmetler", "type": 301 },
+      { "source": "/hizmetlerimiz/asansor-montaji", "destination": "/urunler/insan-asansorleri", "type": 301 },
+      { "source": "/hizmetlerimiz/asansor-bakimi", "destination": "/urunler/bakim-ariza-servisi", "type": 301 },
+      { "source": "/hizmetlerimiz/asansor-revizyonu", "destination": "/urunler/revizyon-modernizasyon", "type": 301 },
+      { "source": "/asansor-montaji", "destination": "/urunler/insan-asansorleri", "type": 301 },
+      { "source": "/asansor-bakimi", "destination": "/urunler/bakim-ariza-servisi", "type": 301 },
+      { "source": "/asansor-revizyonu", "destination": "/urunler/revizyon-modernizasyon", "type": 301 },
+      { "source": "/asansor-modernizasyon", "destination": "/urunler/revizyon-modernizasyon", "type": 301 },
+      { "source": "/insan-asansorleri", "destination": "/urunler/insan-asansorleri", "type": 301 },
+      { "source": "/yolcu-asansorleri", "destination": "/urunler/insan-asansorleri", "type": 301 },
+      { "source": "/yuk-asansorleri", "destination": "/urunler/yuk-asansorleri", "type": 301 },
+      { "source": "/panoramik-asansorler", "destination": "/urunler/panoramik-asansorler", "type": 301 },
+      { "source": "/sedye-asansorleri", "destination": "/urunler/sedye-asansorleri", "type": 301 },
+      { "source": "/hastane-asansorleri", "destination": "/urunler/sedye-asansorleri", "type": 301 },
+      { "source": "/villa-asansorleri", "destination": "/urunler/villa-engelli-asansorleri", "type": 301 },
+      { "source": "/engelli-asansorleri", "destination": "/urunler/villa-engelli-asansorleri", "type": 301 },
+      { "source": "/kabin-tasarimi", "destination": "/urunler/revizyon-modernizasyon", "type": 301 },
+      { "source": "/referanslarimiz", "destination": "/projeler", "type": 301 },
+      { "source": "/referanslarimiz/site-ve-apartman-referanslarimiz", "destination": "/projeler/site-apartman-asansor-projeleri", "type": 301 },
+      { "source": "/referanslarimiz/insaat-referanslarimiz", "destination": "/projeler/insaat-mutahhit-projeleri", "type": 301 },
+      { "source": "/referanslarimiz/okul-referanslarimiz", "destination": "/projeler/okul-universite-projeleri", "type": 301 },
+      { "source": "/referanslarimiz/hastane-referanslarimiz", "destination": "/projeler/hastane-saglik-projeleri", "type": 301 },
+      { "source": "/referanslarimiz/otel-referanslarimiz", "destination": "/projeler/otel-turizm-projeleri", "type": 301 },
+      { "source": "/referanslar", "destination": "/projeler", "type": 301 },
+      { "source": "/teklif-al", "destination": "/hesaplama", "type": 301 },
+      { "source": "/fiyat-hesaplama", "destination": "/hesaplama", "type": 301 },
+      { "source": "/asansor-fiyat-hesaplama", "destination": "/hesaplama", "type": 301 },
+      { "source": "/uretim-ve-kalite", "destination": "/uretim-teknolojisi", "type": 301 },
+      { "source": "/adana-asansor", "destination": "/bolgeler/adana-asansor-firmasi", "type": 301 },
+      { "source": "/mersin-asansor", "destination": "/bolgeler/mersin-asansor-bakim", "type": 301 },
+      { "source": "/osmaniye-asansor", "destination": "/bolgeler/osmaniye-asansor-montaj", "type": 301 },
+      { "source": "/hatay-asansor", "destination": "/bolgeler/hatay-asansor-revizyon", "type": 301 },
+      { "source": "/nigde-asansor", "destination": "/bolgeler/nigde-asansor-hizmetleri", "type": 301 },
+      { "source": "/kayseri-asansor", "destination": "/bolgeler/kayseri-asansor-sistemleri", "type": 301 },
+      { "source": "/bolgeler/adana", "destination": "/bolgeler/adana-asansor-firmasi", "type": 301 },
+      { "source": "/bolgeler/mersin", "destination": "/bolgeler/mersin-asansor-bakim", "type": 301 },
+      { "source": "/bolgeler/osmaniye", "destination": "/bolgeler/osmaniye-asansor-montaj", "type": 301 },
+      { "source": "/bolgeler/hatay", "destination": "/bolgeler/hatay-asansor-revizyon", "type": 301 },
+      { "source": "/bolgeler/gaziantep", "destination": "/bolgeler/gaziantep-asansor-servisi", "type": 301 },
+      { "source": "/bolgeler/kayseri", "destination": "/bolgeler/kayseri-asansor-sistemleri", "type": 301 },
+      { "source": "/bolgeler/nigde", "destination": "/bolgeler/nigde-asansor-hizmetleri", "type": 301 }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "X-Frame-Options", "value": "DENY" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+          { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" },
+          { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://wa.me; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://*.cloudfunctions.net https://*.run.app https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.google.com https://www.gstatic.com; frame-src 'self' https://www.google.com https://maps.google.com https://translate.google.com; upgrade-insecure-requests"
+          },
+          {
+            "key": "Link",
+            "value": "<https://www.stilasansor.com.tr/llms.txt>; rel=\"llms-txt\", <https://www.stilasansor.com.tr/llms-full.txt>; rel=\"llms-full-txt\""
+          }
+        ]
+      },
+      {
+        "source": "/admin**",
+        "headers": [
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        ]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
+        "source": "/@(llms.txt|llms-full.txt|ai.txt)",
+        "headers": [
+          { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
+        ]
+      },
+      {
+        "source": "/sitemap.xml",
+        "headers": [
+          { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/index.html",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/entity.jsonld",
+        "headers": [
+          { "key": "Content-Type", "value": "application/ld+json; charset=utf-8" },
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
+        ]
+      }
+    ],
+    "rewrites": []
+  }
+}

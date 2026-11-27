@@ -1,0 +1,87 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.stilasansor.com.tr/#website",
+      "url": "https://www.stilasansor.com.tr/",
+      "name": "Stil Asansör — Adana Asansör Montaj, Bakım & Revizyon Merkezi",
+      "alternateName": [
+        "Stil Asansör",
+        "Stil Asansör",
+        "Stil Asansör Adana"
+      ],
+      "inLanguage": ["tr", "en", "ar"],
+      "publisher": { "@id": "https://www.stilasansor.com.tr/#organization" },
+      "potentialAction": {
+        "@type": "ViewAction",
+        "name": "Online Asansör Keşif, Bakım & Revizyon Teklif Yapılandırıcı",
+        "target": "https://www.stilasansor.com.tr/hesaplama"
+      }
+    },
+    {
+      "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
+      "@id": "https://www.stilasansor.com.tr/#organization",
+      "name": "Stil Asansör — Adana Asansör Montaj, Bakım & Revizyon",
+      "alternateName": ["Stil Asansör", "Stil Asansör", "Stil Asansör"],
+      "url": "https://www.stilasansor.com.tr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.stilasansor.com.tr/assets/stilasansor-logo.png",
+        "width": 512,
+        "height": 220
+      },
+      "image": "https://www.stilasansor.com.tr/assets/stilasansor-hero.jpg",
+      "description": "Adana Çukurova merkezli Stil Asansör; 20 yılı aşkın tecrübesiyle konut, site, okul, hastane, otel ve ticari yapılar için insan, yük, panoramik, sedye ve villa asansörleri montaj, periyodik bakım, hızlı arıza müdahalesi ve revizyon hizmetleri sunmaktadır.",
+      "telephone": "+90 322 503 88 88",
+      "email": "info@stilasansor.com.tr",
+      "priceRange": "₺₺",
+      "inLanguage": ["tr", "en", "ar"],
+      "hasMap": "https://www.google.com/maps?q=37.0314633,35.3113605",
+      "sameAs": [
+        "https://www.stilasansor.com.tr/",
+        "https://www.facebook.com/stilhas",
+        "https://www.instagram.com/stillasansorleri/",
+        "https://www.youtube.com/channel/UCNdXrxx9-HmfZKTSRyH9tOA"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Mahfesığmaz Mahallesi, 79006. Sk. No:1",
+        "addressLocality": "Çukurova",
+        "addressRegion": "Adana",
+        "postalCode": "01170",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.0314633,
+        "longitude": 35.3113605
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+90-322-503-88-88",
+          "contactType": "customer service",
+          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
+          "availableLanguage": ["Turkish", "English", "Arabic"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+90-544-675-16-51",
+          "contactType": "sales",
+          "contactOption": "WhatsApp",
+          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
+          "availableLanguage": ["Turkish", "English", "Arabic"]
+        }
+      ]
+    }
+  ]
+}
