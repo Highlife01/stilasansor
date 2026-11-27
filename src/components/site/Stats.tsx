@@ -5,10 +5,10 @@ export const Stats = () => {
   const { t } = useLanguage();
 
   const stats = [
-    { value: "20+", unit: "Yıl", label: "Saha ve Mühendislik Deneyimi" },
-    { value: "300+", unit: "Yapı", label: "Apartman, Site, Hastane ve İş Merkezi" },
-    { value: "100+", unit: "Proje", label: t("statCapacity", "Sıfırdan Asansör Kurulumu ve Tescili") },
-    { value: "4500+", unit: "Kontrol", label: t("statClients", "Yasal Periyodik Bakım ve Servis Kaydı") },
+    { value: "1972", unit: "Silivri → Adana", label: "Yarım Asrı Aşan Köklü Marka Geçmişi" },
+    { value: "50+", unit: "Yıl", label: "İmalat, Montaj, Bakım ve Modernizasyon Tecrübesi" },
+    { value: "300+", unit: "Yapı", label: t("statCapacity", "Apartman, Site, Otel, Hastane ve AVM Projesi") },
+    { value: "4500+", unit: "Kontrol", label: t("statClients", "Adana ve Çevre İllerde Düzenli Bakım & Servis") },
   ];
 
   const standards = [

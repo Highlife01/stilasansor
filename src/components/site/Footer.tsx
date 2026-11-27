@@ -33,7 +33,7 @@ export const Footer = () => {
               <Logo size="lg" showSubtitle={false} theme="dark" />
             </Link>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-              Stil Asansör olarak 20 yılı aşkın mühendislik deneyimimizle insan, yük, panoramik, sedye ve villa asansörleri montajı ile Hızlı periyodik bakım ve yeşil etiket revizyon hizmetleri sunuyoruz.
+              Kökleri 1972 yılına ve İstanbul Silivri’ye uzanan STİLL Asansörleri® olarak Adana merkezimizden montaj, imalat, periyodik bakım ve modernizasyon çözümleri sunuyoruz. Kaliteyi Zirveye Taşıyoruz.
             </p>
             <div className="inline-flex items-center gap-2 text-[11px] text-sky-300 font-semibold bg-sky-950/70 px-3 py-2 rounded-xl border border-sky-800/80">
               <ShieldCheck className="h-4 w-4 shrink-0 text-sky-400" />
@@ -263,7 +263,7 @@ export const Footer = () => {
         {/* Bottom Legal & Admin Link Bar */}
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
-            © {new Date().getFullYear()} Stil Asansör.{" "}
+            © {new Date().getFullYear()} STİLL ASANSÖRLERİ® — Tecrübemiz geçmişten, gücümüz teknolojiden, önceliğimiz güvenliğinizden gelir.{" "}
             {t("footerRights", "Tüm hakları saklıdır.")}
           </p>
           <div className="flex flex-wrap items-center gap-4">

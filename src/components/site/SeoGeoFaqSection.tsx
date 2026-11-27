@@ -90,8 +90,9 @@ export const SeoGeoFaqSection = () => {
                 <span>Kurumsal &amp; Teknik Özet</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                <strong>Stil Asansör</strong>, Çukurova / Adana&apos;daki{" "}
-                <strong>Mahfesığmaz Mah. 79006. Sk. No:1</strong> merkezinden Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerine yeni montaj, TSE HYB periyodik bakım ve TS EN 81-80 yeşil etiket revizyonu hizmeti sunar.
+                Kökleri <strong>1972 yılına ve İstanbul Silivri&apos;ye</strong> uzanan{" "}
+                <strong>STİLL Asansörleri®</strong>, Çukurova / Adana&apos;daki{" "}
+                <strong>Mahfesığmaz Mah. 79006. Sk. No:1</strong> merkezinden yarım asrı aşan tecrübesiyle Adana (Seyhan, Çukurova, Sarıçam, Yüreğir, Ceyhan, Adana OSB), Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerine imalat, montaj, TSE HYB periyodik bakım ve TS EN 81-80 yeşil etiket modernizasyonu sunar.
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-slate-200">

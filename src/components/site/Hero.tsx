@@ -218,8 +218,8 @@ export const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-7 space-y-6 min-w-0">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-semibold tracking-wide">
-              <span>{t("heroBadge", "STİL ASANSÖR • Çukurova / Adana Mühendislik Merkezi")}</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-400/35 text-amber-200 text-xs font-semibold tracking-wide">
+              <span>{t("heroBadge", "STİLL ASANSÖRLERİ® • 1972’den Günümüze Adana Merkezli")}</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.1] tracking-tight text-white break-words">
@@ -231,7 +231,7 @@ export const Hero = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-              Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri&apos;de 20 yılı aşkın tecrübemizle insan, yük, panoramik, hastane ve villa asansörlerinin montajını, TS EN 81-80 modernizasyonunu ve aylık periyodik bakımını tek elden yürütüyoruz.
+              Geçmişten gelen tecrübe, geleceğe yükselen teknoloji. 1972’de İstanbul Silivri’de başlayan yarım asrı aşan marka geçmişimizle; Adana merkez, Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB ve çevre illerde imalat, montaj, bakım ve modernizasyon hizmeti sunuyoruz.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-1">

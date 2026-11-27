@@ -22,9 +22,12 @@
     {
       "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
       "@id": "https://www.stilasansor.com.tr/#organization",
-      "name": "Stil Asansör",
-      "legalName": "Stil Asansör Mühendislik ve Bakım Hizmetleri",
-      "alternateName": ["STİL ASANSÖR", "Stil Asansör Adana"],
+      "name": "STİLL ASANSÖRLERİ®",
+      "legalName": "STİLL Asansörleri Mühendislik ve Bakım Hizmetleri",
+      "alternateName": ["STİLL Asansörleri", "Stil Asansör", "Stil Asansör Adana"],
+      "foundingDate": "1972",
+      "foundingLocation": { "@type": "Place", "name": "Silivri, İstanbul, Türkiye" },
+      "slogan": "Geçmişten Gelen Tecrübe, Geleceğe Yükselen Teknoloji — Kaliteyi Zirveye Taşıyoruz",
       "url": "https://www.stilasansor.com.tr/",
       "logo": {
         "@type": "ImageObject",
@@ -33,7 +36,7 @@
         "height": 220
       },
       "image": "https://www.stilasansor.com.tr/assets/stilasansor-hero.jpg",
-      "description": "Adana Çukurova merkezli Stil Asansör; Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerinde insan, yük, panoramik, sedye ve villa asansörleri montajı, aylık TSE HYB periyodik bakım ve TS EN 81-80 yeşil etiket modernizasyonu hizmeti sunar.",
+      "description": "Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®, Adana merkezli olarak Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB, Mersin, Osmaniye, Hatay, Niğde ve Kayseri ile Türkiye genelinde montaj, imalat, aylık TSE HYB periyodik bakım ve TS EN 81-80 modernizasyon hizmeti sunar.",
       "telephone": "+90 322 224 16 16",
       "email": "info@stilasansor.com.tr",
       "priceRange": "₺₺",

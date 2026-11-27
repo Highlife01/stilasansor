@@ -46,8 +46,12 @@ function buildPrerenderProductSchema(params) {
 const ORGANIZATION_BASE_SCHEMA = {
   "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
   "@id": `${BASE_URL}/#organization`,
-  name: "Stil Asansör — Adana Asansör Kurulum, Bakım & Revizyon",
-  legalName: "Stil Asansör Mühendislik ve Bakım Hizmetleri",
+  name: "STİLL ASANSÖRLERİ®",
+  legalName: "STİLL Asansörleri Mühendislik ve Bakım Hizmetleri",
+  alternateName: ["STİLL Asansörleri", "Stil Asansör", "Adana Stil Asansör"],
+  foundingDate: "1972",
+  foundingLocation: { "@type": "Place", name: "Silivri, İstanbul, Türkiye" },
+  slogan: "Geçmişten Gelen Tecrübe, Geleceğe Yükselen Teknoloji — Kaliteyi Zirveye Taşıyoruz",
   url: `${BASE_URL}/`,
   logo: {
     "@type": "ImageObject",
@@ -122,7 +126,7 @@ const ROUTES = [
     breadcrumbs: [],
     h1: "Adana ve Çevre İllerde Profesyonel Asansör Çözümleri",
     summary:
-      "Adana Çukurova (Mahfesığmaz Mah. 79006. Sk. No:1) merkezimizden Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerine yeni montaj, TSE HYB aylık bakım ve TS EN 81-80 yeşil etiket revizyonu hizmeti sunuyoruz.",
+      "Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®; Adana merkezli olarak Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB ve çevre illerde imalat, montaj, aylık TSE HYB bakım ve TS EN 81-80 modernizasyon hizmeti sunar.",
     specsTitle: "Mühendislik ve Servis Özeti",
     specs: [
       { label: "Merkez Adres", val: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana" },

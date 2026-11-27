@@ -147,10 +147,10 @@ export function SiteIntro() {
 
         <div className="mt-6 flex flex-col items-center gap-1.5 text-center relative z-10">
           <p className="font-display text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-amber-700">
-            TS EN 81-20 • AYLIK BAKIM • YEŞİL ETİKET REVİZYON
+            1972&apos;DEN GÜNÜMÜZE • STİLL ASANSÖRLERİ®
           </p>
-          <p className="text-xs sm:text-sm font-medium text-slate-600">
-            Adana ve Çevre İllerde Güvenilir Asansör Mühendisliği
+          <p className="text-xs sm:text-sm font-semibold text-slate-700">
+            Geçmişten Gelen Tecrübe, Geleceğe Yükselen Teknoloji — Kaliteyi Zirveye Taşıyoruz
           </p>
         </div>
 

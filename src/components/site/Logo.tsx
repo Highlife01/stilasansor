@@ -75,14 +75,14 @@ export const Logo: React.FC<LogoProps> = ({
               isDarkBg ? "text-white" : "text-slate-900"
             }`}
           >
-            STİL ASANSÖR
+            STİLL ASANSÖRLERİ®
           </span>
           <span
             className={`mt-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] leading-none ${
               isDarkBg ? "text-amber-400" : "text-amber-700"
             }`}
           >
-            Adana • Mühendislik &amp; Servis
+            1972’den Günümüze • Kaliteyi Zirveye Taşıyoruz
           </span>
         </div>
       )}

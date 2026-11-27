@@ -576,8 +576,11 @@ export const SEO = ({
         "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
         "@id": `${BASE_URL}/#organization`,
         name: COMPANY_NAME,
-        alternateName: ["Stil Asansör", "STİL ASANSÖR", "Stil Asansör Adana"],
-        legalName: "Stil Asansör Mühendislik ve Bakım Hizmetleri",
+        alternateName: ["STİLL ASANSÖRLERİ", "STİLL Asansörleri®", "Stil Asansör Adana"],
+        legalName: "STİLL Asansörleri® — Stil Asansör Mühendislik ve Bakım Hizmetleri",
+        foundingDate: "1972",
+        foundingLocation: { "@type": "Place", name: "Silivri, İstanbul, Türkiye" },
+        slogan: "Geçmişten Gelen Tecrübe, Geleceğe Yükselen Teknoloji — Kaliteyi Zirveye Taşıyoruz",
         url: `${BASE_URL}/`,
         logo: {
           "@type": "ImageObject",
