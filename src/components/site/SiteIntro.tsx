@@ -3,8 +3,8 @@ import { useLocation } from "react-router-dom";
 import introLogo from "@/assets/still-logo-light.png";
 
 const INTRO_SESSION_KEY = "stilasansor_intro_seen";
-const REVEAL_DELAY_MS = 5400;
-const UNMOUNT_DELAY_MS = 6000;
+const REVEAL_DELAY_MS = 1200;
+const UNMOUNT_DELAY_MS = 1650;
 
 function readInitialIntroVisibility(pathname: string, search: string): boolean {
   if (typeof window === "undefined") return false;

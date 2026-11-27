@@ -6,12 +6,9 @@ import {
   Home,
   Wrench,
   ArrowUpRight,
-  MessageCircle,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
-import { trackConversion } from "@/lib/conversionTracker";
 
 import imgPassenger from "@/assets/elev-passenger-luxury.jpg";
 import imgPanoramic from "@/assets/elev-panoramic-glass.jpg";
@@ -71,46 +68,13 @@ const services = [
   },
 ];
 
-const capacityGuideRows = [
-  {
-    type: "Villa & Butik Apartman",
-    capacity: "320 – 480 kg (4–6 Kişi)",
-    shaft: "145×150 – 160×165 cm",
-    speed: "0.63 – 1.0 m/sn",
-  },
-  {
-    type: "Standart Konut & Site",
-    capacity: "630 – 800 kg (8–10 Kişi)",
-    shaft: "175×185 – 190×210 cm",
-    speed: "1.0 – 1.6 m/sn",
-  },
-  {
-    type: "Plaza, Okul & Yoğun Bina",
-    capacity: "1000 – 1600 kg (13–21 Kişi)",
-    shaft: "210×220 – 240×270 cm",
-    speed: "1.6 – 2.0 m/sn",
-  },
-  {
-    type: "Hastane & Sedye Asansörü",
-    capacity: "1600 – 2500 kg (Sedye)",
-    shaft: "255×295 cm ve üzeri",
-    speed: "1.0 – 1.6 m/sn (UPS Destekli)",
-  },
-  {
-    type: "Sanayi Yük & Araç Platformu",
-    capacity: "2000 – 10.000 kg",
-    shaft: "Projeye Özel Ölçü",
-    speed: "0.25 – 0.63 m/sn Hidrolik/Halatlı",
-  },
-];
-
 export const Services = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="hizmetler" className="relative py-20 bg-slate-50">
+    <section id="hizmetler" className="relative py-14 sm:py-16 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div className="max-w-2xl space-y-2.5">
             <span className="text-xs uppercase tracking-wider text-sky-700 font-bold">
               {t("servicesBadge", "Hizmetlerimiz ve Sistemlerimiz")}
@@ -173,60 +137,6 @@ export const Services = () => {
               </Link>
             );
           })}
-        </div>
-
-        <div className="mt-12 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
-            <div>
-              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
-                Yapı Tipine Göre Standart Kapasite ve Kuyu Rehberi
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                TS EN 81-20 ve imar yönetmeliğine göre projelerde sık tercih edilen kuyu ve kapasite aralıkları:
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2.5 shrink-0">
-              <a
-                href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20kuyu%20%C3%B6l%C3%A7%C3%BClerimize%20g%C3%B6re%20asans%C3%B6r%20teklifi%20almak%20istiyorum."
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackConversion("whatsapp_click", "Services Kapasite Listesi WhatsApp")}
-              >
-                <Button className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5">
-                  <MessageCircle className="mr-1.5 h-4 w-4" />
-                  WhatsApp: 0544 675 16 51
-                </Button>
-              </a>
-              <Link to="/hesaplama">
-                <Button variant="outline" className="rounded-full border-slate-300 text-slate-800 text-xs font-bold px-5">
-                  Detaylı Teklif Hesapla →
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
-                  <th className="py-3 pr-4 font-bold">Yapı / Kullanım Tipi</th>
-                  <th className="py-3 px-4 font-bold">Kapasite</th>
-                  <th className="py-3 px-4 font-bold">Önerilen Kuyu Ölçüsü</th>
-                  <th className="py-3 pl-4 font-bold">Nominal Hız &amp; Sistem</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
-                {capacityGuideRows.map((row) => (
-                  <tr key={row.type} className="hover:bg-slate-50/80">
-                    <td className="py-3 pr-4 font-semibold text-slate-900">{row.type}</td>
-                    <td className="py-3 px-4">{row.capacity}</td>
-                    <td className="py-3 px-4">{row.shaft}</td>
-                    <td className="py-3 pl-4 text-slate-600">{row.speed}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </div>
       </div>
     </section>

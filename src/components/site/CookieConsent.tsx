@@ -70,7 +70,7 @@ export const CookieConsent: React.FC = () => {
     if (current === null) {
       const timer = setTimeout(() => {
         setIsVisible(true);
-      }, 700);
+      }, 1800);
       return () => {
         clearTimeout(timer);
         unsubscribe();
@@ -102,9 +102,9 @@ export const CookieConsent: React.FC = () => {
     <aside
       aria-label="Cookie Consent Banner"
       dir={isRTL ? "rtl" : "ltr"}
-      className="fixed bottom-4 left-4 right-4 sm:left-5 sm:right-auto sm:max-w-lg z-50 animate-in fade-in slide-in-from-bottom-6 duration-300 pointer-events-auto"
+      className="fixed bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-md z-50 animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto"
     >
-      <div className="bg-slate-900/95 backdrop-blur-xl text-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-700/60 ring-1 ring-white/10 flex flex-col gap-4">
+      <div className="bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl p-4 shadow-2xl border border-slate-700/70 flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-2xl bg-sky-500/20 text-sky-400 border border-sky-500/30 grid place-items-center shrink-0">

@@ -120,12 +120,12 @@ export const projectsData = [
 ];
 
 export const Projects = () => {
-  const featured = projectsData.slice(0, 3);
+  const featured = [projectsData[0], projectsData[3], projectsData[4]];
 
   return (
-    <section id="projeler" className="relative py-20 bg-slate-50">
+    <section id="projeler" className="relative py-14 sm:py-16 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 overflow-hidden">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div className="space-y-2.5 max-w-2xl">
             <span className="text-xs uppercase tracking-wider text-sky-700 font-bold">
               Referanslarımız
@@ -175,7 +175,7 @@ export const Projects = () => {
                     <MapPin className="h-3.5 w-3.5 text-sky-600" />
                     <span>{p.location}</span>
                   </div>
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-sky-700 transition-colors">
+                  <h3 className="font-serif text-lg font-bold text-slate-900 mb-2 group-hover:text-sky-700 transition-colors line-clamp-2">
                     {p.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">

@@ -26,9 +26,9 @@ const steps = [
 
 export const QualityProcessFlow = () => {
   return (
-    <section className="py-20 bg-white border-y border-slate-200">
+    <section className="py-12 sm:py-14 bg-white border-y border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div className="max-w-2xl space-y-2.5">
             <span className="text-xs uppercase tracking-wider text-sky-700 font-bold">
               Nasıl Çalışıyoruz?

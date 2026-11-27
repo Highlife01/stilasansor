@@ -8,7 +8,6 @@ import {
   MapPin,
   ShieldCheck,
   MessageCircle,
-  Instagram,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
@@ -51,26 +50,26 @@ export const Navbar = () => {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/98 backdrop-blur-xl shadow-md border-b border-slate-200"
-          : "bg-white/95 backdrop-blur-lg shadow-sm border-b border-slate-200/90"
+          ? "bg-white shadow-md border-b border-slate-200"
+          : "bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200"
       }`}
     >
-      {/* Slim Top Corporate Bar */}
+      {/* Slim Single-Line Top Corporate Bar */}
       <div className="hidden lg:block border-b border-slate-800 bg-[#040f26] text-white">
-        <div className="max-w-7xl mx-auto px-6 py-1.5 flex items-center justify-between text-xs text-slate-200">
-          <div className="flex items-center gap-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between gap-4 text-xs text-slate-200 whitespace-nowrap">
+          <div className="flex items-center gap-3 min-w-0">
             <span className="flex items-center gap-1.5 font-medium">
-              <ShieldCheck className="h-3.5 w-3.5 text-sky-400" />
+              <ShieldCheck className="h-3.5 w-3.5 text-sky-400 shrink-0" />
               TS EN 81-20 &amp; CE Belgeli • TSE HYB Yetkili Bakım
             </span>
             <span className="text-slate-700">|</span>
             <span className="flex items-center gap-1.5 text-slate-300">
-              <MapPin className="h-3.5 w-3.5 text-sky-400" />
-              Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana
+              <MapPin className="h-3.5 w-3.5 text-sky-400 shrink-0" />
+              Çukurova / Adana
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 shrink-0">
             <a
               href="tel:+903222241616"
               onClick={() => trackConversion("phone_click", "Navbar Top Bar Phone")}
@@ -90,33 +89,22 @@ export const Navbar = () => {
               <MessageCircle className="h-3.5 w-3.5" />
               <span>WhatsApp: 0544 675 16 51</span>
             </a>
-            <span className="text-slate-700">|</span>
-            <a
-              href="https://www.instagram.com/stillasansorleri/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram: @stillasansorleri"
-              className="flex items-center gap-1.5 font-semibold text-pink-300 hover:text-pink-200 transition-colors"
-            >
-              <Instagram className="h-3.5 w-3.5" />
-              <span>@stillasansorleri</span>
-            </a>
           </div>
         </div>
       </div>
 
       {/* Main Navigation Row */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* Official Brand Logo */}
         <Link to="/" className="flex items-center group shrink-0">
-          <Logo size="md" showSubtitle={true} theme="light" />
+          <Logo size="sm" showSubtitle={false} theme="light" />
         </Link>
 
         {/* Streamlined Core Desktop Navigation */}
-        <nav aria-label="Ana Menü" className="hidden lg:flex items-center gap-7 xl:gap-8">
+        <nav aria-label="Ana Menü" className="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap">
           <Link
             to="/"
-            className={`text-sm font-semibold transition-colors ${
+            className={`text-sm font-semibold transition-colors whitespace-nowrap ${
               location.pathname === "/" ? "text-sky-600" : "text-slate-700 hover:text-sky-600"
             }`}
           >
@@ -131,7 +119,7 @@ export const Navbar = () => {
           >
             <Link
               to="/hizmetler"
-              className={`flex items-center gap-1 text-sm font-semibold transition-colors py-2 ${
+              className={`flex items-center gap-1 text-sm font-semibold transition-colors py-2 whitespace-nowrap ${
                 location.pathname.startsWith("/urunler") || location.pathname === "/hizmetler"
                   ? "text-sky-600"
                   : "text-slate-700 hover:text-sky-600"
@@ -146,13 +134,13 @@ export const Navbar = () => {
             </Link>
 
             {dropdownOpen && (
-              <div className="absolute top-full left-0 w-[360px] pt-2 z-50">
+              <div className="absolute top-full left-0 w-[340px] pt-2 z-50">
                 <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-2xl space-y-1">
                   {productLinks.map((item) => (
                     <Link
                       key={item.href}
                       to={item.href}
-                      className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:text-sky-700 hover:bg-sky-50 transition-colors"
+                      className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-sky-700 hover:bg-sky-50 transition-colors"
                     >
                       <span>{item.label}</span>
                       <span className="shrink-0 font-display text-[10px] font-bold tracking-wide px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200">
@@ -175,7 +163,7 @@ export const Navbar = () => {
 
           <Link
             to="/projeler"
-            className={`text-sm font-semibold transition-colors ${
+            className={`text-sm font-semibold transition-colors whitespace-nowrap ${
               location.pathname.startsWith("/projeler")
                 ? "text-sky-600"
                 : "text-slate-700 hover:text-sky-600"
@@ -186,7 +174,7 @@ export const Navbar = () => {
 
           <Link
             to="/hakkimizda"
-            className={`text-sm font-semibold transition-colors ${
+            className={`text-sm font-semibold transition-colors whitespace-nowrap ${
               location.pathname === "/hakkimizda"
                 ? "text-sky-600"
                 : "text-slate-700 hover:text-sky-600"
@@ -197,7 +185,7 @@ export const Navbar = () => {
 
           <Link
             to="/iletisim"
-            className={`text-sm font-semibold transition-colors ${
+            className={`text-sm font-semibold transition-colors whitespace-nowrap ${
               location.pathname === "/iletisim"
                 ? "text-sky-600"
                 : "text-slate-700 hover:text-sky-600"
@@ -208,21 +196,21 @@ export const Navbar = () => {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <LanguageSelector />
 
-          <Link to="/hesaplama">
+          <Link to="/hesaplama" className="shrink-0">
             <Button
               variant="outline"
-              className="rounded-full border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-4 text-xs h-9"
+              className="rounded-full border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-3.5 text-xs h-9 whitespace-nowrap"
             >
               <Calculator className="h-3.5 w-3.5 mr-1.5 text-sky-600" />
-              Teklif Hesapla
+              Hesapla
             </Button>
           </Link>
 
-          <Link to="/iletisim">
-            <Button className="rounded-full bg-sky-600 hover:bg-sky-700 text-white font-semibold px-5 text-xs h-9 shadow-md">
+          <Link to="/iletisim" className="shrink-0">
+            <Button className="rounded-full bg-sky-600 hover:bg-sky-700 text-white font-semibold px-4 text-xs h-9 shadow-sm whitespace-nowrap">
               {t("navQuoteBtn", "Teklif Al")}
             </Button>
           </Link>

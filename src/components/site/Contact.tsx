@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock, Send, MessageCircle, Instagram } from "lucide-react";
+import { Phone, Mail, MapPin, Send, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { submitPublicLead } from "@/lib/adminStorage";
@@ -114,39 +114,33 @@ export const Contact = () => {
   };
 
   return (
-    <section id="iletisim" className="relative py-24 overflow-hidden bg-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 overflow-hidden">
-        <div className="grid lg:grid-cols-5 gap-10">
+    <section id="iletisim" className="relative py-14 sm:py-16 overflow-x-hidden bg-slate-50 border-t border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid lg:grid-cols-5 gap-8 items-start">
           {/* Left info */}
-          <div className="lg:col-span-2 space-y-6">
-            <span className="inline-block font-display text-xs uppercase tracking-[0.14em] text-sky-700 font-bold bg-sky-100/80 px-3.5 py-1.5 rounded-full border border-sky-200">
-              İletişim &amp; Ücretsiz Kuyu Keşfi
+          <div className="lg:col-span-2 space-y-5 min-w-0">
+            <span className="inline-block font-display text-xs uppercase tracking-[0.14em] text-sky-700 font-bold bg-sky-100/80 px-3 py-1 rounded-full border border-sky-200">
+              İletişim &amp; Ücretsiz Keşif
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] text-slate-900 break-words">
+            <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.025em] text-slate-900 break-words">
               Asansör Projeniz İçin <span className="text-gradient">Teklif Alın</span>
             </h2>
-            <p className="text-slate-600 leading-relaxed text-sm sm:text-base font-normal">
-              Yeni bina asansör projelendirmesi, aylık periyodik bakım sözleşmesi, hızlı arıza servisi ve yeşil etiket revizyon işlemleri için Stil Asansör mühendisliğine hemen ulaşın.
+            <p className="text-slate-600 leading-relaxed text-sm font-normal">
+              Yeni bina montajı, aylık bakım veya yeşil etiket revizyonu için doğrudan ekibimize ulaşabilirsiniz.
             </p>
 
-            <div className="space-y-3.5 pt-2">
+            <div className="space-y-3 pt-1">
               {[
                 {
                   icon: Phone,
-                  label: "Merkez Sabit Hat",
+                  label: "Merkez & Teknik Hat",
                   value: "+90 (322) 224 16 16",
                   href: "tel:+903222241616",
                 },
                 {
-                  icon: Phone,
-                  label: "Cep Telefonu (Direkt Arama)",
-                  value: "0544 675 16 51",
-                  href: "tel:+905446751651",
-                },
-                {
                   icon: MessageCircle,
                   label: "WhatsApp Teklif & Servis",
-                  value: "0544 675 16 51 (Tıkla & Yaz)",
+                  value: "0544 675 16 51",
                   href: "https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20ke%C5%9Fif%20ve%20bak%C4%B1m%20fiyat%20teklifi%20almak%20istiyorum.",
                 },
                 {
@@ -157,20 +151,9 @@ export const Contact = () => {
                 },
                 {
                   icon: MapPin,
-                  label: "Merkez Ofis & Mühendislik Adresi",
-                  value: "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana",
+                  label: "Merkez Ofis (Pzt–Cmt 08:30–18:30)",
+                  value: "Yurt Mah. 71389. Sk. No: 7/D, Çukurova / Adana",
                   href: "https://www.google.com/maps?q=37.0422,35.2890",
-                },
-                {
-                  icon: Instagram,
-                  label: "Instagram",
-                  value: "@stillasansorleri (Projeler & Saha Paylaşımları)",
-                  href: "https://www.instagram.com/stillasansorleri/",
-                },
-                {
-                  icon: Clock,
-                  label: "Çalışma & Acil Müdahale Saatleri",
-                  value: "Hafta içi & Cumartesi: 08:30 – 18:30",
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -185,14 +168,14 @@ export const Contact = () => {
                           rel: "noopener noreferrer",
                         }
                       : {})}
-                    className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200 hover:border-sky-400 transition-colors shadow-sm"
+                    className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-sky-400 transition-colors shadow-sm"
                   >
-                    <div className="h-11 w-11 rounded-xl bg-sky-50 border border-sky-200 grid place-items-center text-sky-600 shrink-0">
-                      <Icon className="h-5 w-5" />
+                    <div className="h-10 w-10 rounded-xl bg-sky-50 border border-sky-200 grid place-items-center text-sky-600 shrink-0">
+                      <Icon className="h-4 w-4" />
                     </div>
-                    <div>
-                      <div className="text-xs text-slate-500 font-medium">{item.label}</div>
-                      <div className="font-bold text-slate-900 text-sm sm:text-base mt-0.5">
+                    <div className="min-w-0">
+                      <div className="text-[11px] text-slate-500 font-medium">{item.label}</div>
+                      <div className="font-bold text-slate-900 text-sm mt-0.5 break-words">
                         {item.value}
                       </div>
                     </div>
@@ -205,7 +188,7 @@ export const Contact = () => {
           {/* Right form */}
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-3 bg-white rounded-3xl p-8 sm:p-10 space-y-6 border border-slate-200 shadow-xl"
+            className="lg:col-span-3 min-w-0 bg-white rounded-3xl p-5 sm:p-8 space-y-4 border border-slate-200 shadow-lg"
           >
             <div className="sr-only" aria-hidden="true">
               <label htmlFor="contact-website-trap">Web Sitesi</label>

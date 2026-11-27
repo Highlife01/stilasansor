@@ -23,7 +23,7 @@ export const Footer = () => {
   const [legalModal, setLegalModal] = useState<"kvkk" | "cookies" | "terms" | null>(null);
 
   return (
-    <footer className="border-t border-slate-800 bg-[#040f26] text-slate-200 pt-12 pb-10 relative">
+    <footer className="border-t border-slate-800 bg-[#040f26] text-slate-200 pt-10 pb-20 sm:pb-12 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 overflow-hidden">
         {/* Main 5-Column Footer Navigation Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 pb-12 border-b border-slate-800/90">
@@ -261,7 +261,7 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Legal & Admin Link Bar */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-400 sm:pr-32">
           <p>
             © {new Date().getFullYear()} STİLL ASANSÖRLERİ® — Tecrübemiz geçmişten, gücümüz teknolojiden, önceliğimiz güvenliğinizden gelir.{" "}
             {t("footerRights", "Tüm hakları saklıdır.")}

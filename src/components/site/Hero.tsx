@@ -1,45 +1,44 @@
 import { useState, useEffect } from "react";
-import { ArrowRight, Calculator, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, Calculator, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
-import { trackConversion } from "@/lib/conversionTracker";
 
-import slidePassenger from "@/assets/elev-passenger-luxury.jpg";
 import slidePanoramic from "@/assets/elev-panoramic-glass.jpg";
-import slideHospital from "@/assets/elev-hospital-stretcher.jpg";
+import slidePassenger from "@/assets/elev-passenger-luxury.jpg";
 import slideMaintenance from "@/assets/elev-maintenance-tech.jpg";
+import slideHospital from "@/assets/elev-hospital-stretcher.jpg";
 import slideFreight from "@/assets/elev-freight-industrial.jpg";
 
 const heroSlides = [
   {
+    image: slidePanoramic,
+    badge: "Panoramik Lamine Cam Sistemler",
+    caption: "AVM, otel ve plazalar için 180° / 360° seyir açılı mimari cam kabinler.",
+    metric: "EN 81-20 • Mimari Cam",
+  },
+  {
     image: slidePassenger,
-    badge: "TS EN 81-20 & CE Uyumlu Montaj",
-    caption: "MRL Dişlisiz Yolcu Asansörlerinde Sessiz VVVF Sürüş Konforu ve Paslanmaz Kabin Tasarımları",
+    badge: "MRL Dişlisiz Yolcu Asansörleri",
+    caption: "Konut ve iş merkezleri için sessiz VVVF sürüş konforu ve paslanmaz kabinler.",
     metric: "4–21 Kişi • 320–1600 kg",
   },
   {
-    image: slidePanoramic,
-    badge: "Panoramik Lamine Cam Asansör Sistemleri",
-    caption: "AVM, Otel ve İş Merkezleri İçin 180° / 360° Görüş Açılı Mimari Cam Kabinler",
-    metric: "180° / 360° Lamine Cam",
-  },
-  {
     image: slideMaintenance,
-    badge: "4500+ Bakım & Hızlı Teknik Müdahale",
-    caption: "Adana ve Çukurova Genelinde TSE HYB Belgeli Periyodik Bakım ve Hızlı Kurtarma Ekipleri",
-    metric: "TSE HYB Yetkili Servis",
+    badge: "Aylık Bakım & Yeşil Etiket",
+    caption: "Adana ve çevresinde TSE HYB belgeli periyodik bakım ve hızlı teknik servis.",
+    metric: "4500+ Yıllık Bakım Kontrolü",
   },
   {
     image: slideHospital,
-    badge: "Hastane & Sedye Asansörleri • AISI 304 İnox",
-    caption: "Sağlık Kuruluşlarına Özel Milimetrik Kat Hizalama, Antibakteriyel Kabin ve UPS Güç Desteği",
-    metric: "1600–2500 kg • UPS Tahliye",
+    badge: "Hastane & Sedye Asansörleri",
+    caption: "AISI 304 antibakteriyel kabin, hassas kat hizalama ve UPS kurtarma desteği.",
+    metric: "1600–2500 kg • UPS Destekli",
   },
   {
     image: slideFreight,
     badge: "Yük, Araç & Sanayi Asansörleri",
-    caption: "Fabrika, Depo ve Otopark Projeleri İçin Yüksek Taşıma Kapasiteli Ağır Hizmet Sistemleri",
+    caption: "Fabrika, depo ve otoparklara özel yüksek kapasiteli ağır hizmet sistemleri.",
     metric: "1000–10.000 kg Kapasite",
   },
 ];
@@ -66,13 +65,13 @@ export const Hero = () => {
   const activeSlide = heroSlides[currentSlide];
 
   return (
-    <section className="relative min-h-[78vh] lg:min-h-[84vh] flex items-center overflow-hidden pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-20 bg-[#020817]">
-      {/* Vivid Full-Bleed Slide Background with Directional High-Contrast Scrim */}
+    <section className="relative min-h-[560px] lg:min-h-[76vh] flex items-center overflow-x-hidden overflow-y-hidden pt-24 sm:pt-28 lg:pt-32 pb-12 lg:pb-16 bg-[#020817]">
+      {/* Vivid Background Slide with Directional High-Contrast Scrim */}
       <div className="absolute inset-0 z-0">
         {heroSlides.map((slide, index) => (
           <div
             key={slide.badge}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
               index === currentSlide ? "opacity-100 scale-100" : "opacity-0 scale-105"
             }`}
           >
@@ -82,116 +81,74 @@ export const Hero = () => {
               width={1280}
               height={720}
               loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "low"}
               decoding={index === 0 ? "sync" : "async"}
-              className="w-full h-full object-cover object-center brightness-[0.92] contrast-[1.12] saturate-[1.08]"
+              className="w-full h-full object-cover object-center brightness-[0.90] contrast-[1.12] saturate-[1.06]"
             />
           </div>
         ))}
-        {/* Strong Dark Scrim Behind Left Text & Softer Atmospheric Vignette on Right Showcase */}
         <div
           className="absolute inset-0 lg:hidden"
           style={{
             background:
-              "linear-gradient(180deg, rgba(2, 8, 23, 0.90) 0%, rgba(2, 8, 23, 0.84) 60%, rgba(2, 8, 23, 0.95) 100%)",
+              "linear-gradient(180deg, rgba(2, 8, 23, 0.90) 0%, rgba(2, 8, 23, 0.84) 65%, rgba(2, 8, 23, 0.96) 100%)",
           }}
         />
         <div
           className="hidden lg:block absolute inset-0"
           style={{
             background:
-              "linear-gradient(96deg, rgba(2, 8, 23, 0.97) 0%, rgba(2, 8, 23, 0.92) 44%, rgba(2, 8, 23, 0.56) 72%, rgba(2, 8, 23, 0.34) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-28"
-          style={{
-            background: "linear-gradient(180deg, transparent 0%, rgba(2, 8, 23, 0.96) 100%)",
+              "linear-gradient(96deg, rgba(2, 8, 23, 0.96) 0%, rgba(2, 8, 23, 0.90) 45%, rgba(2, 8, 23, 0.56) 72%, rgba(2, 8, 23, 0.34) 100%)",
           }}
         />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Primary Hero Copy & High-Contrast Action Controls */}
-          <div className="lg:col-span-7 space-y-6 min-w-0">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-amber-100 text-xs font-bold tracking-wide shadow-md backdrop-blur-md">
-              <span>{t("heroBadge", "STİL ASANSÖR • 1972’den Günümüze Adana Merkezli")}</span>
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Clean, High-Contrast Primary Copy */}
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5 min-w-0">
+            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/70 text-amber-100 text-[11px] sm:text-xs font-bold tracking-wide backdrop-blur-md">
+              <span>{t("heroBadge", "STİL ASANSÖR • 1972’DEN GÜNÜMÜZE ADANA")}</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.45rem] font-extrabold leading-[1.08] tracking-tight text-white break-words [text-shadow:0_4px_24px_rgba(2,8,23,0.92)]">
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-[3.1rem] font-extrabold leading-[1.12] tracking-tight text-white break-words [text-shadow:0_4px_24px_rgba(2,8,23,0.92)]">
               {t("heroTitle1", "Adana ve Çevre İllerde")}{" "}
               <span className="text-sky-300">
                 {t("heroTitleHighlight", "Profesyonel Asansör")}
               </span>{" "}
-              {t("heroTitle2", "Montaj, Bakım ve")}{" "}
-              <span className="text-amber-300">
-                {t("heroTitleHighlight2", "Revizyon Çözümleri")}
-              </span>
+              {t("heroTitleHighlight2", "Çözümleri")}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-100 font-normal max-w-2xl leading-relaxed [text-shadow:0_2px_14px_rgba(2,8,23,0.9)]">
+            <p className="text-sm sm:text-base text-slate-100 font-normal max-w-xl leading-relaxed [text-shadow:0_2px_12px_rgba(2,8,23,0.9)]">
               {t(
                 "heroDesc",
-                "Geçmişten gelen tecrübe, geleceğe yükselen teknoloji. 1972’de İstanbul Silivri’de başlayan yarım asrı aşan marka geçmişimizle; Adana merkez, Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB ve çevre illerde imalat, montaj, bakım ve modernizasyon hizmeti sunuyoruz."
+                "Konut, hastane, otel ve sanayi yapıları için EN 81-20 standartlarında yeni asansör montajı, aylık TSE HYB periyodik bakım ve yeşil etiket modernizasyonu sunuyoruz."
               )}
             </p>
 
-            {/* High-Contrast Assurance Pills */}
-            <div className="flex flex-wrap gap-2.5">
-              {[
-                t("heroCert1", "50+ Yıllık Tecrübe (1972)"),
-                t("heroCert2", "TS EN 81-20 & CE Belgeli"),
-                t("heroCert3", "Hızlı Arıza Müdahale Ekibi"),
-              ].map((cert) => (
-                <div
-                  key={cert}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#040f26]/95 border border-sky-400/45 text-white text-xs font-bold shadow-md"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5 text-sky-300 shrink-0" />
-                  <span>{cert}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link to="/iletisim">
                 <Button
                   size="lg"
-                  className="rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold px-7 h-12 text-sm sm:text-base shadow-[0_12px_32px_rgba(56,189,248,0.4)] group transition-all"
+                  className="rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold px-6 h-11 text-sm shadow-[0_10px_28px_rgba(56,189,248,0.35)] group transition-all"
                 >
-                  {t("heroCtaQuote", "Ücretsiz Kuyu Keşfi İste")}
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  {t("heroCtaQuote", "Ücretsiz Keşif İste")}
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
               <a
-                href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulum%2C%20bak%C4%B1m%20veya%20revizyon%20i%C3%A7in%20teklif%20almak%20istiyorum."
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackConversion("whatsapp_click", "Hero WhatsApp CTA")}
-              >
-                <Button
-                  size="lg"
-                  className="rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold px-6 h-12 text-sm sm:text-base shadow-[0_12px_32px_rgba(52,211,153,0.35)]"
-                >
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                  WhatsApp: 0544 675 16 51
-                </Button>
-              </a>
-              <a
                 href="#kesif-yapilandirici"
-                className="inline-flex items-center justify-center rounded-full border-2 border-white/65 bg-white/15 hover:bg-white/25 text-white font-bold px-5 h-12 text-sm backdrop-blur-md transition-colors"
+                className="inline-flex items-center justify-center rounded-full border border-white/65 bg-white/10 hover:bg-white/20 text-white font-bold px-5 h-11 text-sm backdrop-blur-md transition-colors"
               >
                 <Calculator className="mr-2 h-4 w-4 text-sky-300" />
-                {t("heroCtaCalculator", "Asansör Keşif Yapılandırıcı ↓")}
+                {t("heroCtaCalculator", "Keşif Yapılandırıcı ↓")}
               </a>
             </div>
           </div>
 
-          {/* Right Side Unobstructed Elevator Photography Showcase Frame */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl overflow-hidden border-2 border-white/30 bg-[#040f26]/95 shadow-[0_28px_70px_rgba(0,0,0,0.8)]">
-              <div className="relative aspect-[16/11] bg-slate-950 overflow-hidden">
+          {/* Right Side Clean Framed Visual Showcase */}
+          <div className="lg:col-span-5 min-w-0">
+            <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-white/25 bg-[#040f26]/95 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
+              <div className="relative aspect-[16/10] bg-slate-950 overflow-hidden">
                 <img
                   src={activeSlide.image}
                   alt={activeSlide.badge}
@@ -200,29 +157,27 @@ export const Hero = () => {
                   className="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.08] transition-all duration-700"
                 />
                 <div
-                  className="absolute inset-x-0 bottom-0 h-20"
+                  className="absolute inset-x-0 bottom-0 h-16"
                   style={{
-                    background: "linear-gradient(180deg, transparent 0%, rgba(4, 15, 38, 0.92) 100%)",
+                    background: "linear-gradient(180deg, transparent 0%, rgba(4, 15, 38, 0.90) 100%)",
                   }}
                 />
-                <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#020817]/90 border border-sky-400/60 text-sky-200 text-[11px] font-bold shadow-lg backdrop-blur-md">
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#020817]/90 border border-sky-400/50 text-sky-200 text-[11px] font-bold backdrop-blur-md">
                   {activeSlide.badge}
                 </span>
-                <span className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-[#020817]/90 border border-white/25 text-white text-[11px] font-mono font-bold shadow-lg">
+                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#020817]/90 border border-white/25 text-white text-[11px] font-mono font-bold">
                   0{currentSlide + 1} / 0{heroSlides.length}
                 </span>
               </div>
 
-              <div className="p-4 sm:p-5 space-y-3.5 bg-[#040f26] border-t border-white/15">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1 min-w-0">
-                    <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300">
-                      {activeSlide.metric}
-                    </div>
-                    <p className="text-sm text-white font-semibold leading-snug">
-                      {activeSlide.caption}
-                    </p>
+              <div className="p-4 space-y-3 bg-[#040f26] border-t border-white/10">
+                <div>
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                    {activeSlide.metric}
                   </div>
+                  <p className="text-xs sm:text-sm text-white font-medium leading-snug mt-0.5">
+                    {activeSlide.caption}
+                  </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-white/10">
@@ -234,7 +189,7 @@ export const Hero = () => {
                         onClick={() => setCurrentSlide(idx)}
                         aria-label={s.badge}
                         className={`h-2 rounded-full transition-all duration-300 ${
-                          idx === currentSlide ? "w-8 bg-sky-400" : "w-2 bg-white/40 hover:bg-white/80"
+                          idx === currentSlide ? "w-7 bg-sky-400" : "w-2 bg-white/35 hover:bg-white/75"
                         }`}
                       />
                     ))}
@@ -244,7 +199,7 @@ export const Hero = () => {
                       type="button"
                       onClick={handlePrevSlide}
                       aria-label="Önceki slayt"
-                      className="h-8 w-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white grid place-items-center transition-colors"
+                      className="h-8 w-8 rounded-full bg-white/10 hover:bg-white/25 border border-white/25 text-white grid place-items-center transition-colors"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -252,7 +207,7 @@ export const Hero = () => {
                       type="button"
                       onClick={handleNextSlide}
                       aria-label="Sonraki slayt"
-                      className="h-8 w-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white grid place-items-center transition-colors"
+                      className="h-8 w-8 rounded-full bg-white/10 hover:bg-white/25 border border-white/25 text-white grid place-items-center transition-colors"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>

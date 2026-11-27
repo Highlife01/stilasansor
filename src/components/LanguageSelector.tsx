@@ -17,13 +17,12 @@ export const LanguageSelector = () => {
       <button
         onClick={() => setIsOpen(true)}
         aria-label="Dil Seçimi / Select Language (TR, EN, AR)"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-sky-300 text-xs font-bold text-slate-800 transition-all hover:scale-105 shadow-sm group"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-sky-400 text-xs font-bold text-slate-900 transition-colors shadow-sm group shrink-0"
       >
-        <span className="text-sm leading-none">{currentLanguage.flag}</span>
-        <span className="uppercase tracking-wider font-bold text-[11px] text-sky-700">
+        <Globe className="h-3.5 w-3.5 text-sky-700" />
+        <span className="uppercase tracking-wider font-extrabold text-[11px] text-slate-900">
           {currentLanguage.code}
         </span>
-        <Globe className="h-3.5 w-3.5 text-slate-400 group-hover:text-sky-600 group-hover:rotate-45 transition-all" />
       </button>
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -58,8 +57,8 @@ export const LanguageSelector = () => {
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                      {lang.flag}
+                    <span className="h-8 w-8 rounded-xl bg-sky-100 text-sky-800 border border-sky-200 grid place-items-center text-xs font-extrabold uppercase shrink-0">
+                      {lang.code}
                     </span>
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-slate-900 truncate group-hover:text-sky-700 transition-colors">

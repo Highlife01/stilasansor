@@ -23,9 +23,9 @@ const testimonials = [
 
 export const Testimonials = () => {
   return (
-    <section className="py-20 bg-white border-t border-slate-200">
+    <section className="py-14 sm:py-16 bg-white border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-12 space-y-2.5">
+        <div className="max-w-2xl mb-8 space-y-2">
           <span className="text-xs uppercase tracking-wider text-sky-700 font-bold">
             Müşteri Görüşleri
           </span>

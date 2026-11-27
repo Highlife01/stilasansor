@@ -14,11 +14,11 @@ import { toast } from "sonner";
 import { trackConversion } from "@/lib/conversionTracker";
 
 const ELEVATOR_MODELS = [
-  { id: "insan-630", name: "İnsan (Yolcu) Asansörü — MRL Dişlisiz (8 Kişi / 630 kg)", capacity: 630, stops: 6 },
+  { id: "insan-630", name: "İnsan Asansörü — MRL Dişlisiz (8 Kişi / 630 kg)", capacity: 630, stops: 6 },
   { id: "insan-1000", name: "Konut & Plaza Asansörü — VVVF (13 Kişi / 1000 kg)", capacity: 1000, stops: 10 },
   { id: "panoramik", name: "Panoramik Cam Asansör (AVM & Otel — 8–16 Kişi)", capacity: 1000, stops: 5 },
-  { id: "sedye-2000", name: "Sedye & Hastane Asansörü (2000 kg / AISI 304 İnox)", capacity: 2000, stops: 6 },
-  { id: "yuk-3000", name: "Yük & Araç Asansörü (2000–5000 kg Hidrolik/Halatlı)", capacity: 3000, stops: 4 },
+  { id: "sedye-2000", name: "Sedye & Hastane Asansörü (2000 kg / AISI 304)", capacity: 2000, stops: 6 },
+  { id: "yuk-3000", name: "Yük & Araç Asansörü (2000–5000 kg)", capacity: 3000, stops: 4 },
   { id: "villa-engelli", name: "Villa (Homelift) & Engelli Platformu (320–400 kg)", capacity: 400, stops: 3 },
   { id: "bakim-revizyon", name: "Aylık Periyodik Bakım veya Yeşil Etiket Revizyonu", capacity: 630, stops: 8 },
 ];
@@ -135,80 +135,79 @@ export const ElevatorConfiguratorSection = () => {
   return (
     <section
       id="kesif-yapilandirici"
-      className="scroll-mt-28 py-20 bg-[#040f26] text-white border-y border-slate-800"
+      className="scroll-mt-24 py-14 sm:py-16 bg-[#040f26] text-white border-y border-slate-800 overflow-x-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Side Editorial Summary */}
-          <div className="lg:col-span-5 space-y-6">
-            <span className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-[0.14em] text-sky-300 font-bold bg-sky-950/90 px-3.5 py-1.5 rounded-full border border-sky-500/40">
-              <Calculator className="h-3.5 w-3.5 text-sky-300" />
-              Hızlı Teknik Yapılandırıcı
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Side Compact Editorial Summary */}
+          <div className="lg:col-span-5 space-y-5 min-w-0">
+            <span className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-[0.14em] text-sky-300 font-bold bg-sky-950/90 px-3.5 py-1.5 rounded-full border border-sky-500/40 max-w-full">
+              <Calculator className="h-3.5 w-3.5 text-sky-300 shrink-0" />
+              <span>Hızlı Teknik Yapılandırıcı</span>
             </span>
 
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15]">
-              Binanız İçin Doğru Asansörü{" "}
-              <span className="text-sky-300">Adım Adım Planlayın</span>
+            <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.15] break-words">
+              Asansörünüzü <span className="text-sky-300">Adım Adım Planlayın</span>
             </h2>
 
-            <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
-              Yeni bina kurulumu, mevcut asansörünüzün aylık TSE HYB bakımı veya kırmızı/sarı etiket revizyonu için tahrik sistemi, durak sayısı, kapasite ve kabin kaplamasını seçerek aynı gün teknik keşif talebi oluşturun.
+            <p className="text-slate-200 text-sm sm:text-base leading-relaxed break-words">
+              Yeni montaj, aylık TSE HYB bakım veya yeşil etiket revizyonu için tahrik sistemi, durak ve kapasiteyi seçip aynı gün teknik keşif talebi oluşturun.
             </p>
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5">
               {[
                 "Mühendislik hesaplı avan proje ve kuyu yerleşim desteği",
-                "Talebinize otomatik Takip No & PIN ile anlık durum takibi",
-                "Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde'ye yerinde keşif",
+                "Talep No & Takip PIN ile anlık durum sorgulama",
+                "Adana merkez ve çevre illerde yerinde keşif",
               ].map((item) => (
-                <div key={item} className="flex items-start gap-2.5 text-sm text-slate-100">
+                <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>{item}</span>
+                  <span className="break-words">{item}</span>
                 </div>
               ))}
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <a
                 href="tel:+903222241616"
                 onClick={() => trackConversion("phone_click", "Configurator Section Phone")}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-sky-400 text-white text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-sky-400 text-white text-xs font-bold transition-colors max-w-full"
               >
-                <Phone className="h-4 w-4 text-sky-400" />
-                Mühendislik Hattı: (322) 224 16 16
+                <Phone className="h-4 w-4 text-sky-400 shrink-0" />
+                <span>(322) 224 16 16</span>
               </a>
               <Link
                 to="/hesaplama"
                 className="text-xs font-bold text-amber-300 hover:text-amber-200 underline underline-offset-4"
               >
-                Detaylı Çoklu Kuyu Hesaplayıcıya Geç →
+                Çoklu Kuyu Hesaplayıcı →
               </Link>
             </div>
           </div>
 
           {/* Right Side Configurator Form Card */}
-          <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl p-5 sm:p-7 border-2 border-slate-200 shadow-[0_24px_60px_rgba(2,6,23,0.45)] relative overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-sky-700 grid place-items-center text-white shadow-md">
-                    <Calculator className="h-5 w-5" />
+          <div className="lg:col-span-7 min-w-0">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border-2 border-slate-200 shadow-[0_24px_60px_rgba(2,6,23,0.45)] w-full max-w-full overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3.5 mb-3.5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="h-9 w-9 rounded-xl bg-sky-700 grid place-items-center text-white shadow-sm shrink-0">
+                    <Calculator className="h-4 w-4" />
                   </div>
-                  <div>
-                    <span className="font-display text-[11px] uppercase tracking-[0.14em] text-sky-700 block font-extrabold">
+                  <div className="min-w-0">
+                    <span className="font-display text-[10px] uppercase tracking-[0.12em] text-sky-700 block font-extrabold">
                       Asansör Keşif &amp; Bakım Yapılandırıcı
                     </span>
-                    <h3 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-950">
+                    <h3 className="font-display text-base sm:text-lg font-extrabold tracking-tight text-slate-950 truncate">
                       Sistem, Durak &amp; Kabin Seçin
                     </h3>
                   </div>
                 </div>
-                <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold shrink-0">
+                <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold shrink-0">
                   CE • EN 81-20
                 </span>
               </div>
 
-              <form onSubmit={handleQuickOrder} className="space-y-3.5">
+              <form onSubmit={handleQuickOrder} className="space-y-3">
                 <div className="sr-only" aria-hidden="true">
                   <label htmlFor="hero-company-website">Web Sitesi</label>
                   <input
@@ -223,7 +222,7 @@ export const ElevatorConfiguratorSection = () => {
 
                 <div>
                   <label className="text-xs font-extrabold text-slate-800 block mb-1.5">
-                    1. Tahrik / Hizmet Türü Seçin
+                    1. Tahrik / Hizmet Türü
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {DRIVE_OPTIONS.map((b) => {
@@ -233,9 +232,9 @@ export const ElevatorConfiguratorSection = () => {
                           key={b.id}
                           type="button"
                           onClick={() => setSelectedDrive(b.id)}
-                          className={`rounded-xl border-2 px-3 py-2.5 text-left transition-all ${
+                          className={`rounded-xl border-2 px-3 py-2 text-left transition-all min-w-0 w-full ${
                             active
-                              ? "border-sky-700 bg-sky-50 ring-2 ring-sky-600/20"
+                              ? "border-sky-700 bg-sky-50 ring-1 ring-sky-600/20"
                               : "border-slate-200 bg-slate-50 hover:border-sky-400"
                           }`}
                         >
@@ -251,12 +250,12 @@ export const ElevatorConfiguratorSection = () => {
 
                 <div>
                   <label className="text-xs font-extrabold text-slate-800 block mb-1">
-                    2. Asansör Tipi / Hizmet Paketi Seçin
+                    2. Asansör Tipi / Paket
                   </label>
                   <select
                     value={selectedModelId}
                     onChange={(e) => handleModelChange(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold focus:outline-none focus:border-sky-700 focus:bg-white transition-colors"
+                    className="w-full max-w-full min-w-0 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold focus:outline-none focus:border-sky-700 focus:bg-white transition-colors truncate"
                   >
                     {ELEVATOR_MODELS.map((item) => (
                       <option key={item.id} value={item.id} className="bg-white text-slate-900">
@@ -267,17 +266,17 @@ export const ElevatorConfiguratorSection = () => {
                 </div>
 
                 <div>
-                  <label className="text-xs font-extrabold text-slate-700 block mb-1.5">
-                    Standart Kapasite Şablonları
+                  <label className="text-xs font-extrabold text-slate-700 block mb-1">
+                    Kapasite Şablonları
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {[
-                      { l: "4 Kişi / 320kg", cap: 320, st: 4 },
-                      { l: "6 Kişi / 480kg", cap: 480, st: 6 },
-                      { l: "8 Kişi / 630kg", cap: 630, st: 8 },
-                      { l: "10 Kişi / 800kg", cap: 800, st: 10 },
-                      { l: "13 Kişi / 1000kg", cap: 1000, st: 12 },
-                      { l: "26 Kişi Sedye", cap: 2000, st: 6 },
+                      { l: "320 kg (4 Kişi)", cap: 320, st: 4 },
+                      { l: "480 kg (6 Kişi)", cap: 480, st: 6 },
+                      { l: "630 kg (8 Kişi)", cap: 630, st: 8 },
+                      { l: "800 kg (10 Kişi)", cap: 800, st: 10 },
+                      { l: "1000 kg (13 Kişi)", cap: 1000, st: 12 },
+                      { l: "2000 kg Sedye", cap: 2000, st: 6 },
                     ].map((preset) => (
                       <button
                         key={preset.l}
@@ -286,7 +285,7 @@ export const ElevatorConfiguratorSection = () => {
                           setCapacityKg(preset.cap);
                           setStopsCount(preset.st);
                         }}
-                        className={`text-[11px] font-mono px-2.5 py-1 rounded-lg border font-bold transition-colors ${
+                        className={`text-[11px] font-mono px-2 py-1 rounded-lg border font-bold transition-colors ${
                           capacityKg === preset.cap
                             ? "bg-sky-700 text-white border-sky-700"
                             : "bg-slate-50 text-slate-800 border-slate-300 hover:border-sky-500"
@@ -298,20 +297,24 @@ export const ElevatorConfiguratorSection = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5">
-                  <div>
-                    <label className="text-xs font-extrabold text-slate-800 block mb-1">Durak Sayısı</label>
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="min-w-0">
+                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
+                      Durak
+                    </label>
                     <input
                       type="number"
                       min={2}
                       max={45}
                       value={stopsCount}
                       onChange={(e) => setStopsCount(Math.max(2, Number(e.target.value) || 2))}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 font-mono text-sm font-bold focus:outline-none focus:border-sky-700 focus:bg-white"
+                      className="w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 font-mono text-sm font-bold focus:outline-none focus:border-sky-700 focus:bg-white"
                     />
                   </div>
-                  <div>
-                    <label className="text-xs font-extrabold text-slate-800 block mb-1">Kapasite (kg)</label>
+                  <div className="min-w-0">
+                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
+                      Kapasite (kg)
+                    </label>
                     <input
                       type="number"
                       min={250}
@@ -319,29 +322,31 @@ export const ElevatorConfiguratorSection = () => {
                       step={50}
                       value={capacityKg}
                       onChange={(e) => setCapacityKg(Math.max(250, Number(e.target.value) || 630))}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 font-mono text-sm font-bold focus:outline-none focus:border-sky-700 focus:bg-white"
+                      className="w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 font-mono text-sm font-bold focus:outline-none focus:border-sky-700 focus:bg-white"
                     />
                   </div>
-                  <div>
-                    <label className="text-xs font-extrabold text-slate-800 block mb-1">Kuyu / Ünite</label>
+                  <div className="min-w-0">
+                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
+                      Ünite
+                    </label>
                     <input
                       type="number"
                       min={1}
                       max={20}
                       value={shaftCount}
                       onChange={(e) => setShaftCount(Math.max(1, Number(e.target.value) || 1))}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 font-mono text-sm font-bold focus:outline-none focus:border-sky-700 focus:bg-white"
+                      className="w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 font-mono text-sm font-bold focus:outline-none focus:border-sky-700 focus:bg-white"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div>
-                    <label className="text-xs font-extrabold text-slate-800 block mb-1">Kabin Kaplama</label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <div className="min-w-0">
+                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1">Kabin Kaplama</label>
                     <select
                       value={cabinFinish}
                       onChange={(e) => setCabinFinish(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold"
+                      className="w-full max-w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold truncate"
                     >
                       {CABIN_DESIGN_ALTERNATIVES.map((c) => (
                         <option key={c.id} value={c.name}>
@@ -350,12 +355,12 @@ export const ElevatorConfiguratorSection = () => {
                       ))}
                     </select>
                   </div>
-                  <div>
-                    <label className="text-xs font-extrabold text-slate-800 block mb-1">Nominal Hız</label>
+                  <div className="min-w-0">
+                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1">Nominal Hız</label>
                     <select
                       value={speedSpec}
                       onChange={(e) => setSpeedSpec(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold"
+                      className="w-full max-w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold truncate"
                     >
                       <option value="0.63 m/sn">0.63 m/sn (Ekonomik)</option>
                       <option value="1.0 m/sn">1.0 m/sn (Standart)</option>
@@ -363,12 +368,12 @@ export const ElevatorConfiguratorSection = () => {
                       <option value="2.0 m/sn">2.0 m/sn (Plaza Hızlı)</option>
                     </select>
                   </div>
-                  <div>
-                    <label className="text-xs font-extrabold text-slate-800 block mb-1">Kat Kapısı</label>
+                  <div className="min-w-0">
+                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1">Kat Kapısı</label>
                     <select
                       value={doorType}
                       onChange={(e) => setDoorType(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold"
+                      className="w-full max-w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold truncate"
                     >
                       <option value="Tam Otomatik Teleskopik (Paslanmaz)">Tam Otomatik Paslanmaz</option>
                       <option value="Tam Otomatik Camlı (Panoramik)">Tam Otomatik Camlı</option>
@@ -377,24 +382,22 @@ export const ElevatorConfiguratorSection = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-sky-50 border border-sky-300 p-3.5 flex items-center justify-between gap-2">
+                <div className="rounded-2xl bg-sky-50 border border-sky-300 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-xs text-slate-800 font-bold">
-                      Konfigürasyon:{" "}
+                      Seçim:{" "}
                       <span className="text-slate-950 font-mono font-extrabold">
                         {stopsCount} Durak • {capacityKg} kg
                       </span>{" "}
-                      ({shaftCount} Kuyu)
+                      ({shaftCount} Ünite)
                     </div>
                     <div className="text-xs text-sky-900 font-semibold mt-0.5 truncate">
                       {selectedDrive} • {cabinFinish} • {speedSpec}
                     </div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <span className="inline-block text-[11px] font-mono font-extrabold px-3 py-1 rounded-lg bg-emerald-700 text-white">
-                      Ücretsiz Kuyu Keşfi
-                    </span>
-                  </div>
+                  <span className="inline-block w-fit text-[10px] font-mono font-extrabold px-2.5 py-1 rounded-lg bg-emerald-700 text-white shrink-0">
+                    Ücretsiz Kuyu Keşfi
+                  </span>
                 </div>
 
                 {submittedConfirmation && (
@@ -432,9 +435,9 @@ export const ElevatorConfiguratorSection = () => {
                         formLoadedAtRef.current = Date.now();
                         setShowOrderInput(true);
                       }}
-                      className="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold h-11 text-xs shadow-md"
+                      className="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold h-11 text-xs shadow-sm"
                     >
-                      <MessageCircle className="mr-1.5 h-4 w-4" />
+                      <MessageCircle className="mr-1.5 h-4 w-4 shrink-0" />
                       WhatsApp&apos;tan Keşif / Teklif Al
                     </Button>
                     <Link to="/hesaplama" className="w-full">
@@ -443,7 +446,7 @@ export const ElevatorConfiguratorSection = () => {
                         variant="outline"
                         className="w-full rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-100 text-slate-900 font-bold h-11 text-xs"
                       >
-                        Çoklu Kuyu &amp; Bakım Hesapla →
+                        Çoklu Kuyu Hesapla →
                       </Button>
                     </Link>
                   </div>
@@ -456,7 +459,7 @@ export const ElevatorConfiguratorSection = () => {
                         placeholder="Adınız / Site / Firma *"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-semibold focus:outline-none focus:border-sky-700"
+                        className="w-full min-w-0 px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-semibold focus:outline-none focus:border-sky-700"
                       />
                       <input
                         type="tel"
@@ -464,7 +467,7 @@ export const ElevatorConfiguratorSection = () => {
                         placeholder="Telefon Numaranız *"
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-semibold focus:outline-none focus:border-sky-700"
+                        className="w-full min-w-0 px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-semibold focus:outline-none focus:border-sky-700"
                       />
                     </div>
                     <div className="flex gap-2">
