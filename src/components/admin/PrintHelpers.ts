@@ -70,10 +70,10 @@ export function printProposalDocument(q: QuoteItem): void {
   const leftText = doc.createElement("div");
   const brand = doc.createElement("div");
   brand.className = "brand";
-  brand.textContent = "STİL ASANSÖR — ADANA STİL ASANSÖRLERİ";
+  brand.textContent = "STİL ASANSÖR";
   const sub = doc.createElement("div");
   sub.className = "sub";
-  sub.textContent = "Mahfesığmaz Mah. 79006. Sk. No:1 Çukurova / ADANA • Tel: (322) 503 88 88 • 0544 675 16 51";
+  sub.textContent = "Mahfesığmaz Mah. 79006. Sk. No:1 Çukurova / ADANA • Tel: (322) 503 88 88 • 0532 208 04 83";
   leftText.append(brand, sub);
   leftH.append(logoImg, leftText);
 

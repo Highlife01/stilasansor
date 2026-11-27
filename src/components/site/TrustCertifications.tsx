@@ -16,7 +16,7 @@ const certs = [
   {
     code: "TSE HYB BELGELİ",
     title: "Yetkili Periyodik Bakım & Teknik Servis",
-    desc: "Aylık koruyucu bakım prosedürleri, yedek parça stoğu ve Adana genelinde Hızlı hızlı acil kurtarma müdahalesi",
+    desc: "Aylık koruyucu bakım prosedürleri, yedek parça stoğu ve Adana genelinde hızlı acil kurtarma müdahalesi",
     icon: Award,
   },
   {

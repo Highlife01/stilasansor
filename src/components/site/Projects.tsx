@@ -1,6 +1,5 @@
 import { MapPin, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import projectResidential from "@/assets/elev-passenger-luxury.jpg";
 import projectHospital from "@/assets/elev-hospital-stretcher.jpg";
 import projectHotel from "@/assets/elev-panoramic-glass.jpg";
@@ -18,7 +17,7 @@ export const projectsData = [
     year: "2024–2026",
     spec: "MRL Dişlisiz Yolcu Asansörü + Aylık TSE Bakım",
     summary:
-      "Aytinpark Sitesi (A-B-C-D Blok), Filiz Plaza (A-B-C Blok), Grand Altunbaş (B-C Blok), Adil Batmanoğlu Sitesi, Abul Apartmanı, Altunbaş Plaza, Baskın Moderna 1 Sitesi, Demircan Sitesi ve Alpşar Sitesi dahil yüzlerce konut bloğunda montaj, revizyon ve Hızlı periyodik bakım.",
+      "Aytinpark Sitesi (A-B-C-D Blok), Filiz Plaza (A-B-C Blok), Grand Altunbaş (B-C Blok), Adil Batmanoğlu Sitesi, Abul Apartmanı, Altunbaş Plaza, Baskın Moderna 1 Sitesi, Demircan Sitesi ve Alpşar Sitesi dahil yüzlerce konut bloğunda montaj, revizyon ve aylık periyodik bakım.",
     challenge:
       "Çok bloklu sitelerde sabah-akşam yoğun yolcu trafiğini kesintisiz yönetmek, kabin içi konforu korumak ve tüm blokların yıllık periyodik muayenelerinden yeşil etiket almasını sağlamak.",
     solution:
@@ -124,40 +123,39 @@ export const Projects = () => {
   const featured = projectsData.slice(0, 3);
 
   return (
-    <section id="projeler" className="relative py-24 bg-white">
+    <section id="projeler" className="relative py-20 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 overflow-hidden">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-          <div className="space-y-4 max-w-2xl">
-            <span className="inline-block font-display text-xs uppercase tracking-[0.14em] text-sky-700 font-bold bg-sky-100/80 px-3.5 py-1.5 rounded-full border border-sky-200">
-              Adana &amp; Bölge Referans Portföyü
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="space-y-2.5 max-w-2xl">
+            <span className="text-xs uppercase tracking-wider text-sky-700 font-bold">
+              Referanslarımız
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] text-slate-900 break-words">
-              Güvenle Çalıştığımız{" "}
-              <span className="text-gradient">Seçkin Referanslar</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+              Çukurova ve Çevre İllerde Tamamlanan Projeler
             </h2>
           </div>
-          <div className="space-y-3 max-w-md">
-            <p className="text-slate-600 text-sm sm:text-base font-normal">
-              Adana&apos;nın önde gelen siteleri, hastaneleri, üniversiteleri, otelleri ve müteahhit firmalarında Stil Asansör imzalı kurulum ve bakım projeleri.
+          <div className="space-y-2 max-w-md">
+            <p className="text-slate-600 text-sm sm:text-base">
+              Konut siteleri, hastaneler, okullar, oteller ve sanayi tesislerinde montajını ve bakımını yürüttüğümüz referanslar.
             </p>
             <Link
               to="/projeler"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:text-sky-700"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-800"
             >
-              Tüm Referans Kategorilerini İncele (5 Sektör) <ArrowUpRight className="h-4 w-4" />
+              Tüm Sektör Referanslarını İncele <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-7">
+        <div className="grid lg:grid-cols-3 gap-6">
           {featured.map((p) => (
             <Link
               to={`/projeler/${p.slug}`}
               key={p.slug}
-              className="group relative rounded-3xl overflow-hidden border border-slate-200 hover:border-sky-400 bg-white flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 shadow-md hover:shadow-xl"
+              className="group rounded-2xl overflow-hidden border border-slate-200 hover:border-sky-400 bg-white flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-lg"
             >
               <div>
-                <div className="aspect-[4/3] overflow-hidden relative bg-slate-100">
+                <div className="aspect-[16/10] overflow-hidden relative bg-slate-100">
                   <img
                     src={p.image}
                     alt={p.title}
@@ -165,56 +163,36 @@ export const Projects = () => {
                     height={720}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent" />
-                  <span className="absolute top-4 left-4 font-display text-xs uppercase tracking-[0.1em] px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-sky-700 border border-slate-200 font-bold shadow-sm">
+                  <span className="absolute top-3 left-3 text-xs px-3 py-1 rounded-full bg-white/95 text-slate-800 font-semibold shadow-sm">
                     {p.category}
-                  </span>
-                  <span className="absolute top-4 right-4 text-xs font-mono px-2.5 py-1 rounded-full bg-slate-900/85 text-white border border-white/20 font-semibold">
-                    {p.area}
                   </span>
                 </div>
 
-                <div className="p-6 sm:p-7">
+                <div className="p-6">
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-2 font-medium">
                     <MapPin className="h-3.5 w-3.5 text-sky-600" />
                     <span>{p.location}</span>
-                    <span className="mx-1">•</span>
-                    <span>{p.year}</span>
                   </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 mb-2.5 group-hover:text-sky-600 transition-colors">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-sky-700 transition-colors">
                     {p.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 line-clamp-3 font-normal">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
                     {p.summary}
                   </p>
                 </div>
               </div>
 
-              <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/70">
-                <div className="flex items-center gap-1.5 text-[11px] font-mono text-emerald-700 font-bold">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                  <span className="truncate max-w-[210px]">{p.spec}</span>
-                </div>
-                <div className="h-9 w-9 rounded-full bg-sky-50 border border-sky-200 grid place-items-center text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition-all shrink-0">
-                  <ArrowUpRight className="h-4 w-4" />
-                </div>
+              <div className="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-sky-700">
+                <span className="flex items-center gap-1.5 text-emerald-700 truncate">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{p.spec}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
               </div>
             </Link>
           ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link to="/projeler">
-            <Button
-              variant="outline"
-              className="rounded-full border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100 px-7 font-bold"
-            >
-              Okul, Hastane, Site, Otel &amp; İnşaat Referanslarının Tümünü Gör
-              <ArrowUpRight className="ml-2 h-4 w-4" />
-            </Button>
-          </Link>
         </div>
       </div>
     </section>

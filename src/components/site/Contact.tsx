@@ -110,7 +110,7 @@ export const Contact = () => {
         `• Hizmet Türü: ${glassType}\n` +
         `• Durak Sayısı, Kapasite & Notlar: ${details || "Belirtilmedi"}`
     );
-    window.open(`https://wa.me/905446751651?text=${text}`, "_blank");
+    window.open(`https://wa.me/905322080483?text=${text}`, "_blank");
   };
 
   return (
@@ -138,10 +138,16 @@ export const Contact = () => {
                   href: "tel:+903225038888",
                 },
                 {
+                  icon: Phone,
+                  label: "Cep Telefonu (Direkt Arama)",
+                  value: "0532 208 04 83",
+                  href: "tel:+905322080483",
+                },
+                {
                   icon: MessageCircle,
-                  label: "WhatsApp Teknik Destek & Teklif",
-                  value: "+90 544 675 16 51 (Tıkla & Yaz)",
-                  href: "https://wa.me/905446751651?text=Merhaba%20Still%20Asans%C3%B6r%2C%20ke%C5%9Fif%20ve%20bak%C4%B1m%20fiyat%20teklifi%20almak%20istiyorum.",
+                  label: "WhatsApp Teklif & Servis",
+                  value: "0532 208 04 83 (Tıkla & Yaz)",
+                  href: "https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20ke%C5%9Fif%20ve%20bak%C4%B1m%20fiyat%20teklifi%20almak%20istiyorum.",
                 },
                 {
                   icon: Mail,
@@ -158,7 +164,7 @@ export const Contact = () => {
                 {
                   icon: Clock,
                   label: "Çalışma & Acil Müdahale Saatleri",
-                  value: "Ofis: 08:30–18:30 • Acil Kurtarma & Arıza: 7/24",
+                  value: "Hafta içi & Cumartesi: 08:30 – 18:30",
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -427,7 +433,7 @@ export const Contact = () => {
                 className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-12 shadow-md text-xs sm:text-sm"
               >
                 <MessageCircle className="mr-2 h-4 w-4" />
-                WhatsApp: 0544 675 16 51
+                WhatsApp: 0532 208 04 83
               </Button>
             </div>
           </form>

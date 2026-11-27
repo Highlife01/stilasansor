@@ -14,7 +14,7 @@ export default function Hizmetler() {
 STİL ASANSÖR — ADANA ASANSÖR SİSTEMLERİ & BAKIM ŞARTNAMESİ (2026)
 Stil Asansör Mühendislik ve Bakım Hizmetleri
 Adres: Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / ADANA
-Merkez Tel: +90 (322) 503 88 88 | WhatsApp: +90 544 675 16 51
+Merkez Tel: +90 (322) 503 88 88 | WhatsApp: +90 532 208 04 83
 E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
 ====================================================================
 
@@ -186,14 +186,14 @@ E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
               <span>Ücretsiz kuyu keşfi, kırmızı etiket raporu analizi veya bakım teklifi için bize yazabilirsiniz.</span>
             </div>
             <a
-              href="https://wa.me/905446751651?text=Merhaba%20Still%20Asans%C3%B6r%2C%20hizmet%20katalo%C4%9Funuz%20hakk%C4%B1nda%20teklif%20almak%20istiyorum."
+              href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20hizmet%20katalo%C4%9Funuz%20hakk%C4%B1nda%20teklif%20almak%20istiyorum."
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackConversion("whatsapp_click", "Hizmetler Katalog WhatsApp CTA")}
             >
               <Button className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md">
                 <MessageCircle className="mr-1.5 h-4 w-4" />
-                WhatsApp: 0544 675 16 51
+                WhatsApp: 0532 208 04 83
               </Button>
             </a>
           </div>

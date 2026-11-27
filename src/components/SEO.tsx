@@ -180,12 +180,12 @@ const LOCALIZED_PAGE_META: Record<
     en: {
       title: "Contact & 24/7 Dispatch Center | Stil Asansör Çukurova / Adana",
       description:
-        "Visit Stil Asansör at Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana, call +90 (322) 503 88 88 or message +90 544 675 16 51 on WhatsApp for free shaft inspection.",
+        "Visit Stil Asansör at Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana, call +90 (322) 503 88 88 or message +90 532 208 04 83 on WhatsApp for free shaft inspection.",
     },
     ar: {
       title: "اتصل بنا ومركز خدمة العملاء والطوارئ | ستيل للمصاعد أضنة",
       description:
-        "تواصل مع ستيل للمصاعد في تشوكوروفا / أضنة عبر الهاتف 03225038888 أو واتساب 05446751651 لمعاينة مجانية.",
+        "تواصل مع ستيل للمصاعد في تشوكوروفا / أضنة عبر الهاتف 03225038888 أو واتساب 05322080483 لمعاينة مجانية.",
     },
   },
 };
@@ -563,7 +563,7 @@ export const SEO = ({
         "@id": `${BASE_URL}/#website`,
         url: `${BASE_URL}/`,
         name: COMPANY_NAME,
-        alternateName: ["Stil Asansör", "Stil Asansör", "Stil Asansör"],
+        alternateName: ["Stil Asansör", "STİL ASANSÖR", "Stil Asansör Adana"],
         inLanguage: ["tr", "en", "ar"],
         publisher: { "@id": `${BASE_URL}/#organization` },
         potentialAction: {
@@ -576,7 +576,7 @@ export const SEO = ({
         "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
         "@id": `${BASE_URL}/#organization`,
         name: COMPANY_NAME,
-        alternateName: ["Stil Asansör", "Stil Asansör", "Stil Asansör"],
+        alternateName: ["Stil Asansör", "STİL ASANSÖR", "Stil Asansör Adana"],
         legalName: "Stil Asansör Mühendislik ve Bakım Hizmetleri",
         url: `${BASE_URL}/`,
         logo: {
@@ -608,6 +608,11 @@ export const SEO = ({
           "Periyodik Bakım ve Acil Kurtarma Müdahalesi",
         ],
         hasOfferCatalog: OFFER_CATALOG_SCHEMA,
+        hasCredential: [
+          { "@type": "EducationalOccupationalCredential", credentialCategory: "TSE HYB — Hizmet Yeterlilik Belgesi" },
+          { "@type": "EducationalOccupationalCredential", credentialCategory: "CE Uygunluk & TS EN 81-20 / 81-50" },
+          { "@type": "EducationalOccupationalCredential", credentialCategory: "TS EN 81-80 Asansör Modernizasyonu" },
+        ],
         address: {
           "@type": "PostalAddress",
           streetAddress: "Mahfesığmaz Mahallesi, 79006. Sk. No:1",
@@ -636,10 +641,10 @@ export const SEO = ({
           },
           {
             "@type": "ContactPoint",
-            telephone: "+90-544-675-16-51",
-            contactType: "emergency",
+            telephone: "+90-532-208-04-83",
+            contactType: "technical support",
             contactOption: "WhatsApp",
-            areaServed: ["TR-01", "TR-33", "TR-80", "TR-31"],
+            areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38"],
             availableLanguage: ["Turkish", "English", "Arabic"],
           },
         ],

@@ -90,17 +90,22 @@ const ORGANIZATION_BASE_SCHEMA = {
       "@type": "ContactPoint",
       telephone: "+90-322-503-88-88",
       contactType: "customer service",
-      areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
+      areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
       availableLanguage: ["Turkish", "English", "Arabic"],
     },
     {
       "@type": "ContactPoint",
-      telephone: "+90-544-675-16-51",
-      contactType: "emergency",
+      telephone: "+90-532-208-04-83",
+      contactType: "technical support",
       contactOption: "WhatsApp",
-      areaServed: ["TR-01", "TR-33", "TR-80", "TR-31"],
+      areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
       availableLanguage: ["Turkish", "English", "Arabic"],
     },
+  ],
+  hasCredential: [
+    { "@type": "EducationalOccupationalCredential", credentialCategory: "TSE HYB — Hizmet Yeterlilik Belgesi" },
+    { "@type": "EducationalOccupationalCredential", credentialCategory: "CE Uygunluk & TS EN 81-20 / 81-50" },
+    { "@type": "EducationalOccupationalCredential", credentialCategory: "TS EN 81-80 Modernizasyon" },
   ],
 };
 
@@ -117,22 +122,26 @@ const ROUTES = [
     breadcrumbs: [],
     h1: "Adana ve Çevre İllerde Profesyonel Asansör Çözümleri",
     summary:
-      "Mahfesığmaz Mah. 79006. Sk. No:1, Çukurova / Adana merkezimizde 20+ yıllık tecrübe, 300+ kurumsal/konut müşteri, 100+ sıfır kurulum ve 4500+ aylık periyodik bakım tecrübesiyle hizmet veriyoruz.",
-    specsTitle: "Mühendislik ve Servis Güvencelerimiz",
+      "Adana Çukurova (Mahfesığmaz Mah. 79006. Sk. No:1) merkezimizden Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerine yeni montaj, TSE HYB aylık bakım ve TS EN 81-80 yeşil etiket revizyonu hizmeti sunuyoruz.",
+    specsTitle: "Mühendislik ve Servis Özeti",
     specs: [
       { label: "Merkez Adres", val: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana" },
-      { label: "Telefon & WhatsApp", val: "+90 (322) 503 88 88 • +90 544 675 16 51" },
+      { label: "Sabit Hat & Cep / WhatsApp", val: "+90 (322) 503 88 88 • +90 532 208 04 83" },
       { label: "Standart Uygunluk", val: "TS EN 81-20, EN 81-50, EN 81-80 Revizyon & TSE HYB Bakım" },
-      { label: "Saha Deneyimi", val: "20+ Yıl • 15.000+ Saat • 4500+ Bakım & 100+ Sıfır Kurulum" },
+      { label: "Öncelikli Hizmet İlleri", val: "Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri" },
     ],
     faqs: [
       {
-        q: "Stil Asansör (Stil Asansör) hangi hizmetleri verir?",
-        a: "İnsan, yük/araç, panoramik cam, hastane sedye ve villa/engelli asansörleri montajı; aylık TSE HYB periyodik bakım, Hızlı acil arıza müdahalesi ve yeşil etiket revizyonu.",
+        q: "Stil Asansör hangi hizmetleri ve il kapsama alanını sunar?",
+        a: "İnsan, yük/araç, panoramik cam, hastane sedye ve villa/engelli asansörleri montajı; aylık TSE HYB periyodik bakım, arıza onarımı ve yeşil etiket revizyonu; Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerinde sunulmaktadır.",
       },
       {
-        q: "hızlı arıza ve keşif randevusu için nasıl ulaşılabilir?",
-        a: "+90 (322) 503 88 88 sabit hattımızdan veya +90 544 675 16 51 WhatsApp hattımızdan kesintisiz ulaşabilirsiniz.",
+        q: "Kırmızı etiket alan asansörler nasıl yeşil etikete geçirilir?",
+        a: "A-Tipi muayene raporundaki eksikler EN 81-80 standartlarına göre giderilerek kabin/kat kapısı, VVVF pano ve güvenlik donanımları yenilenir; tekrar muayenede yeşil etiket alınır.",
+      },
+      {
+        q: "Arıza ve keşif randevusu için nasıl ulaşılabilir?",
+        a: "+90 (322) 503 88 88 sabit hattımızdan veya +90 532 208 04 83 cep ve WhatsApp hattımızdan ulaşabilirsiniz.",
       },
     ],
   },
@@ -307,7 +316,7 @@ const ROUTES = [
     path: "/urunler/bakim-ariza-servisi",
     title: "Hızlı Asansör Bakım & Acil Arıza Servisi (TSE HYB) | Stil Asansör",
     description:
-      "4500+ bakım tecrübesiyle Adana geneli TSE HYB belgeli aylık periyodik asansör bakımı, orijinal yedek parça ve Hızlı hızlı kurtarma servisi.",
+      "4500+ bakım tecrübesiyle Adana geneli TSE HYB belgeli aylık periyodik asansör bakımı, orijinal yedek parça ve hızlı kurtarma servisi.",
     keywords: "adana asansör bakımı, Hızlı asansör arıza, tse hyb yetkili asansör servisi",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
@@ -318,11 +327,11 @@ const ROUTES = [
     ],
     h1: "Aylık TSE HYB Periyodik Bakım & Hızlı Arıza Müdahale Müdahalesi",
     summary:
-      "Her marka asansör için yasal aylık 28 nokta koruyucu bakım kontrolü ve Adana genelinde Hızlı hızlı mobil acil kurtarma hizmeti.",
+      "Her marka asansör için yasal aylık 28 nokta koruyucu bakım kontrolü ve Adana genelinde hızlı mobil acil kurtarma hizmeti.",
     specsTitle: "Bakım Güvencesi",
     specs: [
       { label: "Hizmet Kapsamı", val: "4500+ Bakım Tecrübesi • Marka Bağımsız Sözleşme" },
-      { label: "Acil Çağrı Hatları", val: "(322) 503 88 88 • WhatsApp: 0544 675 16 51" },
+      { label: "Acil Çağrı Hatları", val: "(322) 503 88 88 • WhatsApp: 0532 208 04 83" },
     ],
     faqs: [],
   },
@@ -389,7 +398,7 @@ const ROUTES = [
     specs: [
       { label: "Hizmet İlçeleri", val: "Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan, Kozan ve tüm Adana" },
       { label: "İklim Mühendisliği", val: "+42°C Yaz Sıcaklığına Karşı Soğutmalı VVVF Kontrol Panoları" },
-      { label: "İletişim Hattı", val: "(322) 503 88 88 • WhatsApp: 0544 675 16 51" },
+      { label: "İletişim Hattı", val: "(322) 503 88 88 • WhatsApp: 0532 208 04 83" },
     ],
     faqs: [
       {
@@ -604,8 +613,8 @@ const ROUTES = [
     path: "/iletisim",
     title: "İletişim, Adres & Hızlı Arıza | Stil Asansör — Çukurova",
     description:
-      "Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana. Tel: +90 (322) 503 88 88 • WhatsApp: +90 544 675 16 51 • info@stilasansor.com.tr",
-    keywords: "stil asansör iletişim, mahfesığmaz asansör, 0322 503 88 88, 0544 675 16 51",
+      "Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana. Tel: +90 (322) 503 88 88 • WhatsApp: +90 532 208 04 83 • info@stilasansor.com.tr",
+    keywords: "stil asansör iletişim, mahfesığmaz asansör, 0322 503 88 88, 0532 208 04 83",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
     geoPosition: "37.0314633;35.3113605",
@@ -616,7 +625,7 @@ const ROUTES = [
     specsTitle: "İletişim Kanalları",
     specs: [
       { label: "Açık Adres", val: "Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana" },
-      { label: "Merkez & WhatsApp", val: "+90 (322) 503 88 88 • +90 544 675 16 51" },
+      { label: "Merkez & WhatsApp", val: "+90 (322) 503 88 88 • +90 532 208 04 83" },
       { label: "E-Posta", val: "info@stilasansor.com.tr" },
     ],
     faqs: [],
@@ -675,7 +684,7 @@ const ROUTES = [
     ],
     h1: "Hastane & Sağlık Kurumları (Özel Sağlık • Metro • Güney Adana)",
     summary:
-      "AISI 304 antibakteriyel sedye asansörleri ve Hızlı kesintisiz hastane öncelikli bakım referanslarımız.",
+      "AISI 304 antibakteriyel sedye asansörleri ve kesintisiz hastane öncelikli bakım referanslarımız.",
     specsTitle: "Sağlık Kurumları",
     specs: [
       { label: "Hastane & Klinikler", val: "Özel Adana Sağlık, Metro, Güney Adana Hastaneleri & 3 Cerrahi Tıp Merkezi" },
@@ -843,14 +852,14 @@ function buildSemanticHTML(route) {
       <section class="prerender-cta" style="margin-top:3.5rem;padding:2.5rem;background:#0f172a;border-radius:1rem;color:#ffffff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
         <div>
           <h3 style="font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;color:#ffffff;">Ücretsiz Kuyu Keşfi &amp; Bakım Teklifi Alın</h3>
-          <p style="color:#94a3b8;font-size:0.95rem;margin:0;">Sabit Hat: +90 (322) 503 88 88 veya WhatsApp: 0544 675 16 51</p>
+          <p style="color:#94a3b8;font-size:0.95rem;margin:0;">Sabit Hat: +90 (322) 503 88 88 veya WhatsApp: 0532 208 04 83</p>
         </div>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
           <a href="/hesaplama" style="display:inline-block;padding:0.85rem 1.5rem;background:#0284c7;color:#ffffff;text-decoration:none;border-radius:0.5rem;font-weight:700;">
             Online Keşif Robotu
           </a>
-          <a href="https://wa.me/905446751651" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.85rem 1.5rem;background:#10b981;color:#ffffff;text-decoration:none;border-radius:0.5rem;font-weight:700;">
-            WhatsApp: 0544 675 16 51
+          <a href="https://wa.me/905322080483" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.85rem 1.5rem;background:#10b981;color:#ffffff;text-decoration:none;border-radius:0.5rem;font-weight:700;">
+            WhatsApp: 0532 208 04 83
           </a>
         </div>
       </section>
@@ -859,9 +868,9 @@ function buildSemanticHTML(route) {
     <footer class="prerender-footer" style="background:#040f26;color:#94a3b8;padding:3rem 2rem;border-top:1px solid #1e293b;margin-top:4rem;font-family:'Inter','Plus Jakarta Sans',system-ui,-apple-system,sans-serif;font-size:0.875rem;">
       <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;">
         <div>
-          <strong style="color:#ffffff;font-size:1.1rem;display:block;margin-bottom:0.75rem;">STİL ASANSÖR — ADANA STİL ASANSÖRLERİ</strong>
+          <strong style="color:#ffffff;font-size:1.1rem;display:block;margin-bottom:0.75rem;">STİL ASANSÖR</strong>
           <p style="margin:0.25rem 0;">Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana</p>
-          <p style="margin:0.25rem 0;">Merkez Tel: +90 (322) 503 88 88 • WhatsApp: +90 544 675 16 51</p>
+          <p style="margin:0.25rem 0;">Merkez Tel: +90 (322) 503 88 88 • WhatsApp: +90 532 208 04 83</p>
           <p style="margin:0.25rem 0;">E-Posta: info@stilasansor.com.tr</p>
         </div>
         <div>
@@ -965,7 +974,7 @@ function buildJSONLDSchemas(route) {
           "@type": "HowToStep",
           position: 3,
           name: "Anında Keşif Talebi",
-          text: "Oluşturulan kuyu/bakım özetini 0544 675 16 51 WhatsApp hattımıza ileterek ücretsiz keşif planlayın.",
+          text: "Oluşturulan kuyu/bakım özetini 0532 208 04 83 WhatsApp hattımıza ileterek ücretsiz keşif planlayın.",
         },
       ],
     });

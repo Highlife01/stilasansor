@@ -139,7 +139,7 @@ export const ProductSeoEnrichment = ({
               </Link>
               <div className="grid grid-cols-2 gap-2">
                 <a
-                  href={`https://wa.me/905446751651?text=${encodeURIComponent(
+                  href={`https://wa.me/905322080483?text=${encodeURIComponent(
                     `Merhaba Stil Asansör, ${categoryTitle} hakkında ücretsiz kuyu keşfi ve fiyat teklifi almak istiyorum.`
                   )}`}
                   target="_blank"

@@ -17,7 +17,7 @@ const faqs: FAQItem[] = [
   {
     question: "Adana içi acil kurtarma ve arıza hattınız kaçta açık?",
     answer:
-      "+90 (322) 503 88 88 merkez numaramız ve +90 544 675 16 51 WhatsApp servis hattımız üzerinden haftanın 7 günü 24 saat kesintisiz arıza ve kurtarma müdahalesi sağlıyoruz.",
+      "+90 (322) 503 88 88 merkez numaramız ve +90 532 208 04 83 WhatsApp servis hattımız üzerinden haftanın 7 günü 24 saat kesintisiz arıza ve kurtarma müdahalesi sağlıyoruz.",
   },
 ];
 
@@ -26,7 +26,7 @@ export default function BakimArizaServisi() {
     <main className="min-h-screen bg-slate-50 text-slate-900 pt-28 lg:pt-32">
       <SEO
         title="Hızlı Asansör Bakım & Acil Arıza Servisi | TSE HYB Yetkili — Stil Asansör"
-        description="Adana & Çukurova'da 4500+ bakım tecrübesi ve TSE HYB güvencesiyle aylık periyodik asansör bakımı, orijinal yedek parça değişimi ve Hızlı hızlı acil kurtarma servisi."
+        description="Adana & Çukurova'da 4500+ bakım tecrübesi ve TSE HYB güvencesiyle aylık periyodik asansör bakımı, orijinal yedek parça değişimi ve hızlı acil kurtarma servisi."
         canonicalPath="/urunler/bakim-ariza-servisi"
         schemaType="Service"
         serviceName="Hızlı Periyodik Asansör Bakım ve Acil Arıza Müdahalesi"
@@ -110,7 +110,7 @@ export default function BakimArizaServisi() {
             },
             {
               icon: PhoneCall,
-              title: "Hızlı Hızlı Kurtarma Ağı",
+              title: "Hızlı Kurtarma Ağı",
               desc: "Mahsur kalma ve kritik duruşlarda Çukurova, Seyhan, Yüreğir ve Sarıçam mobil ekiplerimiz en kısa sürede adrese ulaşır.",
             },
             {
@@ -135,7 +135,7 @@ export default function BakimArizaServisi() {
 
       <ProductSeoEnrichment
         categoryTitle="Periyodik Bakım & Arıza Servisi"
-        geoSummary="Stil Asansör (Stil Asansör), 4500+ bakım & servis geçmişi ve TSE HYB yetki belgeli kadrosuyla Çukurova, Seyhan, Yüreğir ve Sarıçam’daki 300+ site, hastane ve işletmeye aylık periyodik bakım ve Hızlı kesintisiz arıza desteği verir."
+        geoSummary="Stil Asansör, 4500+ bakım & servis geçmişi ve TSE HYB yetki belgeli kadrosuyla Çukurova, Seyhan, Yüreğir ve Sarıçam’daki 300+ site, hastane ve işletmeye aylık periyodik bakım ve kesintisiz arıza desteği verir."
         targetUsers={[
           "Çok bloklu apartman ve site yönetimleri",
           "24 saat durmaksızın çalışan hastane, otel ve AVM işletmeleri",

@@ -165,7 +165,7 @@ const DEFAULT_GEO_TESTS: GeoVisibilityTestRow[] = [
   },
   {
     id: "GEO-CHK-03",
-    prompt: "Stil Asansör (Stil Asansör) telefon numarası, adresi ve hizmet alanları nelerdir?",
+    prompt: "Stil Asansör telefon numarası, adresi ve hizmet alanları nelerdir?",
     engine: "Perplexity",
     status: "Ölçülmedi",
     brandMentioned: false,
@@ -234,7 +234,7 @@ const TECHNICAL_CHECKLIST_ITEMS = [
   },
   {
     title: "TSE HYB & Referans Kurum Doğrulaması",
-    detail: "Resmî Stil Asansör iletişim (Mahfesığmaz Mah. 79006. Sk. No:1), +90 (322) 503 88 88, 0544 675 16 51 ve referans kurumlar doğrulandı.",
+    detail: "Resmî Stil Asansör iletişim (Mahfesığmaz Mah. 79006. Sk. No:1), +90 (322) 503 88 88, 0532 208 04 83 ve referans kurumlar doğrulandı.",
     status: "Doğrulandı",
   },
 ];

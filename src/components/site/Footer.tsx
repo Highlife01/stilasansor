@@ -9,10 +9,6 @@ import {
   Lock,
   FileText,
   X,
-  Calculator,
-  PackageSearch,
-  BookOpen,
-  Cpu,
   MessageCircle,
   Clock,
 } from "lucide-react";
@@ -28,81 +24,6 @@ export const Footer = () => {
   return (
     <footer className="border-t border-slate-800 bg-[#040f26] text-slate-200 pt-12 pb-10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 overflow-hidden">
-        {/* Quick Access & Utility Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pb-10 mb-10 border-b border-slate-800/90">
-          <Link
-            to="/hesaplama"
-            className="group flex items-center justify-between gap-3 rounded-2xl bg-slate-900/80 hover:bg-sky-950/70 border border-slate-800 hover:border-sky-700/70 p-4 transition-all"
-          >
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
-                <Calculator className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="text-xs font-bold text-white group-hover:text-sky-300 transition-colors">
-                  Keşif &amp; Bakım Robotu
-                </div>
-                <div className="text-[11px] text-slate-400">Online Asansör Teklifi Hesapla</div>
-              </div>
-            </div>
-            <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-sky-400 shrink-0 transition-colors" />
-          </Link>
-
-          <Link
-            to="/siparis-takip"
-            className="group flex items-center justify-between gap-3 rounded-2xl bg-slate-900/80 hover:bg-emerald-950/50 border border-slate-800 hover:border-emerald-700/60 p-4 transition-all"
-          >
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-                <PackageSearch className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
-                  Canlı Montaj &amp; Arıza Takibi
-                </div>
-                <div className="text-[11px] text-slate-400">Kuyu Kurulum &amp; Servis Durumu</div>
-              </div>
-            </div>
-            <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-emerald-400 shrink-0 transition-colors" />
-          </Link>
-
-          <Link
-            to="/rehber"
-            className="group flex items-center justify-between gap-3 rounded-2xl bg-slate-900/80 hover:bg-amber-950/40 border border-slate-800 hover:border-amber-700/60 p-4 transition-all"
-          >
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
-                <BookOpen className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
-                  Asansör Mevzuat &amp; Bakım Rehberi
-                </div>
-                <div className="text-[11px] text-slate-400">MRL, Yeşil Etiket &amp; Kuyu Ölçüleri</div>
-              </div>
-            </div>
-            <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-amber-400 shrink-0 transition-colors" />
-          </Link>
-
-          <Link
-            to="/uretim-teknolojisi"
-            className="group flex items-center justify-between gap-3 rounded-2xl bg-slate-900/80 hover:bg-indigo-950/50 border border-slate-800 hover:border-indigo-700/60 p-4 transition-all"
-          >
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
-                <Cpu className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
-                  Mühendislik &amp; Güvenlik Süreci
-                </div>
-                <div className="text-[11px] text-slate-400">TS EN 81-20, VVVF &amp; 6 Aşama Test</div>
-              </div>
-            </div>
-            <ArrowUpRight className="h-4 w-4 text-slate-500 group-hover:text-indigo-400 shrink-0 transition-colors" />
-          </Link>
-        </div>
-
         {/* Main 5-Column Footer Navigation Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 pb-12 border-b border-slate-800/90">
           {/* Col 1: Brand Credential */}
@@ -111,7 +32,7 @@ export const Footer = () => {
               <Logo size="lg" showSubtitle={false} theme="dark" />
             </Link>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-              Stil Asansör (Stil Asansör) olarak 20 yılı aşkın mühendislik deneyimimizle insan, yük, panoramik, sedye ve villa asansörleri montajı ile Hızlı periyodik bakım ve yeşil etiket revizyon hizmetleri sunuyoruz.
+              Stil Asansör olarak 20 yılı aşkın mühendislik deneyimimizle insan, yük, panoramik, sedye ve villa asansörleri montajı ile Hızlı periyodik bakım ve yeşil etiket revizyon hizmetleri sunuyoruz.
             </p>
             <div className="inline-flex items-center gap-2 text-[11px] text-sky-300 font-semibold bg-sky-950/70 px-3 py-2 rounded-xl border border-sky-800/80">
               <ShieldCheck className="h-4 w-4 shrink-0 text-sky-400" />
@@ -260,8 +181,13 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/bolgeler/gaziantep-asansor-servisi" className="hover:text-sky-400 transition-colors">
-                  Gaziantep Sanayi &amp; Proje
+                <Link to="/bolgeler/nigde-asansor-hizmetleri" className="hover:text-sky-400 transition-colors">
+                  Niğde Asansör Hizmetleri
+                </Link>
+              </li>
+              <li>
+                <Link to="/bolgeler/kayseri-asansor-sistemleri" className="hover:text-sky-400 transition-colors">
+                  Kayseri Asansör Sistemleri
                 </Link>
               </li>
               <li>
@@ -297,15 +223,25 @@ export const Footer = () => {
                 </a>
               </li>
               <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-sky-400 shrink-0" />
+                <a
+                  href="tel:+905322080483"
+                  onClick={() => trackConversion("phone_click", "Footer Mobile Link")}
+                  className="hover:text-white transition-colors font-semibold"
+                >
+                  0532 208 04 83
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
                 <MessageCircle className="h-4 w-4 text-emerald-400 shrink-0" />
                 <a
-                  href="https://wa.me/905446751651"
+                  href="https://wa.me/905322080483"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackConversion("whatsapp_click", "Footer WhatsApp Link")}
                   className="text-emerald-400 hover:text-emerald-300 transition-colors font-semibold"
                 >
-                  0544 675 16 51 (WhatsApp)
+                  WhatsApp: 0532 208 04 83
                 </a>
               </li>
               <li className="flex items-center gap-2">
@@ -316,7 +252,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-slate-400 text-xs pt-0.5">
                 <Clock className="h-3.5 w-3.5 text-sky-400 shrink-0" />
-                <span>Acil Müdahale: Planlı & Hızlı Servis</span>
+                <span>Servis Saatleri: Pzt – Cmt 08:30 – 18:30</span>
               </li>
             </ul>
           </div>
@@ -325,7 +261,7 @@ export const Footer = () => {
         {/* Bottom Legal & Admin Link Bar */}
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
-            © {new Date().getFullYear()} Stil Asansör — Stil Asansör.{" "}
+            © {new Date().getFullYear()} Stil Asansör.{" "}
             {t("footerRights", "Tüm hakları saklıdır.")}
           </p>
           <div className="flex flex-wrap items-center gap-4">
@@ -388,7 +324,7 @@ export const Footer = () => {
             {legalModal === "kvkk" && (
               <div className="text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed">
                 <p>
-                  <strong className="text-slate-900">Veri Sorumlusu:</strong> Stil Asansör — Stil Asansör (Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana).
+                  <strong className="text-slate-900">Veri Sorumlusu:</strong> Stil Asansör (Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana).
                 </p>
                 <p>
                   Web sitemizdeki keşif formu, bakım hesaplama robotu ve servis takip ekranları üzerinden paylaştığınız ad-soyad, apartman/şantiye bilgisi, telefon numarası ve e-posta verileriniz; yalnızca keşif randevusu, periyodik bakım sözleşmesi ve mühendislik tekliflendirme amacıyla 6698 sayılı KVKK hükümlerine uygun işlenmektedir.
@@ -442,7 +378,7 @@ export const Footer = () => {
                   <strong className="text-slate-900">1. TSE &amp; CE Montaj Garantisi:</strong> Stil Asansör tarafından kurulan yeni nesil asansörler TS EN 81-20 ve EN 81-50 normlarında CE uygunluk beyanı ve üretici komponent garantisi ile teslim edilir.
                 </p>
                 <p>
-                  <strong className="text-slate-900">2. Aylık Periyodik Bakım &amp; Hızlı Arıza:</strong> Asansör İşletme ve Bakım Yönetmeliği uyarınca aylık koruyucu bakımlar TSE HYB belgeli teknisyenler tarafından eksiksiz yapılır; kurtarma ve arıza çağrılarına Hızlı hızlı müdahale edilir.
+                  <strong className="text-slate-900">2. Aylık Periyodik Bakım &amp; Hızlı Arıza:</strong> Asansör İşletme ve Bakım Yönetmeliği uyarınca aylık koruyucu bakımlar TSE HYB belgeli teknisyenler tarafından eksiksiz yapılır; kurtarma ve arıza çağrılarına hızlı müdahale edilir.
                 </p>
                 <p>
                   <strong className="text-slate-900">3. Yeşil Etiket Revizyon:</strong> Belediye / A-Tipi muayene kuruluşlarının raporladığı kırmızı ve sarı etiket eksiklikleri TS EN 81-80 kriterlerine uygun biçimde giderilerek yeşil etiket onayı tamamlanır.

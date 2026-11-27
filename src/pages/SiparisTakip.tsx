@@ -231,12 +231,12 @@ export default function SiparisTakip() {
             </p>
             <div className="pt-2">
               <a
-                href="https://wa.me/905446751651?text=Merhaba%20Still%20Asans%C3%B6r%2C%20proje%20ve%20servis%20durumumu%20sorgulamak%20istiyorum."
+                href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20proje%20ve%20servis%20durumumu%20sorgulamak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <Button className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6">
-                  WhatsApp Destek: 0544 675 16 51
+                  WhatsApp Destek: 0532 208 04 83
                 </Button>
               </a>
             </div>

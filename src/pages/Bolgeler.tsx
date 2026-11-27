@@ -52,7 +52,7 @@ export default function Bolgeler() {
           {
             question: "Bölgesel asansör keşfi veya kırmızı etiket raporu analizi nasıl istenir?",
             answer:
-              "+90 (322) 503 88 88 veya +90 544 675 16 51 WhatsApp hattımız üzerinden ilçe, durak sayısı veya rapor fotoğrafını ileterek ücretsiz teknik değerlendirme alabilirsiniz.",
+              "+90 (322) 503 88 88 veya +90 532 208 04 83 WhatsApp hattımız üzerinden ilçe, durak sayısı veya rapor fotoğrafını ileterek ücretsiz teknik değerlendirme alabilirsiniz.",
           },
         ]}
         breadcrumbs={[{ name: "Hizmet Bölgelerimiz", path: "/bolgeler" }]}
@@ -71,7 +71,7 @@ export default function Bolgeler() {
                 Bölgesel Servis &amp; <span className="text-gradient">Proje Ağımız</span>
               </h1>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-                Adana Çukurova&apos;daki (<strong>Mahfesığmaz Mah. 79006. Sk. No:1</strong>) merkez mühendislik üssümüzden 7 ilde sıfır MRL/hidrolik asansör montajı, kırmızı etiket revizyonu ve Hızlı periyodik bakım organizasyonu yürütüyoruz.
+                Adana Çukurova&apos;daki (<strong>Mahfesığmaz Mah. 79006. Sk. No:1</strong>) merkez mühendislik üssümüzden 7 ilde sıfır MRL/hidrolik asansör montajı, kırmızı etiket revizyonu ve aylık periyodik bakım organizasyonu yürütüyoruz.
               </p>
             </div>
             <div className="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">

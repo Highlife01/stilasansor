@@ -25,7 +25,7 @@ const reasons = [
     icon: HeadphonesIcon,
     num: "04",
     title: "Planlı & Hızlı Servis Arıza & Acil Kurtarma",
-    desc: "Adana genelindeki mobil servis araçlarımızla 4500+ periyodik bakım tecrübesi ve kabinde mahsur kalma durumlarına Hızlı hızlı müdahale.",
+    desc: "Adana genelindeki mobil servis araçlarımızla 4500+ periyodik bakım tecrübesi ve kabinde mahsur kalma durumlarına hızlı müdahale.",
   },
 ];
 

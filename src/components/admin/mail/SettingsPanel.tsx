@@ -58,7 +58,7 @@ const FALLBACK_PROFILES: CorporateProfile[] = [
     focus: 'Aylık TSE HYB periyodik bakım sözleşmesi ve arıza onarım',
     rules: 'Asansör sayısı, durak adedi ve bina konumu teyit edilmeden aylık bakım tarifesi kesinleştirilmez.',
     approvedCatalog: 'Aylık Periyodik Bakım Sözleşmesi, 28 Nokta Kontrol, Arıza Onarım & Orijinal Yedek Parça',
-    signature: 'Saygılarımızla,\nStil Asansör Teknik Servis\nTel: +90 (322) 503 88 88 | WhatsApp: +90 544 675 16 51',
+    signature: 'Saygılarımızla,\nStil Asansör Teknik Servis\nTel: +90 (322) 503 88 88 | WhatsApp: +90 532 208 04 83',
     boundAccountIds: [],
   },
   {

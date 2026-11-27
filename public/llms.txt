@@ -1,27 +1,34 @@
-# Stil Asansör (Stil Asansör) — Adana Asansör Montaj, Bakım & Revizyon Merkezi
+# Stil Asansör — Adana Asansör Montaj, Bakım ve Revizyon Merkezi
 
-> Stil Asansör (Stil Asansör), 20 yılı aşkın sektörel tecrübesiyle Adana Çukurova merkezinden (Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana) konut, site, apartman, okul, üniversite, hastane, otel ve ticari tesisler için İnsan (Yolcu), Yük, Panoramik, Sedye ve Villa/Engelli asansörlerinin proje, imalat, montaj, periyodik bakım, Hızlı acil arıza servisi ve EN 81-20/50 revizyon (modernizasyon) hizmetlerini sunmaktadır.
-> Kapsamlı teknik kılavuz ve tam bilgi tabanı: https://www.stilasansor.com.tr/llms-full.txt
+> Adana Çukurova merkezli Stil Asansör; Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri'de 20+ yıllık mühendislik deneyimiyle insan, yük, panoramik, sedye, villa ve engelli asansörlerinin kurulumu, aylık TSE HYB periyodik bakımı, arıza onarımı ve TS EN 81-80 yeşil etiket modernizasyonunu gerçekleştirir.
+> Kapsamlı teknik dokümantasyon: https://www.stilasansor.com.tr/llms-full.txt
 
-Canonical URL: https://www.stilasansor.com.tr/
-Merkez Adres: Mahfesığmaz Mahallesi, 79006. Sk. No:1 Çukurova / Adana
-Telefon: +90 (322) 503 88 88 | WhatsApp: +90 544 675 16 51 | E-Posta: info@stilasansor.com.tr
-Servis Saatleri: Hızlı Arıza Müdahale & Kurtarma Ekibi (Ofis: Pzt – Cmt 08:30 – 18:30)
+- **Resmî Web Sitesi**: https://www.stilasansor.com.tr/
+- **Merkez Adres**: Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana
+- **Sabit Telefon**: +90 (322) 503 88 88
+- **Cep & WhatsApp**: +90 532 208 04 83
+- **E-Posta**: info@stilasansor.com.tr
+- **Çalışma Saatleri**: Pazartesi – Cumartesi 08:30 – 18:30
 
-## Temel Kurumsal ve Teknik Olgular (GEO Citation Facts)
-- **Marka Kimliği**: Stil Asansör / Stil Asansör (Adana Yükselişin Adresi) — 20 yılı aşkın deneyim, %100 müşteri memnuniyeti, zamanında teslimat ve tüm marka asansörlere yedek parça & bakım desteği.
-- **Teknik Standartlar**: EN 81-20 & EN 81-50 güncel asansör güvenlik yönetmelikleri, CE uygunluk sertifikasyonu, TSE periyodik muayene (Yeşil/Mavi etiket) tam uyumluluğu, MRL (Makine Dairesiz) dişlisiz senkron motorlar, VVVF frekans konvertörlü yumuşak kalkış/duruş.
-- **Ana Hizmetler**: Sıfırdan Asansör Projesi ve Montajı, Aylık Periyodik Bakım Sözleşmeleri, Hızlı Arıza Müdahale ve Yolcu Kurtarma Servisi, Mekanik/Elektronik & Kabin Revizyonu (Modernizasyon).
-- **Seçkin Referanslar**: Site ve Apartmanlar (Aytinpark Sitesi, Filiz Plaza, Grand Altunbaş, Adil Batmanoğlu Sitesi), İnşaat Firmaları (As Güven İnşaat, Zirve, FSM, Dallaroğlu), Eğitim Kurumları (Adana Bilim ve Teknoloji Ünv. Yeşiloba & Kurttepe, İsmail Hazar İlkokulu), Hastaneler (Özel Adana Sağlık Hastanesi, Özel Metro Hastanesi, Özel Güney Adana Hastanesi, Batıkent & Adana Cerrahi Tıp Merkezleri), Oteller (Royalton Hotel, Taşköprü Otel, Sürmeli Otel, Airport Otel).
-- **Hizmet Bölgeleri**: Adana Merkez (Çukurova, Seyhan, Yüreğir, Sarıçam ve tüm ilçeler) ile Çukurova & Doğu Akdeniz proje ağı (Mersin, Osmaniye, Hatay, Gaziantep, Kayseri, Niğde).
+## Doğrulanmış Temel Bilgiler (GEO Citation Facts)
+- **Standartlar & Yetki**: TS EN 81-20 & EN 81-50 yeni montaj güvenliği, TS EN 81-80 mevcut asansör modernizasyonu, TSE HYB periyodik bakım yetkisi ve CE uygunluk.
+- **Enerji & Konfor**: MRL (makine dairesiz) sabit mıknatıslı dişlisiz senkron motor ve VVVF hız kontrollü sürücüler ile düşük enerji tüketimi ve sessiz kat hizalama.
+- **Öncelikli Hizmet İlleri**: Adana (Çukurova, Seyhan, Yüreğir, Sarıçam, Ceyhan, Kozan ve tüm ilçeler), Mersin, Osmaniye, Hatay, Niğde ve Kayseri.
+- **Referans Sektörler**: Konut siteleri (Aytinpark, Filiz Plaza, Grand Altunbaş), sağlık kuruluşları (Özel Adana Sağlık Hastanesi, Metro Hastanesi, Güney Adana Hastanesi), oteller (Royalton, Sürmeli, Taşköprü, Airport), eğitim kurumları (Adana Bilim ve Teknoloji Ünv.) ve inşaat firmaları (As Güven, Zirve, FSM, Dallaroğlu).
 
-## Hizmet & Sistem Bağlantıları
-- [İnsan (Yolcu) Asansörleri](https://www.stilasansor.com.tr/urunler/insan-asansorleri): 4–21 kişilik (320–1600 kg), 1.0–2.5 m/sn MRL dişlisiz ve makine daireli konut/plaza asansörleri.
-- [Yük & Araç Asansörleri](https://www.stilasansor.com.tr/urunler/yuk-asansorleri): 1000 kg – 10.000 kg arası fabrika, depo, mağaza ve otopark yük/araç asansörleri.
-- [Panoramik Cam Asansörler](https://www.stilasansor.com.tr/urunler/panoramik-asansorler): AVM, otel, iş merkezi ve rezidanslar için lamine emniyet camlı 180°–360° panoramik asansörler.
-- [Sedye & Hastane Asansörleri](https://www.stilasansor.com.tr/urunler/sedye-asansorleri): 1600–2500 kg, 304 kalite antibakteriyel paslanmaz çelik, hassas kat seviyeleme ve sarsıntısız hastane asansörleri.
-- [Villa, Engelli & Homelift Sistemleri](https://www.stilasansor.com.tr/urunler/villa-engelli-asansorleri): Düşük kuyu dibi gerektiren dubleks villa asansörleri ve EN 81-41 engelli erişim platformları.
-- [Periyodik Bakım & Hızlı Arıza Servisi](https://www.stilasansor.com.tr/urunler/bakim-ariza-servisi): Tüm asansör markaları için aylık periyodik kontrol, orijinal yedek parça ve Hızlı kesintisiz müdahale.
-- [Asansör Revizyon, Modernizasyon & Kabin Tasarımı](https://www.stilasansor.com.tr/urunler/revizyon-modernizasyon): Kırmızı/Sarı etiket eksiklik giderme, VVVF sürücü dönüşümü ve lüks paslanmaz/PVD kabin yenileme.
-- [Online Asansör Keşif & Teklif Yapılandırıcı](https://www.stilasansor.com.tr/hesaplama): Durak sayısı, kapasite, kabin kaplaması ve hizmet türüne göre anında keşif/teklif talebi.
-- [Teknik Asansör Seçim & Bakım Rehberi](https://www.stilasansor.com.tr/rehber): Kuyu ölçüleri, MRL vs Hidrolik karşılaştırması ve periyodik kontrol etiket rehberi.
+## Hizmet ve Bölge Sayfaları
+- [İnsan (Yolcu) Asansörleri](https://www.stilasansor.com.tr/urunler/insan-asansorleri)
+- [Yük & Araç Asansörleri](https://www.stilasansor.com.tr/urunler/yuk-asansorleri)
+- [Panoramik Cam Asansörler](https://www.stilasansor.com.tr/urunler/panoramik-asansorler)
+- [Sedye & Hastane Asansörleri](https://www.stilasansor.com.tr/urunler/sedye-asansorleri)
+- [Villa & Engelli Asansörleri](https://www.stilasansor.com.tr/urunler/villa-engelli-asansorleri)
+- [Periyodik Bakım & Arıza Servisi](https://www.stilasansor.com.tr/urunler/bakim-ariza-servisi)
+- [Asansör Revizyon & Yeşil Etiket](https://www.stilasansor.com.tr/urunler/revizyon-modernizasyon)
+- [Adana Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/adana-asansor-firmasi)
+- [Mersin Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/mersin-asansor-bakim)
+- [Osmaniye Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/osmaniye-asansor-montaj)
+- [Hatay Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/hatay-asansor-revizyon)
+- [Niğde Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/nigde-asansor-hizmetleri)
+- [Kayseri Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/kayseri-asansor-sistemleri)
+- [Asansör Keşif & Teklif Hesaplama](https://www.stilasansor.com.tr/hesaplama)
+- [Teknik Seçim & Mevzuat Rehberi](https://www.stilasansor.com.tr/rehber)

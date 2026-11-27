@@ -76,7 +76,7 @@ export function sha256Hex(message: string): string {
     .join("");
 }
 
-/** Extract canonical 10-digit Turkish national number (e.g. 5446751651) when valid. */
+/** Extract canonical 10-digit Turkish national number (e.g. 5322080483) when valid. */
 export function normalizeTrPhone10(phone: string): string {
   const digits = (phone || "").replace(/\D+/g, "");
   if (digits.length === 12 && digits.startsWith("90")) {

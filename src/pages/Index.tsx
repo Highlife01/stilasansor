@@ -1,10 +1,7 @@
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
-import { TrustCertifications } from "@/components/site/TrustCertifications";
 import { Stats } from "@/components/site/Stats";
 import { Services } from "@/components/site/Services";
-import { WhyStillAsansor } from "@/components/site/WhyStillAsansor";
-import { ProductionTech } from "@/components/site/ProductionTech";
 import { QualityProcessFlow } from "@/components/site/QualityProcessFlow";
 import { Projects } from "@/components/site/Projects";
 import { Testimonials } from "@/components/site/Testimonials";
@@ -30,19 +27,16 @@ const Index = () => {
           "adana asansör montajı",
           "adana asansör tamiri",
           "adana asansör fiyatları",
+          "mersin asansör bakım servisi",
           "yeşil etiket asansör revizyon",
-          "mrl dişlisiz yolcu asansörü",
-          "mersin osmaniye hatay asansör",
+          "osmaniye hatay niğde kayseri asansör",
         ]}
         faqs={HOME_GEO_FAQS}
       />
       <Navbar />
       <Hero />
-      <TrustCertifications />
       <Stats />
       <Services />
-      <WhyStillAsansor />
-      <ProductionTech />
       <QualityProcessFlow />
       <Projects />
       <Testimonials />

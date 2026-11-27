@@ -395,7 +395,7 @@ const PRODUCT_VARIATION_SEEDS: ReadonlyArray<
   ["10 duraklı site asansörü bakım teklifi adana", "B_BAKIM_ARIZA", "B. Periyodik Bakım & Arıza Servisi", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi", "islem"],
   ["apartman asansör kapı arızası tamiri adana", "B_BAKIM_ARIZA", "B. Periyodik Bakım & Arıza Servisi", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi", "islem"],
   ["asansör kart arızası ve enkoder kalibrasyonu", "B_BAKIM_ARIZA", "B. Periyodik Bakım & Arıza Servisi", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi", "bilgi"],
-  ["asansörde mahsur kalma Hızlı acil ekip adana", "B_BAKIM_ARIZA", "B. Periyodik Bakım & Arıza Servisi", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi", "islem"],
+  ["asansörde mahsur kalma hızlı ekip adana", "B_BAKIM_ARIZA", "B. Periyodik Bakım & Arıza Servisi", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi", "islem"],
   ["asansör halat kopması ve kasnak aşınması kontrolü", "B_BAKIM_ARIZA", "B. Periyodik Bakım & Arıza Servisi", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi", "bilgi"],
   ["asansör kat seviyeleme hatası giderme", "B_BAKIM_ARIZA", "B. Periyodik Bakım & Arıza Servisi", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi", "islem"],
   ["asansör kırmızı etiket 60 gün yasal süre uzatması", "C_REVIZYON_ETIKET", "C. Yeşil Etiket & EN 81-80 Revizyon", "/urunler/revizyon-modernizasyon", "/urunler/revizyon-modernizasyon", "bilgi"],
@@ -424,7 +424,7 @@ const PRODUCT_VARIATION_SEEDS: ReadonlyArray<
   ["adana kat mülkiyeti kanunu asansör yenileme kararı", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/rehber", "/rehber", "bilgi"],
   ["asansör avan projesi iskan ruhsatı için zorunlu mu", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/rehber", "/rehber", "bilgi"],
   ["son kat tavan yüksekliği düşük binaya en 81-21 asansör", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/rehber", "/rehber", "bilgi"],
-  ["stil asansör 0544 675 16 51 whatsapp teklif", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/iletisim", "/iletisim", "navigasyon"],
+  ["stil asansör 0532 208 04 83 whatsapp teklif", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/iletisim", "/iletisim", "navigasyon"],
   ["stil asansör kurumsal belge tse ce sertifikaları", "L_GEO_AI", "L. GEO / AI Teknik Soru & Mevzuat Rehberi", "/hakkimizda", "/hakkimizda", "navigasyon"],
 ];
 

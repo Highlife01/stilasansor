@@ -5,10 +5,10 @@
       "@type": "WebSite",
       "@id": "https://www.stilasansor.com.tr/#website",
       "url": "https://www.stilasansor.com.tr/",
-      "name": "Stil Asansör — Adana Asansör Montaj, Bakım & Revizyon Merkezi",
+      "name": "Stil Asansör — Adana Asansör Montaj, Bakım ve Revizyon Merkezi",
       "alternateName": [
         "Stil Asansör",
-        "Stil Asansör",
+        "STİL ASANSÖR",
         "Stil Asansör Adana"
       ],
       "inLanguage": ["tr", "en", "ar"],
@@ -22,8 +22,9 @@
     {
       "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
       "@id": "https://www.stilasansor.com.tr/#organization",
-      "name": "Stil Asansör — Adana Asansör Montaj, Bakım & Revizyon",
-      "alternateName": ["Stil Asansör", "Stil Asansör", "Stil Asansör"],
+      "name": "Stil Asansör",
+      "legalName": "Stil Asansör Mühendislik ve Bakım Hizmetleri",
+      "alternateName": ["STİL ASANSÖR", "Stil Asansör Adana"],
       "url": "https://www.stilasansor.com.tr/",
       "logo": {
         "@type": "ImageObject",
@@ -32,7 +33,7 @@
         "height": 220
       },
       "image": "https://www.stilasansor.com.tr/assets/stilasansor-hero.jpg",
-      "description": "Adana Çukurova merkezli Stil Asansör; 20 yılı aşkın tecrübesiyle konut, site, okul, hastane, otel ve ticari yapılar için insan, yük, panoramik, sedye ve villa asansörleri montaj, periyodik bakım, hızlı arıza müdahalesi ve revizyon hizmetleri sunmaktadır.",
+      "description": "Adana Çukurova merkezli Stil Asansör; Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerinde insan, yük, panoramik, sedye ve villa asansörleri montajı, aylık TSE HYB periyodik bakım ve TS EN 81-80 yeşil etiket modernizasyonu hizmeti sunar.",
       "telephone": "+90 322 503 88 88",
       "email": "info@stilasansor.com.tr",
       "priceRange": "₺₺",
@@ -43,6 +44,18 @@
         "https://www.facebook.com/stilhas",
         "https://www.instagram.com/stillasansorleri/",
         "https://www.youtube.com/channel/UCNdXrxx9-HmfZKTSRyH9tOA"
+      ],
+      "knowsAbout": [
+        "TS EN 81-20 & EN 81-50 Asansör Montaj Standartları",
+        "TS EN 81-80 Kırmızı ve Sarı Etiket Revizyonu",
+        "MRL Makine Dairesiz Dişlisiz Asansör Sistemleri",
+        "TSE HYB Aylık Periyodik Bakım ve Arıza Servisi",
+        "Hastane Sedye, Yük, Araç, Villa ve Engelli Asansörleri"
+      ],
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "TSE Hizmet Yeterlilik Belgesi (TSE HYB)" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "CE Uygunluk & TS EN 81-20 / 81-50" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "TS EN 81-80 Modernizasyon" }
       ],
       "address": {
         "@type": "PostalAddress",
@@ -60,9 +73,9 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "00:00",
-          "closes": "23:59"
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:30",
+          "closes": "18:30"
         }
       ],
       "contactPoint": [
@@ -70,15 +83,15 @@
           "@type": "ContactPoint",
           "telephone": "+90-322-503-88-88",
           "contactType": "customer service",
-          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
+          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
           "availableLanguage": ["Turkish", "English", "Arabic"]
         },
         {
           "@type": "ContactPoint",
-          "telephone": "+90-544-675-16-51",
-          "contactType": "sales",
+          "telephone": "+90-532-208-04-83",
+          "contactType": "technical support",
           "contactOption": "WhatsApp",
-          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
+          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
           "availableLanguage": ["Turkish", "English", "Arabic"]
         }
       ]

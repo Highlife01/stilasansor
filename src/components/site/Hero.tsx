@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowRight, ShieldCheck, Sparkles, Award, Calculator, CheckCircle2, MessageCircle } from "lucide-react";
+import { ArrowRight, Calculator, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { submitPublicLead } from "@/lib/adminStorage";
@@ -171,7 +171,7 @@ export const Hero = () => {
         `• Hız & Kapı Tipi: ${speedSpec} / ${doorType}\n\n` +
         `Ücretsiz kuyu keşfi ve detaylı fiyat teklifi için dönüşünüzü rica ederim.`
     );
-    window.open(`https://wa.me/905446751651?text=${wpText}`, "_blank");
+    window.open(`https://wa.me/905322080483?text=${wpText}`, "_blank");
     setShowOrderInput(false);
     setCustomerName("");
     setCustomerPhone("");
@@ -217,40 +217,35 @@ export const Hero = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5 min-w-0">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200 shadow-lg max-w-full">
-              <Sparkles className="h-4 w-4 text-sky-600 shrink-0" />
-              <span className="font-display text-[11px] sm:text-xs font-bold tracking-[0.08em] uppercase text-slate-900 leading-snug">
-                {t("heroBadge", "STİL ASANSÖR • Çukurova / Adana Mühendislik Merkezi")}
-              </span>
+          <div className="lg:col-span-7 space-y-6 min-w-0">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-semibold tracking-wide">
+              <span>{t("heroBadge", "STİL ASANSÖR • Çukurova / Adana Mühendislik Merkezi")}</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] break-words">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.1] tracking-tight text-white break-words">
               {t("heroTitle1", "Adana ve Çevre İllerde")}{" "}
-              <span className="bg-gradient-to-r from-sky-200 via-sky-300 to-cyan-200 bg-clip-text text-transparent">
+              <span className="text-sky-300">
                 {t("heroTitleHighlight", "Profesyonel Asansör")}
               </span>{" "}
-              <span className="text-emerald-300">
-                {t("heroTitleHighlight2", "Çözümleri")}
-              </span>
+              {t("heroTitleHighlight2", "Çözümleri")}
             </h1>
 
-            <p className="text-base sm:text-lg text-white max-w-2xl leading-relaxed font-medium bg-slate-900/55 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-white/20 shadow-xl">
-              Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri&apos;de <strong>20 yılı aşkın tecrübemizle</strong>; insan, yük, panoramik, hastane sedye ve villa asansörlerinin projelendirme &amp; montajını, TS EN 81-80 modernizasyonunu ve 4500+ periyodik bakım &amp; arıza onarımını tek merkezden yürütüyoruz.
+            <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+              Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri&apos;de 20 yılı aşkın tecrübemizle insan, yük, panoramik, hastane ve villa asansörlerinin montajını, TS EN 81-80 modernizasyonunu ve aylık periyodik bakımını tek elden yürütüyoruz.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link to="/iletisim">
                 <Button
                   size="lg"
-                  className="rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold px-7 h-12 text-sm sm:text-base shadow-[0_10px_30px_rgba(14,165,233,0.45)] group transition-all"
+                  className="rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-7 h-12 text-sm sm:text-base shadow-lg group transition-all"
                 >
                   {t("heroCtaQuote", "Ücretsiz Kuyu Keşfi İste")}
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
               <a
-                href="https://wa.me/905446751651?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulum%2C%20bak%C4%B1m%20veya%20revizyon%20i%C3%A7in%20teklif%20almak%20istiyorum."
+                href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulum%2C%20bak%C4%B1m%20veya%20revizyon%20i%C3%A7in%20teklif%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackConversion("whatsapp_click", "Hero WhatsApp CTA")}
@@ -258,37 +253,12 @@ export const Hero = () => {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full border-emerald-400/80 bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold px-6 h-12 text-sm sm:text-base backdrop-blur-md shadow-lg"
+                  className="rounded-full border-emerald-400/70 bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold px-6 h-12 text-sm sm:text-base shadow-lg"
                 >
                   <MessageCircle className="mr-2 h-4 w-4" />
-                  WhatsApp: 0544 675 16 51
+                  WhatsApp: 0532 208 04 83
                 </Button>
               </a>
-            </div>
-
-            <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl">
-              {[
-                { icon: ShieldCheck, label: "TS EN 81-20 / CE", sub: "Tam Güvenlik Normu" },
-                { icon: Award, label: "20+ Yıl Deneyim", sub: "100+ Sıfır Kurulum" },
-                { icon: Sparkles, label: "4500+ Bakım", sub: "300+ Apartman & Kurum" },
-                { icon: CheckCircle2, label: "Hızlı Acil Servis", sub: "Hızlı Kurtarma Ekibi" },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.label}
-                    className="flex items-center gap-2.5 bg-white/95 backdrop-blur-md rounded-xl p-2.5 border border-slate-200 shadow-md"
-                  >
-                    <div className="h-8 w-8 rounded-lg bg-sky-50 border border-sky-200 grid place-items-center text-sky-600 shrink-0">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[11px] font-bold text-slate-900 truncate">{item.label}</div>
-                      <div className="text-[10px] text-slate-600 font-medium truncate">{item.sub}</div>
-                    </div>
-                  </div>
-                );
-              })}
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -296,15 +266,16 @@ export const Hero = () => {
                 {heroSlides.map((s, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => setCurrentSlide(idx)}
                     aria-label={s.badge}
                     className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === currentSlide ? "w-8 bg-sky-400" : "w-2 bg-white/50 hover:bg-white/80"
+                      idx === currentSlide ? "w-7 bg-sky-400" : "w-2 bg-white/40 hover:bg-white/75"
                     }`}
                   />
                 ))}
               </div>
-              <span className="font-display text-xs text-white font-semibold tracking-wide bg-slate-900/75 px-3 py-1 rounded-full border border-white/20">
+              <span className="text-xs text-slate-300 font-medium">
                 {heroSlides[currentSlide].badge}
               </span>
             </div>
@@ -594,7 +565,7 @@ export const Hero = () => {
                       >
                         {submittingOrder
                           ? "Hazırlanıyor..."
-                          : "WhatsApp'tan Gönder (0544 675 16 51)"}
+                          : "WhatsApp'tan Gönder (0532 208 04 83)"}
                       </Button>
                       <Button
                         type="button"

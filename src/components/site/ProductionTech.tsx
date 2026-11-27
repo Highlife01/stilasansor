@@ -80,7 +80,7 @@ export const ProductionTech = () => {
                   { label: "Güvenlik Normu", val: "TS EN 81-20" },
                   { label: "Sürüş Konforu", val: "VVVF Dişlisiz" },
                   { label: "Etiket Başarısı", val: "%100 Yeşil" },
-                  { label: "Acil Destek", val: "Hızlı Adana" },
+                  { label: "Acil Destek", val: "Adana Merkez" },
                 ].map((b) => (
                   <div
                     key={b.label}

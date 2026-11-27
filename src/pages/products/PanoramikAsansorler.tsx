@@ -64,7 +64,7 @@ export default function PanoramikAsansorler() {
                 </Button>
               </Link>
               <a
-                href="https://wa.me/905446751651?text=Merhaba%20Still%20Asans%C3%B6r%2C%20Panoramik%20Cam%20Asans%C3%B6r%20hakk%C4%B1nda%20teklif%20almak%20istiyorum."
+                href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20Panoramik%20Cam%20Asans%C3%B6r%20hakk%C4%B1nda%20teklif%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackConversion("whatsapp_click", "PanoramikAsansorler WhatsApp")}
@@ -75,7 +75,7 @@ export default function PanoramikAsansorler() {
                   className="rounded-xl border-emerald-500 text-emerald-700 hover:bg-emerald-50 font-bold text-xs sm:text-sm h-12 px-6"
                 >
                   <MessageCircle className="mr-2 h-4 w-4" />
-                  WhatsApp: 0544 675 16 51
+                  WhatsApp: 0532 208 04 83
                 </Button>
               </a>
             </div>

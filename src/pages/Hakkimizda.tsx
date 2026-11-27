@@ -11,7 +11,7 @@ export default function Hakkimizda() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900 pt-28 lg:pt-32">
       <SEO
-        title="Hakkımızda & Kurumsal | Stil Asansör — Stil Asansör"
+        title="Hakkımızda & Kurumsal | Stil Asansör"
         description="Adana Çukurova (Mahfesığmaz Mah. 79006. Sk. No:1) merkezli Stil Asansör; 20+ yıllık tecrübe, 300+ müşteri, 100+ sıfır kurulum ve 4500+ bakım ile hizmet vermektedir."
         canonicalPath="/hakkimizda"
         schemaType="AboutPage"
@@ -29,7 +29,7 @@ export default function Hakkimizda() {
             20+ Yıllık Tecrübe, Güçlü Referanslar ve <span className="text-gradient">Önce Can Güvenliği.</span>
           </h1>
           <p className="mt-4 text-slate-600 max-w-3xl text-base sm:text-lg leading-relaxed font-normal">
-            <strong className="text-slate-900 font-bold">Stil Asansör (Stil Asansör)</strong> olarak; Adana Çukurova Mahfesığmaz Mahallesi&apos;ndeki merkezimizden Türkiye geneline TS EN 81-20 ve EN 81-80 standartlarında asansör projelendirme, montaj, modernizasyon ve Hızlı periyodik bakım çözümleri sunuyoruz.
+            <strong className="text-slate-900 font-bold">Stil Asansör</strong> olarak; Adana Çukurova Mahfesığmaz Mahallesi&apos;ndeki merkezimizden Türkiye geneline TS EN 81-20 ve EN 81-80 standartlarında asansör projelendirme, montaj, modernizasyon ve aylık periyodik bakım çözümleri sunuyoruz.
           </p>
         </div>
       </section>
@@ -70,7 +70,7 @@ export default function Hakkimizda() {
                 Adana ve Çukurova bölgesinde 15.000 saati aşan saha çalışmamızla 100&apos;ün üzerinde sıfır asansör kurulumu gerçekleştirdik. Özel Adana Sağlık Hastanesi, Özel Metro Hastanesi, Adana Bilim ve Teknoloji Üniversitesi, Royalton Hotel, Aytinpark Sitesi ve As Güven İnşaat gibi öncü kurumların çözüm ortağı olmaktan gurur duyuyoruz.
               </p>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
-                Sertifikalı malzeme tedariğimiz, eğitimli mühendis/teknisyen kadromuz ve Hızlı kesintisiz arıza müdahale disiplinimizle asansörlerin sadece montajını değil, ömür boyu güvenli işletilmesini üstleniyoruz.
+                Sertifikalı malzeme tedariğimiz, eğitimli mühendis/teknisyen kadromuz ve kesintisiz arıza müdahale disiplinimizle asansörlerin sadece montajını değil, ömür boyu güvenli işletilmesini üstleniyoruz.
               </p>
 
               <div className="grid sm:grid-cols-2 gap-3 pt-2">
@@ -85,7 +85,7 @@ export default function Hakkimizda() {
                   <Phone className="h-5 w-5 text-emerald-600 shrink-0" />
                   <div>
                     <div className="text-xs font-bold text-slate-900">+90 (322) 503 88 88</div>
-                    <div className="text-[11px] text-slate-600 font-medium">WhatsApp 7/24: 0544 675 16 51</div>
+                    <div className="text-[11px] text-slate-600 font-medium">WhatsApp: 0532 208 04 83</div>
                   </div>
                 </div>
               </div>
@@ -177,12 +177,12 @@ export default function Hakkimizda() {
               </Button>
             </Link>
             <a
-              href="https://wa.me/905446751651?text=Merhaba%20Still%20Asans%C3%B6r%2C%20kurumsal%20teklif%20almak%20istiyorum."
+              href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20kurumsal%20teklif%20almak%20istiyorum."
               target="_blank"
               rel="noopener noreferrer"
             >
               <Button size="lg" variant="outline" className="rounded-full border-white text-white hover:bg-white/10 font-bold text-xs sm:text-sm">
-                WhatsApp: 0544 675 16 51
+                WhatsApp: 0532 208 04 83
               </Button>
             </a>
           </div>

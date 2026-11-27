@@ -22,7 +22,7 @@ const productLinks = [
   { label: "Panoramik Cam Asansörler", href: "/urunler/panoramik-asansorler", badge: "180° / 360°" },
   { label: "Sedye & Hastane Asansörleri", href: "/urunler/sedye-asansorleri", badge: "AISI 304 İnox" },
   { label: "Villa (Homelift) & Engelli Asansörleri", href: "/urunler/villa-engelli-asansorleri", badge: "220V / EN 81-70" },
-  { label: "Periyodik Bakım & Arıza Servisi", href: "/urunler/bakim-ariza-servisi", badge: "TSE HYB • 7/24" },
+  { label: "Periyodik Bakım & Arıza Servisi", href: "/urunler/bakim-ariza-servisi", badge: "TSE HYB Yetkili" },
   { label: "Asansör Revizyon & Yeşil Etiket", href: "/urunler/revizyon-modernizasyon", badge: "EN 81-80" },
 ];
 
@@ -60,7 +60,7 @@ export const Navbar = () => {
           <div className="flex items-center gap-5">
             <span className="flex items-center gap-1.5 font-medium">
               <ShieldCheck className="h-3.5 w-3.5 text-sky-400" />
-              TS EN 81-20 &amp; CE Belgeli Asansör Sistemleri • Hızlı Arıza &amp; Bakım
+              TS EN 81-20 &amp; CE Belgeli • TSE HYB Yetkili Bakım
             </span>
             <span className="text-slate-700">|</span>
             <span className="flex items-center gap-1.5 text-slate-300">
@@ -80,14 +80,14 @@ export const Navbar = () => {
             </a>
             <span className="text-slate-700">|</span>
             <a
-              href="https://wa.me/905446751651"
+              href="https://wa.me/905322080483"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackConversion("whatsapp_click", "Navbar Top Bar WhatsApp")}
               className="flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
             >
               <MessageCircle className="h-3.5 w-3.5" />
-              <span>WhatsApp: 0544 675 16 51</span>
+              <span>WhatsApp: 0532 208 04 83</span>
             </a>
           </div>
         </div>
@@ -205,7 +205,7 @@ export const Navbar = () => {
               className="rounded-full border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-4 text-xs h-9"
             >
               <Calculator className="h-3.5 w-3.5 mr-1.5 text-sky-600" />
-              Keşif &amp; Bakım Robotu
+              Teklif Hesapla
             </Button>
           </Link>
 

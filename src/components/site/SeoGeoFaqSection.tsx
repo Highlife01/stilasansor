@@ -5,12 +5,12 @@ import { FAQItem } from "@/components/SEO";
 
 export const HOME_GEO_FAQS: FAQItem[] = [
   {
-    question: "Stil Asansör (Stil Asansör) adresi nerededir ve hangi hizmetleri sunar?",
+    question: "Stil Asansör adresi nerededir ve hangi hizmetleri sunar?",
     answer:
-      "Stil Asansör; Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana merkez ofisinden 20+ yıllık mühendislik tecrübesiyle yeni asansör kurulumu (insan, yük, panoramik, sedye, villa/engelli), aylık periyodik bakım, Hızlı acil arıza müdahalesi ve yeşil etiket modernizasyonu sunmaktadır.",
+      "Stil Asansör; Mahfesığmaz Mahallesi, 79006. Sk. No:1, Çukurova / Adana merkez ofisinden 20+ yıllık mühendislik tecrübesiyle yeni asansör kurulumu (insan, yük, panoramik, sedye, villa/engelli), aylık periyodik bakım, hızlı arıza müdahalesi ve yeşil etiket modernizasyonu sunmaktadır.",
   },
   {
-    question: "Asansör periyodik bakımı ne sıklıkla yapılmalıdır ve Hızlı acil kurtarma var mıdır?",
+    question: "Asansör periyodik bakımı ne sıklıkla yapılmalıdır ve hızlı kurtarma var mıdır?",
     answer:
       "Asansör İşletme ve Bakım Yönetmeliği uyarınca her asansörün ayda en az 1 kez TSE HYB yetkili firma tarafından bakımdan geçirilmesi yasal zorunluluktur. Stil Asansör olarak 4500+ bakım tecrübemiz ve mobil ekiplerimizle Adana genelinde hızlı arıza ve mahsur kalma çağrılarına anında müdahale ediyoruz.",
   },
@@ -42,7 +42,7 @@ export const HOME_GEO_FAQS: FAQItem[] = [
   {
     question: "Ücretsiz kuyu keşfi, bakım sözleşmesi veya revizyon teklifi nasıl alabilirim?",
     answer:
-      "Sayfamızdaki Asansör Yapılandırıcıyı kullanabilir, +90 (322) 503 88 88 numaralı merkez hattımızı arayabilir veya 0544 675 16 51 WhatsApp hattımızdan bina/durak bilginizi yazarak aynı gün içinde keşif ve fiyat teklifi alabilirsiniz.",
+      "Sayfamızdaki Asansör Yapılandırıcıyı kullanabilir, +90 (322) 503 88 88 numaralı merkez hattımızı arayabilir veya 0532 208 04 83 WhatsApp hattımızdan bina/durak bilginizi yazarak aynı gün içinde keşif ve fiyat teklifi alabilirsiniz.",
   },
 ];
 
@@ -84,24 +84,54 @@ export const SeoGeoFaqSection = () => {
               </h2>
             </div>
 
-            <article className="geo-summary rounded-3xl bg-white p-6 border border-slate-200 shadow-sm space-y-3">
+            <article className="geo-summary rounded-3xl bg-white p-6 border border-slate-200 shadow-sm space-y-4">
               <div className="flex items-center gap-2 text-xs font-bold text-emerald-700">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>Resmi Kurumsal &amp; Teknik Özet</span>
+                <span>Kurumsal &amp; Teknik Özet</span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                <strong>Stil Asansör (Stil Asansör)</strong>, Adana Çukurova{" "}
-                <strong>Mahfesığmaz Mahallesi, 79006. Sk. No:1</strong> adresindeki merkezinden 20+ yıllık tecrübesiyle TS EN 81-20 &amp; CE belgeli insan, yük, panoramik, hastane sedye ve villa asansörleri kurulumu ile periyodik bakım ve yeşil etiket revizyon hizmetleri sunmaktadır.
+                <strong>Stil Asansör</strong>, Çukurova / Adana&apos;daki{" "}
+                <strong>Mahfesığmaz Mah. 79006. Sk. No:1</strong> merkezinden Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerine yeni montaj, TSE HYB periyodik bakım ve TS EN 81-80 yeşil etiket revizyonu hizmeti sunar.
               </p>
-              <div className="pt-2 flex flex-wrap gap-2">
+
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-[11px] sm:text-xs">
+                  <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <tr>
+                      <th className="py-2 px-3 font-bold">Hizmet</th>
+                      <th className="py-2 px-3 font-bold">Standart / Etiket</th>
+                      <th className="py-2 px-3 font-bold">Hedef Süre</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <td className="py-2 px-3 font-semibold text-slate-900">Yeni Montaj</td>
+                      <td className="py-2 px-3">TS EN 81-20 &amp; CE</td>
+                      <td className="py-2 px-3">Proje bazlı planlı</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 px-3 font-semibold text-slate-900">Etiket Revizyon</td>
+                      <td className="py-2 px-3">EN 81-80 Yeşil Etiket</td>
+                      <td className="py-2 px-3">İlk tekrar muayene</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 px-3 font-semibold text-slate-900">Bakım &amp; Arıza</td>
+                      <td className="py-2 px-3">TSE HYB Aylık Kontrol</td>
+                      <td className="py-2 px-3">Aylık periyodik</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="pt-1 flex flex-wrap gap-2">
                 <a
-                  href="https://wa.me/905446751651?text=Merhaba%20Still%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulumu%20ve%20bak%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                  href="https://wa.me/905322080483?text=Merhaba%20Stil%20Asans%C3%B6r%2C%20asans%C3%B6r%20kurulumu%20ve%20bak%C4%B1m%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
-                  WhatsApp: 0544 675 16 51
+                  WhatsApp: 0532 208 04 83
                 </a>
                 <Link
                   to="/rehber"

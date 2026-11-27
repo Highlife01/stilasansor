@@ -79,7 +79,7 @@ export default function BolgeDetay() {
                   </Button>
                 </Link>
                 <a
-                  href={`https://wa.me/905446751651?text=${encodeURIComponent(
+                  href={`https://wa.me/905322080483?text=${encodeURIComponent(
                     `Merhaba Stil Asansör, ${region.city} bölgesindeki projemiz için asansör kurulumu / bakımı / revizyon teklifi almak istiyorum.`
                   )}`}
                   target="_blank"

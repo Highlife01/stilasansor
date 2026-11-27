@@ -71,7 +71,7 @@ export const TRANSLATIONS: Record<"tr" | "en" | "ar", Partial<TranslationKeys>> 
     heroTitle2: "Mühendislik Gücü ve",
     heroTitleHighlight2: "Güvencesi.",
     heroDesc:
-      "Çukurova / Adana merkezli Stil Asansör olarak; okul, hastane, otel, iş yeri, site ve apartmanlar için EN 81-20/50 standartlarında asansör montajı, periyodik bakım, Hızlı acil arıza servisi ve modernizasyon hizmeti sunuyoruz.",
+      "Çukurova / Adana merkezli Stil Asansör olarak; okul, hastane, otel, iş yeri, site ve apartmanlar için EN 81-20/50 standartlarında asansör montajı, periyodik bakım, hızlı arıza servisi ve modernizasyon hizmeti sunuyoruz.",
     heroCtaQuote: "Ücretsiz Keşif & Teklif Al",
     heroCtaCalculator: "Asansör Keşif & Bakım Hesapla",
     heroCert1: "20+ Yıl Deneyim",
