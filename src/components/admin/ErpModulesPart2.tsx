@@ -64,7 +64,7 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
   const [stationFilter, setStationFilter] = useState<number | "all">("all");
   const [qrSearch, setQrSearch] = useState("");
   const [scrapModalOrder, setScrapModalOrder] = useState<QuoteItem | null>(null);
-  const [scrapM2Input, setScrapM2Input] = useState("1.5");
+  const [scrapQtyInput, setScrapQtyInput] = useState("1.5");
   const [scrapReasonInput, setScrapReasonInput] = useState("Sac kesim / kaynak fire kaydı");
   const [scrapStationInput, setScrapStationInput] = useState("3. 4 Köşe Kaynak & Köşe Temizleme");
 
@@ -101,7 +101,7 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
 
   const handleRecordScrap = () => {
     if (!scrapModalOrder) return;
-    const addedScrap = Math.max(0.1, Number(scrapM2Input) || 0);
+    const addedScrap = Math.max(0.1, Number(scrapQtyInput) || 0);
     const prevScrap = scrapModalOrder.scrapQty || 0;
     const totalScrap = Number((prevScrap + addedScrap).toFixed(2));
     const scrapCostAdd = Math.round(addedScrap * 650);
@@ -409,8 +409,8 @@ export const ProductionModuleView: React.FC<ProductionModuleProps> = ({
                 <input
                   type="number"
                   step="0.1"
-                  value={scrapM2Input}
-                  onChange={(e) => setScrapM2Input(e.target.value)}
+                  value={scrapQtyInput}
+                  onChange={(e) => setScrapQtyInput(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono"
                 />
               </div>
