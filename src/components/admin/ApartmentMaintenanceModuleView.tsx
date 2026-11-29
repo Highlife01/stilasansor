@@ -333,7 +333,13 @@ export const ApartmentMaintenanceModuleView: React.FC<ApartmentMaintenanceModule
       { recordCashCollection: logForm.paymentCollected }
     );
 
-    toast.success(`${targetApt.buildingName} için ${created.id} bakım tutanağı kaydedildi!`);
+    if (logForm.paymentCollected && !created.paymentCollected) {
+      toast.warning(
+        `${targetApt.buildingName} için ${created.id} bakım tutanağı kaydedildi; ancak kasa tahsilatı için Finans yetkisi gerekir.`
+      );
+    } else {
+      toast.success(`${targetApt.buildingName} için ${created.id} bakım tutanağı kaydedildi!`);
+    }
     if (alsoPrintPdf) {
       printMaintenanceReportPdf(created, targetApt);
     }
@@ -857,7 +863,11 @@ export const ApartmentMaintenanceModuleView: React.FC<ApartmentMaintenanceModule
                               <button
                                 type="button"
                                 onClick={() => {
-                                  deleteAdminApartment(apt.id);
+                                  const res = deleteAdminApartment(apt.id);
+                                  if (!res.ok) {
+                                    toast.error(res.error || "Apartman sicili silinemedi.");
+                                    return;
+                                  }
                                   toast.info(`${apt.buildingName} sicili silindi.`);
                                 }}
                                 className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400"
@@ -1341,7 +1351,11 @@ export const ApartmentMaintenanceModuleView: React.FC<ApartmentMaintenanceModule
                               <button
                                 type="button"
                                 onClick={() => {
-                                  deleteAdminMaintenanceLog(log.id);
+                                  const res = deleteAdminMaintenanceLog(log.id);
+                                  if (!res.ok) {
+                                    toast.error(res.error || "Bakım kaydı silinemedi.");
+                                    return;
+                                  }
                                   toast.info(`${log.id} bakım kaydı silindi.`);
                                 }}
                                 className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400"

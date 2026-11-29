@@ -1,7 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck, KeyRound, Eye, EyeOff, Sun, Moon, LogOut, AlertTriangle } from "lucide-react";
-import { signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "firebase/auth";
+import {
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  sendEmailVerification,
+  signOut,
+} from "firebase/auth";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
@@ -30,6 +35,21 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({
   const isSignedIn = Boolean(authState.sessionUid);
   const isResolving = isSignedIn && !authState.authResolved;
   const isUnauthorized = isSignedIn && authState.authResolved && !authState.isAuthorizedStaff;
+  const isUnverifiedEmail = isUnauthorized && Boolean(auth.currentUser && !auth.currentUser.emailVerified);
+  const [resendingVerify, setResendingVerify] = useState(false);
+
+  const handleResendVerification = async () => {
+    if (!auth.currentUser) return;
+    setResendingVerify(true);
+    try {
+      await sendEmailVerification(auth.currentUser);
+      toast.success("Doğrulama e-postası yeniden gönderildi. E-postanızı onayladıktan sonra oturumu yenileyin.");
+    } catch {
+      toast.error("Doğrulama e-postası gönderilemedi. Lütfen biraz bekleyip tekrar deneyin.");
+    } finally {
+      setResendingVerify(false);
+    }
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -139,6 +159,32 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({
               Backend personel rolü ve yetki matrisi doğrulanıyor...
             </p>
           </div>
+        ) : isUnverifiedEmail ? (
+          <div className="space-y-4 p-4 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-center">
+            <AlertTriangle className="h-10 w-10 text-amber-400 mx-auto" />
+            <h2 className="text-base font-bold text-white">E-Posta Doğrulaması Gerekli</h2>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Güvenlik kuralları gereği yönetim paneline erişebilmek için{" "}
+              <strong className="text-white">{auth.currentUser?.email}</strong> adresinizi doğrulamanız gerekir.
+              Lütfen gelen kutunuzdaki onay bağlantısına tıklayıp ardından tekrar giriş yapın.
+            </p>
+            <Button
+              type="button"
+              disabled={resendingVerify}
+              onClick={handleResendVerification}
+              className="w-full h-11 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs"
+            >
+              {resendingVerify ? "Gönderiliyor..." : "Doğrulama Bağlantısını Yeniden Gönder"}
+            </Button>
+            <Button
+              type="button"
+              onClick={handleUnauthorizedSignOut}
+              className="w-full h-11 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs"
+            >
+              <LogOut className="h-4 w-4 mr-1.5" />
+              Oturumu Kapat
+            </Button>
+          </div>
         ) : isUnauthorized ? (
           <div className="space-y-4 p-4 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-center">
             <AlertTriangle className="h-10 w-10 text-rose-400 mx-auto" />
@@ -230,7 +276,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({
             <div className="pt-2 border-t border-slate-800/80 flex items-center gap-2 text-[11px] text-slate-400">
               <ShieldCheck className="h-4 w-4 text-sky-400 shrink-0" />
               <span>
-                Yetkili yöneticiler: <strong>info@stilasansor.com.tr</strong> ve <strong>cebrailkara@gmail.com</strong>. İlk girişte yukarıdan sıfırlama bağlantısı isteyebilirsiniz.
+                Yetkili kurumsal hesabınızla giriş yapın. Erişim yetkisi veya şifre sıfırlama desteği için sistem yöneticinize başvurabilirsiniz.
               </span>
             </div>
           </form>

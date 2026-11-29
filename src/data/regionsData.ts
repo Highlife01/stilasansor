@@ -17,8 +17,8 @@ export interface RegionCityData {
   summary: string;
   climateProfile: string;
   recommendedSystem: string;
-  recommendedUValue: string;
-  recommendedSolarFactor: string;
+  recommendedStandard: string;
+  recommendedEnergyFeature: string;
   districts: string[];
   industrialZones: string[];
   highlights: string[];
@@ -51,8 +51,8 @@ export const REGIONS_DATA: RegionCityData[] = [
       "Adana Çukurova (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) merkezimizden Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan, Kozan ve tüm Adana ilçelerine TS EN 81-20 MRL yolcu asansörü kurulumu, hastane/otel/okul periyodik bakımları, arıza onarımı ve kırmızı etiket revizyonu sağlıyoruz.",
     climateProfile: "Yüksek Yaz Sıcaklığı (+42°C) — Pano Termal Koruma Gereksinimi",
     recommendedSystem: "MRL Dişlisiz Senkron Motor + Termal Korumalı VVVF Pano",
-    recommendedUValue: "TS EN 81-20 / CE",
-    recommendedSolarFactor: "%40 VVVF Enerji Tasarrufu & UPS Kurtarma",
+    recommendedStandard: "TS EN 81-20 / CE",
+    recommendedEnergyFeature: "%40 VVVF Enerji Tasarrufu & UPS Kurtarma",
     districts: [
       "Seyhan",
       "Çukurova",
@@ -138,8 +138,8 @@ export const REGIONS_DATA: RegionCityData[] = [
       "Adana merkezimizden 45 dakikalık mesafedeki Mersin Yenişehir, Mezitli, Akdeniz, Toroslar, Tarsus, Erdemli ve Silifke'de yüksek katlı sahil rezidansları, lojistik depolar ve turizm tesisleri için korozyona tam dayanıklı AISI 304 paslanmaz kabinli asansörler kuruyoruz.",
     climateProfile: "Yüksek Deniz Nemi & Tuzlu Sahil Korozyon Etkisi",
     recommendedSystem: "AISI 304/316 Paslanmaz Çelik Kabin + 1.6 m/sn VVVF MRL",
-    recommendedUValue: "IP54 Nem Korumalı Pano",
-    recommendedSolarFactor: "Korozyon Önleyici Halat & Ray Kaplama",
+    recommendedStandard: "IP54 Nem Korumalı Pano",
+    recommendedEnergyFeature: "Korozyon Önleyici Halat & Ray Kaplama",
     districts: [
       "Yenişehir",
       "Mezitli",
@@ -206,8 +206,8 @@ export const REGIONS_DATA: RegionCityData[] = [
       "Osmaniye Merkez, Kadirli, Düziçi ve Bahçe'deki yeni yapılaşma alanları ile Osmaniye OSB sanayi tesislerine EN 81-77 sismik güvenlik opsiyonlu yolcu, sedye ve yük asansörleri kuruyor, düzenli bakım ve revizyon hizmeti veriyoruz.",
     climateProfile: "Yüksek Sismik Güvenlik Gereksinimi & Sıcak Yazlar",
     recommendedSystem: "EN 81-77 Sismik Sensörlü MRL & Çelik Konsollu Ray",
-    recommendedUValue: "EN 81-20 + Deprem Emniyeti",
-    recommendedSolarFactor: "UPS Acil Kat Tahliyesi",
+    recommendedStandard: "EN 81-20 + Deprem Emniyeti",
+    recommendedEnergyFeature: "UPS Acil Kat Tahliyesi",
     districts: ["Merkez", "Kadirli", "Düziçi", "Bahçe", "Toprakkale", "Hasanbeyli", "Sumbas"],
     industrialZones: ["Osmaniye Organize Sanayi Bölgesi (OOSB)", "Kadirli Karma OSB"],
     highlights: [
@@ -255,8 +255,8 @@ export const REGIONS_DATA: RegionCityData[] = [
       "Antakya, İskenderun, Defne, Arsuz, Dörtyol, Payas ve tüm Hatay ilçelerinde yükselen yeni konut projeleri, sağlık kuruluşları ve sanayi tesislerine depreme dayanıklı çelik konstrüksiyonlu, EN 81-20 & EN 81-77 uyumlu asansör montajı ve modernizasyon hizmeti sağlıyoruz.",
     climateProfile: "Deprem Güvenliği Öncelikli & Yüksek Nemli Sahil Şeridi",
     recommendedSystem: "EN 81-77 Sismik Pano + Takviyeli Karşı Ağırlık Kılavuzu",
-    recommendedUValue: "TS EN 81-20 & 81-77",
-    recommendedSolarFactor: "UPS Kurtarma + Çelik Kuyu Opsiyonu",
+    recommendedStandard: "TS EN 81-20 & 81-77",
+    recommendedEnergyFeature: "UPS Kurtarma + Çelik Kuyu Opsiyonu",
     districts: [
       "Antakya",
       "İskenderun",
@@ -320,8 +320,8 @@ export const REGIONS_DATA: RegionCityData[] = [
       "Adana–Niğde Otoyolu üzerinden 1 saat 45 dakikalık erişimle Niğde Merkez, Bor, Ulukışla, Çiftlik, Altunhisar ve Çamardı'daki apartman, bağ/villa evi, okul ve ticari yapılara yeni MRL yolcu asansörleri, villa Homelift ve yeşil etiket modernizasyonu ulaştırıyoruz.",
     climateProfile: "Soğuk Karasal Kışlar & Müstakil/Çok Katlı Karma Yapı",
     recommendedSystem: "Düşük Enerjili 220V Homelift & 630 kg MRL",
-    recommendedUValue: "TS EN 81-20 / 81-41",
-    recommendedSolarFactor: "Düşük İlk Kurulum & Bakım Maliyeti",
+    recommendedStandard: "TS EN 81-20 / 81-41",
+    recommendedEnergyFeature: "Düşük İlk Kurulum & Bakım Maliyeti",
     districts: ["Merkez", "Bor", "Ulukışla", "Çiftlik", "Altunhisar", "Çamardı"],
     industrialZones: ["Niğde OSB", "Bor Karma OSB"],
     highlights: [
@@ -368,8 +368,8 @@ export const REGIONS_DATA: RegionCityData[] = [
       "Kayseri Melikgazi, Kocasinan, Talas, İncesu, Hacılar, Develi, Bünyan, Yahyalı ve Pınarbaşı'ndaki yüksek katlı konut blokları, özel klinikler ve Organize Sanayi tesisleri için soğuk iklim uyumlu VVVF dişlisiz yolcu, sedye ve ağır hizmet yük asansörleri kuruyoruz.",
     climateProfile: "Sert Kış Koşulları & Çok Katlı Konut Trafiği",
     recommendedSystem: "1.6–2.0 m/sn Grup Kumandalı VVVF + Soğuk İklim Pano Termostatı",
-    recommendedUValue: "EN 81-20 & EN 81-58",
-    recommendedSolarFactor: "Yüksek İvme Konforu",
+    recommendedStandard: "EN 81-20 & EN 81-58",
+    recommendedEnergyFeature: "Yüksek İvme Konforu",
     districts: [
       "Melikgazi",
       "Kocasinan",
@@ -425,8 +425,8 @@ export const REGIONS_DATA: RegionCityData[] = [
       "Gaziantep Şehitkamil, Şahinbey ve Başpınar Organize Sanayi Bölgesi'ndeki büyük tekstil/gıda fabrikaları ile konut komplekslerine yüksek kapasiteli yük, forklift ve panoramik yolcu asansörü çözümleri sunuyoruz.",
     climateProfile: "Yüksek Tonajlı Endüstriyel Kullanım & Karasal İklim",
     recommendedSystem: "2000–5000 kg Ağır Hizmet Yük & Çift Halatlı Sistem",
-    recommendedUValue: "IP54 Toz Korumalı Motor",
-    recommendedSolarFactor: "Rejeneratif Sürücü Seçeneği",
+    recommendedStandard: "IP54 Toz Korumalı Motor",
+    recommendedEnergyFeature: "Rejeneratif Sürücü Seçeneği",
     districts: ["Şehitkamil", "Şahinbey", "Nizip", "İslahiye", "Oğuzeli"],
     industrialZones: ["Gaziantep 1-2-3-4-5. OSB (Başpınar)", "KÜSGET Sanayi"],
     highlights: [

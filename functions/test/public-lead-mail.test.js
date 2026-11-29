@@ -171,10 +171,24 @@ test('POST /api/public-lead saves lead and triggers email notification without f
     assert.equal(res.status, 200);
     assert.equal(body.ok, true);
     assert.equal(body.mailNotified, true);
-    assert.equal(srv.writtenDocs.length, 2);
+    assert.equal(srv.writtenDocs.length, 3);
+    assert.equal(srv.writtenDocs.some((d) => d.collection === 'stilasansor_public_leads'), true);
+    assert.equal(srv.writtenDocs.some((d) => d.collection === 'stilasansor_messages'), true);
+    assert.equal(srv.writtenDocs.some((d) => d.collection === 'stilasansor_order_tracking' && d.id.startsWith('ORDER_')), true);
     assert.equal(notified.length, 1);
     assert.equal(notified[0].customerName, 'Test Müşteri');
     assert.equal(notified[0].email, 'customer@example.com');
+
+    const fastRes = await fetch(`${srv.baseUrl}/api/public-lead`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerName: 'Bot Deneme',
+        phone: '05446751651',
+        formElapsedMs: 100,
+      }),
+    });
+    assert.equal(fastRes.status, 400);
   } finally {
     await srv.close();
   }

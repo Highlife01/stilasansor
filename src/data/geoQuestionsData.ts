@@ -45,7 +45,7 @@ const Q_GROUPS: ReadonlyArray<{
       ],
       [
         "AISI 304 paslanmaz çelik kabin neden boyalı sac kabinlere göre daha üstündür?",
-        "Adana ve Mersin gibi sıcak ve nemli bölgelerde AISI 304 satine veya desenli paslanmaz çelik paslanmaz, çizilmelere yüksek direnç gösterir, temizliği kolaydır ve 20 yıl boyunca yeni görünümünü korur.",
+        "Adana ve Mersin gibi sıcak ve nemli bölgelerde AISI 304 satine veya desenli paslanmaz çelik korozyona karşı yüksek direnç gösterir, çizilmelere dayanıklıdır, temizliği kolaydır ve 20 yıl boyunca yeni görünümünü korur.",
       ],
       [
         "Asansörde çift frenli (UCM A3 korumalı) motor neden hayati önem taşır?",
@@ -65,7 +65,7 @@ const Q_GROUPS: ReadonlyArray<{
       ],
       [
         "Yeni nesil LED kabin aydınlatması enerji tasarrufu sağlar mı?",
-        "Evet. Kabin boşken bekleme modunda otomatik sönen (auto-off) enerji tasarruflu LED tavan panelleri sayesinde Hızlı boş yere elektrik sarfiyatı oluşmaz.",
+        "Evet. Kabin boşken bekleme modunda otomatik sönen (auto-off) enerji tasarruflu LED tavan panelleri sayesinde bekleme anında boş yere elektrik sarfiyatı oluşmaz.",
       ],
       [
         "Kat kapılarının yangın dayanımı (E120 / EI60) neden önemlidir?",
@@ -210,7 +210,7 @@ const Q_GROUPS: ReadonlyArray<{
         "Kabin tavan kenarı ile kuyu duvarı arasındaki açıklık belirli sınırın üzerindeyse teknisyenin bakım esnasında düşmesini önlemek için kuyu tavanına standart metal korkuluk takılır.",
       ],
       [
-        "Yangın ve acil kurtarma kurtarma kat dönüşüm kiti eski asansörlere takılır mı?",
+        "Yangın ve acil kat kurtarma (ARD) dönüşüm kiti eski asansörlere takılır mı?",
         "Evet, yeni nesil kontrol panoları harici 24V/48V akü grubuyla desteklenerek eski asansörlere de elektrik kesintisinde otomatik en yakın kata gitme özelliği kazandırılabilir.",
       ],
       [
@@ -258,7 +258,7 @@ const Q_GROUPS: ReadonlyArray<{
       ],
       [
         "Yük asansörlerinde insan taşınabilir mi?",
-        "Yalnızca eşya/malzeme taşıma amaçı (Makine Direktifi 2006/42/EC) platformlarda insan taşınması yasaktır; operatör veya personel de binecekse sistemin tam EN 81-20 kabin içi buton ve kapı donanımıyla sertifikalandırılması gerekir.",
+        "Yalnızca eşya/malzeme taşıma amaçlı (Makine Direktifi 2006/42/EC) platformlarda insan taşınması yasaktır; operatör veya personel de binecekse sistemin tam EN 81-20 kabin içi buton ve kapı donanımıyla sertifikalandırılması gerekir.",
       ],
       [
         "Patlayıcı veya kimyasal madde fabrikalarına ex-proof asansör yapıyor musunuz?",
@@ -474,8 +474,8 @@ const Q_GROUPS: ReadonlyArray<{
         "Sitemizdeki robot kat adedi, kapasite ve sistem tipine göre hızlı ön bütçe ve mühendislik özeti oluşturur; kesin maliyet kuyu rölevesi veya muayene raporu incelendikten sonra netleşir.",
       ],
       [
-        "Stil Asansör’nin kaç saat saha mühendisliği ve referans deneyimi vardır?",
-        "Stil Asansör 20+ yıllık sektörel geçmişi boyunca 15.000+ saat saha mühendisliği, 100+ sıfır asansör kurulumu, 300+ kurumsal/bina müşterisi ve 4500+ aktif bakım hizmeti sunmuştur.",
+        "Stil Asansör’ün kaç yıllık sektör ve saha tecrübesi vardır?",
+        "1972'den bugüne uzanan 50+ yıllık marka geçmişiyle Stil Asansör, Adana ve çevre illerde 300+ referans proje ve yılda 4500+ periyodik bakım & teknik kontrol operasyonu sunmaktadır.",
       ],
       [
         "Hastaneler, okullar ve oteller için özel bakım sözleşmesi farkı nedir?",

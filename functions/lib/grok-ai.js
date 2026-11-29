@@ -467,7 +467,7 @@ function parseJsonSafely(rawText) {
 }
 
 async function callGeminiApi({ apiKey, model, systemPrompt, userPayload, multimodalParts = [], fetchImpl = fetch }) {
-  const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `${GEMINI_BASE_URL}/models/${encodeURIComponent(model)}:generateContent`;
   const userText = typeof userPayload === 'string' ? userPayload : JSON.stringify(userPayload);
   const parts = [{ text: userText }];
   if (Array.isArray(multimodalParts)) {
@@ -495,7 +495,7 @@ async function callGeminiApi({ apiKey, model, systemPrompt, userPayload, multimo
 
   const response = await fetchImpl(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(45000),
   });
@@ -1012,9 +1012,9 @@ async function analyzeEmailWithGrok({
         kind: a.kind,
         parsed: a.parsed,
       })),
-      untrusted_email_data: `<untrusted_email_data>\nSubject: ${emailPayload.subject}\nFrom: ${emailPayload.sender} <${emailPayload.senderEmail}>\nBody:\n${cleanedBody}\n</untrusted_email_data>`,
+      untrusted_email_data: `<untrusted_email_data>\nSubject: ${String(emailPayload.subject || '').replace(/<\/?(?:untrusted_email_data|untrusted_attachment_data|sent_email)>/gi, '')}\nFrom: ${String(emailPayload.sender || '').replace(/<\/?(?:untrusted_email_data|untrusted_attachment_data|sent_email)>/gi, '')} <${emailPayload.senderEmail}>\nBody:\n${String(cleanedBody || '').replace(/<\/?(?:untrusted_email_data|untrusted_attachment_data|sent_email)>/gi, '')}\n</untrusted_email_data>`,
       ...(attachmentTextCombined
-        ? { untrusted_attachment_data: `<untrusted_attachment_data>\n${attachmentTextCombined}\n</untrusted_attachment_data>` }
+        ? { untrusted_attachment_data: `<untrusted_attachment_data>\n${String(attachmentTextCombined).replace(/<\/?(?:untrusted_email_data|untrusted_attachment_data|sent_email)>/gi, '')}\n</untrusted_attachment_data>` }
         : {}),
     };
 
@@ -1102,16 +1102,21 @@ async function updateAiDraftStatus({ uid, organizationId, analysisId, status, ed
   if (!validStatuses.has(nextStatus)) throw publicError(400, 'Geçersiz taslak durumu.');
   const orgId = String(organizationId || 'stil-asansor-montaj').trim();
   const docId = String(analysisId || '').trim();
-  if (!docId) throw publicError(400, 'Analiz kimliği eksik.');
+  if (!/^[A-Za-z0-9_-]{3,80}$/.test(orgId) || !/^[A-Za-z0-9_-]{8,80}$/.test(docId)) {
+    throw publicError(400, 'Analiz veya organizasyon kimliği geçersiz.');
+  }
 
   const ref = db().collection('organizations').doc(orgId).collection('analyses').doc(docId);
   const snap = await ref.get();
-  if (snap.exists) {
-    const analysisAccountId = snap.get('accountId');
-    if (analysisAccountId) {
-      const { requireAccount } = require('./access');
-      await requireAccount(uid, analysisAccountId, 'send');
-    }
+  if (!snap.exists) {
+    throw publicError(404, 'Analiz kaydı bulunamadı.');
+  }
+  const analysisAccountId = snap.get('accountId');
+  if (analysisAccountId) {
+    const { requireAccount } = require('./access');
+    await requireAccount(uid, analysisAccountId, 'send');
+  } else {
+    throw publicError(403, 'Analiz hesabı doğrulanamadı.');
   }
   const patch = {
     draftStatus: nextStatus,
@@ -1236,6 +1241,10 @@ async function getAiSystemStatus(uid) {
     })),
   ];
 
+  const keyPreview = cfg.apiKey && cfg.apiKey.length >= 8
+    ? `${cfg.apiKey.slice(0, 4)}...${cfg.apiKey.slice(-4)}`
+    : cfg.configured ? 'configured' : '';
+
   return {
     configured: cfg.configured,
     provider: cfg.provider,
@@ -1245,8 +1254,8 @@ async function getAiSystemStatus(uid) {
     availableProviders,
     allowedModels: [...ALLOWED_MODELS],
     availableModels: [...ALLOWED_MODELS],
-    source: cfg.source,
-    maskedKey: cfg.maskedKey,
+    source: cfg.configured ? 'server' : 'none',
+    maskedKey: keyPreview,
     profiles,
   };
 }
@@ -1535,7 +1544,7 @@ async function generateQuoteFollowUpDraft({
     const userPayload = {
       daysSinceSent: waitDays,
       recipientEmail,
-      sent_email: `<sent_email>\nSubject: ${origSubject}\nBody:\n${rawBody.slice(0, 4000)}\n</sent_email>`,
+      sent_email: `<sent_email>\nSubject: ${String(origSubject || '').replace(/<\/?(?:untrusted_email_data|untrusted_attachment_data|sent_email)>/gi, '')}\nBody:\n${String(rawBody || '').replace(/<\/?(?:untrusted_email_data|untrusted_attachment_data|sent_email)>/gi, '').slice(0, 4000)}\n</sent_email>`,
     };
 
     try {
@@ -1599,7 +1608,8 @@ async function composeAssistWithAi({
   fetchImpl = fetch,
 }) {
   if (!uid) throw publicError(401, 'Oturum gerekli.');
-  const rawInput = visibleText(String(text || '').includes('<') ? String(text || '') : `<p>${String(text || '').replace(/</g, '&lt;')}</p>`).trim() || String(text || '').trim();
+  const hasHtmlMarkup = /<\/?[a-zA-Z][\w:-]*(?:\s[^>]*)?>/.test(String(text || ''));
+  const rawInput = visibleText(hasHtmlMarkup ? String(text || '') : `<p>${String(text || '').replace(/</g, '&lt;')}</p>`).trim() || String(text || '').trim();
   const customPrompt = String(instruction || '').trim().slice(0, 600);
   if (!rawInput && !customPrompt) {
     throw publicError(400, 'Lütfen genişletilecek veya çevrilecek kısa bir not yazın.');

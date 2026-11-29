@@ -183,6 +183,11 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/bolgeler/gaziantep-asansor-servisi" className="hover:text-sky-400 transition-colors">
+                  Gaziantep &amp; Başpınar OSB
+                </Link>
+              </li>
+              <li>
                 <Link to="/bolgeler/nigde-asansor-hizmetleri" className="hover:text-sky-400 transition-colors">
                   Niğde Asansör Hizmetleri
                 </Link>
@@ -304,18 +309,28 @@ export const Footer = () => {
 
       {/* KVKK / Legal Modal */}
       {legalModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="footer-legal-modal-title"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setLegalModal(null);
+          }}
+        >
           <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-slate-200 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto text-slate-800">
             <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               <div className="flex items-center gap-2.5">
                 <FileText className="h-5 w-5 text-sky-600" />
-                <h4 className="font-serif text-xl font-bold text-slate-900">
+                <h4 id="footer-legal-modal-title" className="font-serif text-xl font-bold text-slate-900">
                   {legalModal === "kvkk" && "6698 Sayılı KVKK Aydınlatma Metni"}
                   {legalModal === "cookies" && "Gizlilik ve Çerez (Cookie) Politikası"}
                   {legalModal === "terms" && "TS EN 81-20 Kurulum & Periyodik Bakım Koşulları"}
                 </h4>
               </div>
               <button
+                type="button"
+                aria-label="Kapat"
                 onClick={() => setLegalModal(null)}
                 className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900"
               >

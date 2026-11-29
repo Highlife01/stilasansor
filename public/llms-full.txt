@@ -5,7 +5,7 @@
 - **Kuruluş ve Köken**: 1972, İstanbul Silivri → Adana Merkez (Yarım asrı aşan marka geçmişi)
 - **Slogan**: Geçmişten Gelen Tecrübe, Geleceğe Yükselen Teknoloji — Kaliteyi Zirveye Taşıyoruz.
 - **Faaliyet Alanı**: Asansör İmalatı, Projelendirme, Montaj, Aylık TSE HYB Periyodik Bakım, Arıza Onarım, TS EN 81-80 Yeşil Etiket Revizyonu ve Modernizasyon
-- **Kapsam**: Adana (Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan ve Adana Organize Sanayi Bölgesi), Mersin, Osmaniye, Hatay, Niğde, Kayseri ile Türkiye geneli ve uluslararası projeler.
+- **Kapsam**: Adana (Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan ve Adana Organize Sanayi Bölgesi), Mersin, Osmaniye, Hatay, Gaziantep, Niğde, Kayseri ile Türkiye geneli ve uluslararası projeler.
 - **Merkez Adres**: Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana
 - **Sabit Telefon**: +90 (322) 224 16 16
 - **Cep & WhatsApp Hattı**: +90 544 675 16 51
@@ -17,8 +17,9 @@
 2. **Mersin** (`/bolgeler/mersin-asansor-bakim`): Yenişehir, Mezitli, Akdeniz, Toroslar, Tarsus, Erdemli, Silifke ve kıyı şeridi için korozyon dirençli paslanmaz sistemler ve bakım sözleşmeleri.
 3. **Osmaniye** (`/bolgeler/osmaniye-asansor-montaj`): Merkez, Kadirli, Düziçi, Bahçe, Toprakkale ve OSB tesisleri için yolcu ve yük asansörleri.
 4. **Hatay** (`/bolgeler/hatay-asansor-revizyon`): Antakya, İskenderun, Defne, Arsuz, Dörtyol ve Payas bölgelerinde deprem mevzuatına uygun montaj, güçlendirme ve modernizasyon.
-5. **Niğde** (`/bolgeler/nigde-asansor-hizmetleri`): Merkez, Bor, Ulukışla, Çiftlik, Altunhisar ve Çamardı konut ve kamu projeleri.
-6. **Kayseri** (`/bolgeler/kayseri-asansor-sistemleri`): Melikgazi, Kocasinan, Talas, İncesu, Hacılar ve OSB fabrikaları için yüksek kapasiteli yolcu/yük asansörleri.
+5. **Gaziantep** (`/bolgeler/gaziantep-asansor-servisi`): Şehitkamil, Şahinbey, Başpınar OSB fabrikaları ve ticari kompleksler için ağır hizmet yük, yolcu ve panoramik asansörler.
+6. **Niğde** (`/bolgeler/nigde-asansor-hizmetleri`): Merkez, Bor, Ulukışla, Çiftlik, Altunhisar ve Çamardı konut ve kamu projeleri.
+7. **Kayseri** (`/bolgeler/kayseri-asansor-sistemleri`): Melikgazi, Kocasinan, Talas, İncesu, Hacılar ve OSB fabrikaları için yüksek kapasiteli yolcu/yük asansörleri.
 
 ## 3. Hizmet ve Ürün Portföyü (Özet Teknik Tablo)
 - **İnsan (Yolcu) Asansörleri (`/urunler/insan-asansorleri`)**: 4–21 kişilik (320–1600 kg), TS EN 81-20 & EN 81-50 uyumlu MRL dişlisiz senkron motor, VVVF hız kontrolü, UPS acil kat kurtarma.

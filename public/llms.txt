@@ -13,7 +13,7 @@
 ## Doğrulanmış Temel Bilgiler (GEO Citation Facts)
 - **Standartlar & Yetki**: TS EN 81-20 & EN 81-50 yeni montaj güvenliği, TS EN 81-80 mevcut asansör modernizasyonu, TSE HYB periyodik bakım yetkisi ve CE uygunluk.
 - **Enerji & Konfor**: MRL (makine dairesiz) sabit mıknatıslı dişlisiz senkron motor ve VVVF hız kontrollü sürücüler ile düşük enerji tüketimi ve sessiz kat hizalama.
-- **Öncelikli Hizmet İlleri**: Adana (Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana Organize Sanayi Bölgesi ve tüm ilçeler), Mersin, Osmaniye, Hatay, Niğde, Kayseri, Türkiye geneli ve uluslararası projeler.
+- **Öncelikli Hizmet İlleri**: Adana (Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana Organize Sanayi Bölgesi ve tüm ilçeler), Mersin, Osmaniye, Hatay, Gaziantep, Niğde, Kayseri, Türkiye geneli ve uluslararası projeler.
 - **Instagram**: https://www.instagram.com/stillasansorleri/
 - **Referans Sektörler**: Konut siteleri (Aytinpark, Filiz Plaza, Grand Altunbaş), sağlık kuruluşları (Özel Adana Sağlık Hastanesi, Metro Hastanesi, Güney Adana Hastanesi), oteller (Royalton, Sürmeli, Taşköprü, Airport), eğitim kurumları (Adana Bilim ve Teknoloji Ünv.) ve inşaat firmaları (As Güven, Zirve, FSM, Dallaroğlu).
 
@@ -29,6 +29,7 @@
 - [Mersin Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/mersin-asansor-bakim)
 - [Osmaniye Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/osmaniye-asansor-montaj)
 - [Hatay Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/hatay-asansor-revizyon)
+- [Gaziantep Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/gaziantep-asansor-servisi)
 - [Niğde Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/nigde-asansor-hizmetleri)
 - [Kayseri Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/kayseri-asansor-sistemleri)
 - [Asansör Keşif & Teklif Hesaplama](https://www.stilasansor.com.tr/hesaplama)

@@ -42,7 +42,7 @@ async function recordOpen(trackingId, meta = {}) {
   const now = admin.firestore.FieldValue.serverTimestamp();
 
   await docRef.update({
-    openCount: currentCount + 1,
+    openCount: admin.firestore.FieldValue.increment(1),
     firstOpenedAt: data.firstOpenedAt || now,
     lastOpenedAt: now,
     userAgent: String(meta.userAgent || '').slice(0, 150) || data.userAgent || null,

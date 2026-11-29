@@ -45,6 +45,7 @@ import {
   addAdminStaffPayment,
   payAdminStaffPayment,
   deleteAdminStaffPayment,
+  generateUniqueId,
 } from "@/lib/adminStorage";
 import { toast } from "sonner";
 
@@ -273,7 +274,7 @@ export const FinanceModuleView: React.FC<FinanceModuleProps> = ({
       category: cashForm.category,
       counterparty: cashForm.counterparty.trim(),
       amount: amt,
-      referenceNo: cashForm.referenceNo.trim() || `MKB-${Date.now().toString().slice(-4)}`,
+      referenceNo: cashForm.referenceNo.trim() || generateUniqueId("MKB"),
       description:
         cashForm.description.trim() ||
         `${cashForm.category} (${cashForm.type === "in" ? "Tahsilat" : "Ödeme"})`,
@@ -470,7 +471,8 @@ export const FinanceModuleView: React.FC<FinanceModuleProps> = ({
       );
       return;
     }
-    const invoiceNo = `FTR-2026-${
+    const invoiceYear = new Date().getFullYear();
+    const invoiceNo = `FTR-${invoiceYear}-${
       q.id.replace(/[^0-9]/g, "").slice(-6) || Math.floor(Math.random() * 900000 + 100000)
     }`;
     const syncId = `IDEMP-${q.id}-V${q.version || 1}`;
@@ -493,7 +495,7 @@ export const FinanceModuleView: React.FC<FinanceModuleProps> = ({
     const isCompletedWithoutInvoice = q.status === "completed" && !q.invoiceNo;
     const isInvoicedButUnpaid = Boolean(q.invoiceNo) && paid < rev;
     const hasCostOverrun = (q.estimatedCost || 0) > 0 && (q.actualCost || 0) > (q.estimatedCost || 0);
-    return isCompletedWithoutInvoice || isInvoicedButUnpaid || hasCostOverrun || !q.invoiceNo;
+    return isCompletedWithoutInvoice || isInvoicedButUnpaid || hasCostOverrun;
   });
 
   const filteredCashLedger = cashLedger.filter((item) => {
@@ -1856,8 +1858,8 @@ export const FinanceModuleView: React.FC<FinanceModuleProps> = ({
                 const paid =
                   q.paymentStatus === "paid" ? rev : Math.min(rev, Number(q.paidAmount) || 0);
                 const issues: string[] = [];
-                if (!q.invoiceNo) issues.push("Fatura Referansı Eksik");
-                if (paid < rev)
+                if (q.status === "completed" && !q.invoiceNo) issues.push("Teslim Edilmiş Siparişte Fatura Eksik");
+                if (q.invoiceNo && paid < rev)
                   issues.push(`Açık Tahsilat Farkı: ₺${(rev - paid).toLocaleString("tr-TR")}`);
                 if ((q.estimatedCost || 0) > 0 && (q.actualCost || 0) > (q.estimatedCost || 0)) {
                   issues.push("Maliyet Sapması");
@@ -2130,32 +2132,32 @@ export const GovernanceModuleView: React.FC<GovernanceModuleProps> = ({
     {
       no: 3,
       title: "Teklif siparişe çevrildiğinde müşteri, teknik detay, termin ve belgeler eksiksiz taşınmalı",
-      module: "orders",
-      moduleLabel: "Sipariş Yönetimi",
+      module: "quotes",
+      moduleLabel: "Teklifler & Revizyonlar",
     },
     {
       no: 4,
-      title: "Sipariş üretim adımlarında ilerlerken bekleyen aşama ve sorumlu görülebilmeli; QR ile sipariş bulunabilmeli",
-      module: "production",
-      moduleLabel: "Üretim & İstasyon",
+      title: "Sipariş üretim/onay adımlarında ilerlerken durumu takip edilebilmeli; QR ile sipariş bulunabilmeli",
+      module: "quotes",
+      moduleLabel: "Teklifler & QR Etiket",
     },
     {
       no: 5,
-      title: "Kalite blokajı (karantina) olan ürün kesinlikle sevkiyata ayrılamamalı",
-      module: "quality",
-      moduleLabel: "Kalite Kontrol",
+      title: "Kalite blokajı (karantina) olan ürün veya malzeme stokta güvenceye alınmalı",
+      module: "inventory",
+      moduleLabel: "Stok & Karantina Yönetimi",
     },
     {
       no: 6,
-      title: "Üretim fire/hasar ve malzeme tüketimi stok ve gerçekleşen maliyet raporunda görünmeli",
-      module: "reports",
-      moduleLabel: "Raporlama & Üretim",
+      title: "Malzeme tüketimi, stok hareketleri ve gerçekleşen maliyet raporunda görünmeli",
+      module: "inventory",
+      moduleLabel: "Stok & Satın Alma",
     },
     {
       no: 7,
-      title: "Sevk edilen miktar ve teslim kanıtı (POD) müşteri sipariş takip ekranında (/siparis-takip) görünmeli",
-      module: "shipment",
-      moduleLabel: "Sevkiyat & POD",
+      title: "Sipariş ve bakım durumu müşteri takip ekranında (/siparis-takip) doğru yansımalı",
+      module: "quotes",
+      moduleLabel: "Teklif & Sipariş Takibi",
     },
     {
       no: 8,

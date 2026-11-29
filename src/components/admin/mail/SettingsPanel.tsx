@@ -5,6 +5,7 @@ import RichEditor from './RichEditor';
 type Props = {
   accounts: MailAccount[];
   accountId: string;
+  customFolders?: string[];
   settings: UserSettings;
   busy?: boolean;
   onClose: () => void;
@@ -808,7 +809,7 @@ export default function SettingsPanel(props: Props) {
                 <input
                   value={profCatalog}
                   onChange={(e) => setProfCatalog(e.target.value)}
-                  placeholder="Virgülle ayırın (Örn: Kırmızı mercimek, nohut, susam, reefer konteyner…)"
+                  placeholder="Virgülle ayırın (Örn: MRL Yolcu Asansörü, Yük Asansörü, Aylık Periyodik Bakım, EN 81-80 Revizyon…)"
                   disabled={profBusy}
                 />
               </label>
@@ -840,7 +841,7 @@ export default function SettingsPanel(props: Props) {
                 <input
                   value={profKeywords}
                   onChange={(e) => setProfKeywords(e.target.value)}
-                  placeholder="lentil, chickpea, uwild, yangın kapısı, filo…"
+                  placeholder="asansör montaj, bakım teklifi, yeşil etiket, revizyon, yedek parça…"
                   disabled={profBusy}
                 />
               </label>
@@ -1003,7 +1004,7 @@ export default function SettingsPanel(props: Props) {
         </div>
 
         <h3>Otomatik Filtre Kuralları (Auto-Rules)</h3>
-        <p className="meta">Gelen iletileri gönderen, alıcı veya konuya göre otomatik etiketleyin, yıldızlayın veya klasörleyin.</p>
+        <p className="meta">Etiket kuralları ileti listesinde anlık uygulanır; yıldızlama, okundu ve taşıma kurallarını Gelen Kutusu çubuğundan tek tıkla çalıştırabilirsiniz.</p>
         <div className="template-add" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8, background: 'rgba(0,0,0,0.03)', padding: 12, borderRadius: 8 }}>
           <input value={newRuleName} onChange={(e) => setNewRuleName(e.target.value)} placeholder="Kural Adı" />
           <select value={newRuleField} onChange={(e) => setNewRuleField(e.target.value as typeof newRuleField)}>
@@ -1034,6 +1035,9 @@ export default function SettingsPanel(props: Props) {
               <option value="archive">Arşiv</option>
               <option value="trash">Çöp</option>
               <option value="spam">Spam</option>
+              {(props.customFolders || []).map((cf) => (
+                <option key={cf} value={cf}>{cf}</option>
+              ))}
             </select>
           ) : null}
           <button type="button" className="primary slim" onClick={addRule} disabled={props.busy} style={{ gridColumn: '1 / -1' }}>Kural Ekle</button>

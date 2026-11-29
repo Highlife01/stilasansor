@@ -900,6 +900,7 @@ function buildSemanticHTML(route) {
           <p style="margin:0.25rem 0;"><a href="/bolgeler/mersin-asansor-bakim" style="color:#38bdf8;text-decoration:none;">Mersin &amp; Tarsus Bakım</a></p>
           <p style="margin:0.25rem 0;"><a href="/bolgeler/osmaniye-asansor-montaj" style="color:#38bdf8;text-decoration:none;">Osmaniye &amp; Kadirli Montaj</a></p>
           <p style="margin:0.25rem 0;"><a href="/bolgeler/hatay-asansor-revizyon" style="color:#38bdf8;text-decoration:none;">Hatay &amp; İskenderun Revizyon</a></p>
+          <p style="margin:0.25rem 0;"><a href="/bolgeler/gaziantep-asansor-servisi" style="color:#38bdf8;text-decoration:none;">Gaziantep &amp; Başpınar OSB</a></p>
           <p style="margin:0.25rem 0;"><a href="/bolgeler" style="color:#38bdf8;text-decoration:none;">Tüm Hizmet İllerimiz →</a></p>
         </div>
       </div>

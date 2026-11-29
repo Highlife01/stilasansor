@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 
-import slidePanoramic from "@/assets/elev-panoramic-glass.jpg";
-import slidePassenger from "@/assets/elev-passenger-luxury.jpg";
-import slideMaintenance from "@/assets/elev-maintenance-tech.jpg";
-import slideHospital from "@/assets/elev-hospital-stretcher.jpg";
-import slideFreight from "@/assets/elev-freight-industrial.jpg";
+import slidePanoramic from "@/assets/elev-panoramic-glass.webp";
+import slidePassenger from "@/assets/elev-passenger-luxury.webp";
+import slideMaintenance from "@/assets/elev-maintenance-tech.webp";
+import slideHospital from "@/assets/elev-hospital-stretcher.webp";
+import slideFreight from "@/assets/elev-freight-industrial.webp";
 
 const heroSlides = [
   {
@@ -44,7 +44,7 @@ const heroSlides = [
 ];
 
 export const Hero = () => {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -96,8 +96,9 @@ export const Hero = () => {
         <div
           className="hidden lg:block absolute inset-0"
           style={{
-            background:
-              "linear-gradient(96deg, rgba(2, 8, 23, 0.96) 0%, rgba(2, 8, 23, 0.90) 45%, rgba(2, 8, 23, 0.56) 72%, rgba(2, 8, 23, 0.34) 100%)",
+            background: isRTL
+              ? "linear-gradient(264deg, rgba(2, 8, 23, 0.96) 0%, rgba(2, 8, 23, 0.90) 45%, rgba(2, 8, 23, 0.56) 72%, rgba(2, 8, 23, 0.34) 100%)"
+              : "linear-gradient(96deg, rgba(2, 8, 23, 0.96) 0%, rgba(2, 8, 23, 0.90) 45%, rgba(2, 8, 23, 0.56) 72%, rgba(2, 8, 23, 0.34) 100%)",
           }}
         />
       </div>
@@ -115,7 +116,7 @@ export const Hero = () => {
               <span className="text-sky-300">
                 {t("heroTitleHighlight", "Profesyonel Asansör")}
               </span>{" "}
-              {t("heroTitleHighlight2", "Çözümleri")}
+              {t("heroTitle2", "Montaj & Bakım")} {t("heroTitleHighlight2", "Çözümleri")}
             </h1>
 
             <p className="text-sm sm:text-base text-slate-100 font-normal max-w-xl leading-relaxed [text-shadow:0_2px_12px_rgba(2,8,23,0.9)]">
@@ -126,15 +127,16 @@ export const Hero = () => {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link to="/iletisim">
-                <Button
-                  size="lg"
-                  className="rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold px-6 h-11 text-sm shadow-[0_10px_28px_rgba(56,189,248,0.35)] group transition-all"
-                >
+              <Button
+                asChild
+                size="lg"
+                className="rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold px-6 h-11 text-sm shadow-[0_10px_28px_rgba(56,189,248,0.35)] group transition-all"
+              >
+                <Link to="/iletisim">
                   {t("heroCtaQuote", "Ücretsiz Keşif İste")}
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <a
                 href="#kesif-yapilandirici"
                 className="inline-flex items-center justify-center rounded-full border border-white/65 bg-white/10 hover:bg-white/20 text-white font-bold px-5 h-11 text-sm backdrop-blur-md transition-colors"
@@ -162,10 +164,10 @@ export const Hero = () => {
                     background: "linear-gradient(180deg, transparent 0%, rgba(4, 15, 38, 0.90) 100%)",
                   }}
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#020817]/90 border border-sky-400/50 text-sky-200 text-[11px] font-bold backdrop-blur-md">
+                <span className="absolute top-3 start-3 px-2.5 py-1 rounded-full bg-[#020817]/90 border border-sky-400/50 text-sky-200 text-[11px] font-bold backdrop-blur-md">
                   {activeSlide.badge}
                 </span>
-                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#020817]/90 border border-white/25 text-white text-[11px] font-mono font-bold">
+                <span className="absolute top-3 end-3 px-2.5 py-1 rounded-full bg-[#020817]/90 border border-white/25 text-white text-[11px] font-mono font-bold">
                   0{currentSlide + 1} / 0{heroSlides.length}
                 </span>
               </div>

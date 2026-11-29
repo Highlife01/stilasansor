@@ -1,6 +1,7 @@
 const { loadEnv } = require('./lib/load-env');
 const { onRequest } = require('firebase-functions/v2/https');
 const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { defineSecret } = require('firebase-functions/params');
 const logger = require('firebase-functions/logger');
 const admin = require('firebase-admin');
@@ -21,6 +22,8 @@ if (!admin.apps.length) {
 
 const { createApp } = require('./lib/create-app');
 const { handleWebhook, scanAndNotify, ensureWebhook, webhookSecretFromToken } = require('./lib/telegram');
+const { invalidateStaffCache } = require('./lib/access');
+const { dispatchDueScheduledEmails } = require('./lib/scheduled-mail');
 const telegramBotToken = defineSecret('TELEGRAM_BOT_TOKEN');
 const getTelegramBotToken = () => {
   try {
@@ -51,8 +54,9 @@ exports.stilasansorSubmitPublicLead = onRequest({
   memory: '256MiB',
   cpu: 1,
   timeoutSeconds: 30,
+  maxInstances: 3,
   invoker: 'public',
-  cors: true,
+  cors: false,
   secrets: [...configuredMailSecrets()],
 }, (req, res) => {
   req.url = '/api/public-lead';
@@ -108,6 +112,76 @@ exports.telegramMailScan = onSchedule({
   }
   const result = await scanAndNotify(token);
   logger.info('telegram_scan_complete', result);
+});
+
+exports.dispatchScheduledMail = onSchedule({
+  schedule: '*/15 * * * *',
+  timeZone: 'Europe/Istanbul',
+  region: 'europe-west1',
+  memory: '256MiB',
+  cpu: 1,
+  timeoutSeconds: 120,
+  minInstances: 0,
+  maxInstances: 1,
+  retryConfig: { retryCount: 1, maxRetrySeconds: 60 },
+  secrets: [...configuredMailSecrets()],
+}, async () => {
+  const result = await dispatchDueScheduledEmails();
+  if (result.processed > 0) {
+    logger.info('scheduled_mail_dispatch_complete', result);
+  }
+});
+
+function normalizeStaffClaimRole(rawRole) {
+  const clean = String(rawRole || '').trim().toLowerCase();
+  if (clean === 'superadmin' || clean === 'super_admin' || clean === 'manager' || clean === 'admin') return 'yonetici';
+  if (clean === 'sales') return 'satis';
+  if (clean === 'editor') return 'satis_yoneticisi';
+  if (['yonetici', 'satis_yoneticisi', 'satis', 'uretim_planlama', 'operator', 'kalite', 'depo_satinalma', 'finans'].includes(clean)) {
+    return clean;
+  }
+  return null;
+}
+
+exports.stilasansorSyncStaffClaims = onDocumentWritten({
+  document: 'stilasansor_users/{uid}',
+  database: 'stilasansor',
+  region: 'europe-west1',
+}, async (event) => {
+  const uid = event.params && event.params.uid;
+  if (!uid) return;
+  invalidateStaffCache(uid);
+
+  let userRecord;
+  try {
+    userRecord = await admin.auth().getUser(uid);
+  } catch (err) {
+    if (err && err.code === 'auth/user-not-found') return;
+    throw err;
+  }
+
+  const afterData = event.data && event.data.after && event.data.after.exists ? event.data.after.data() : null;
+  const tenantValid = !afterData?.tenantId || afterData.tenantId === 'stilasansor';
+  const targetRole = afterData && afterData.active === true && tenantValid
+    ? normalizeStaffClaimRole(afterData.role)
+    : null;
+
+  const existingClaims = { ...(userRecord.customClaims || {}) };
+  const currentRole = existingClaims.stilasansorRole ?? null;
+  const currentTenant = existingClaims.stilasansorTenant ?? null;
+  const targetTenant = targetRole ? 'stilasansor' : null;
+
+  if (currentRole === targetRole && currentTenant === targetTenant) return;
+
+  if (targetRole) {
+    existingClaims.stilasansorRole = targetRole;
+    existingClaims.stilasansorTenant = 'stilasansor';
+  } else {
+    delete existingClaims.stilasansorRole;
+    delete existingClaims.stilasansorTenant;
+  }
+
+  await admin.auth().setCustomUserClaims(uid, existingClaims);
 });
 
 if (require.main === module && !process.env.FUNCTION_TARGET && !process.env.K_SERVICE) {

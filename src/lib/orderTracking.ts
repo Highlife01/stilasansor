@@ -235,6 +235,7 @@ export function toProductionOrderItem(q: QuoteItem): ProductionOrderItem {
   if (q.downtimeMinutes !== undefined) item.downtimeMinutes = q.downtimeMinutes;
   if (q.downtimeReason) item.downtimeReason = q.downtimeReason;
   if (q.scrapQty !== undefined) item.scrapQty = q.scrapQty;
+  if (q.scrapCost !== undefined) item.scrapCost = q.scrapCost;
   if (q.scrapReason) item.scrapReason = q.scrapReason;
   if (q.scrapStation) item.scrapStation = q.scrapStation;
   if (q.reservedLotNo) item.reservedLotNo = q.reservedLotNo;

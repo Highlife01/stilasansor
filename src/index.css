@@ -1037,7 +1037,7 @@
 }
 
 .stilasansor-intro-progress {
-  animation: stilasansorIntroProgress 5.3s linear forwards;
+  animation: stilasansorIntroProgress 1.2s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

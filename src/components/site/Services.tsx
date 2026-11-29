@@ -10,12 +10,12 @@ import {
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 
-import imgPassenger from "@/assets/elev-passenger-luxury.jpg";
-import imgPanoramic from "@/assets/elev-panoramic-glass.jpg";
-import imgHospital from "@/assets/elev-hospital-stretcher.jpg";
-import imgFreight from "@/assets/elev-freight-industrial.jpg";
-import imgMaintenance from "@/assets/elev-maintenance-tech.jpg";
-import imgModernization from "@/assets/elev-modernization-cabin.jpg";
+import imgPassenger from "@/assets/elev-passenger-luxury.webp";
+import imgPanoramic from "@/assets/elev-panoramic-glass.webp";
+import imgHospital from "@/assets/elev-hospital-stretcher.webp";
+import imgFreight from "@/assets/elev-freight-industrial.webp";
+import imgMaintenance from "@/assets/elev-maintenance-tech.webp";
+import imgModernization from "@/assets/elev-modernization-cabin.webp";
 
 const services = [
   {

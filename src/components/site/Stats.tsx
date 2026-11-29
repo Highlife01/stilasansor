@@ -4,10 +4,26 @@ export const Stats = () => {
   const { t } = useLanguage();
 
   const stats = [
-    { value: "1972", unit: "Köklü Marka", label: "İstanbul Silivri'den Adana'ya Yarım Asırlık Güven" },
-    { value: "50+", unit: "Yıl", label: "İmalat, Montaj, Bakım ve Revizyon Tecrübesi" },
-    { value: "300+", unit: "Yapı", label: t("statCapacity", "Apartman, Site, Otel, Hastane ve AVM Projesi") },
-    { value: "4500+", unit: "Kontrol", label: t("statClients", "Yıllık Periyodik Bakım & Teknik Servis İşlemi") },
+    {
+      value: "1972",
+      unit: t("statUnitFounded", "Köklü Marka"),
+      label: t("statFoundedDesc", "İstanbul Silivri'den Adana'ya Yarım Asırlık Güven"),
+    },
+    {
+      value: "50+",
+      unit: t("statUnitYears", "Yıl"),
+      label: t("statArea", "İmalat, Montaj, Bakım ve Revizyon Tecrübesi"),
+    },
+    {
+      value: "300+",
+      unit: t("statUnitProjects", "Yapı"),
+      label: t("statCapacity", "Apartman, Site, Otel, Hastane ve AVM Projesi"),
+    },
+    {
+      value: "4500+",
+      unit: t("statUnitChecks", "Kontrol"),
+      label: t("statClients", "Yıllık Periyodik Bakım & Teknik Servis İşlemi"),
+    },
   ];
 
   return (

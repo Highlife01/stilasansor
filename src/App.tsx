@@ -89,6 +89,7 @@ const App = () => (
               <Route path="/mersin-asansor" element={<Navigate to="/bolgeler/mersin-asansor-bakim" replace />} />
               <Route path="/osmaniye-asansor" element={<Navigate to="/bolgeler/osmaniye-asansor-montaj" replace />} />
               <Route path="/hatay-asansor" element={<Navigate to="/bolgeler/hatay-asansor-revizyon" replace />} />
+              <Route path="/gaziantep-asansor" element={<Navigate to="/bolgeler/gaziantep-asansor-servisi" replace />} />
               <Route path="/nigde-asansor" element={<Navigate to="/bolgeler/nigde-asansor-hizmetleri" replace />} />
               <Route path="/kayseri-asansor" element={<Navigate to="/bolgeler/kayseri-asansor-sistemleri" replace />} />
               <Route path="/hakkimizda" element={<Hakkimizda />} />

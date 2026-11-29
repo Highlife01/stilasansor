@@ -1,7 +1,7 @@
 import { Cpu, ShieldCheck, Layers, Wrench, CheckCircle2, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import productionHeroImg from "@/assets/elev-maintenance-tech.jpg";
+import productionHeroImg from "@/assets/elev-maintenance-tech.webp";
 
 const engineeringPillars = [
   {

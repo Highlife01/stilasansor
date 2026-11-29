@@ -27,12 +27,6 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
       "inventory",
       "seo_geo",
       "governance",
-      "crm",
-      "orders",
-      "production",
-      "quality",
-      "shipment",
-      "reports",
     ],
     permissions: {
       canEditPrices: true,
@@ -51,7 +45,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
     description: "CRM, keşif fırsatları, iskonto onayı, montaj/revizyon sözleşmeleri ve raporlar.",
     maxDiscountPct: 25,
-    allowedModules: ["control_center", "crm", "quotes", "maintenance", "orders", "shipment", "finance", "reports", "seo_geo"],
+    allowedModules: ["control_center", "quotes", "maintenance", "finance", "seo_geo"],
     permissions: {
       canEditPrices: true,
       canApproveDiscount: true,
@@ -59,7 +53,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
       canReleaseQualityHold: false,
       canCancelOrder: true,
       canManageProduction: false,
-      canManageFinance: false,
+      canManageFinance: true,
       canViewCosts: true,
     },
   },
@@ -70,7 +64,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     description:
       "Site/bina yöneticileri, keşif, teklif ve sözleşme takibi; %10 üzeri iskonto onaya düşer.",
     maxDiscountPct: 10,
-    allowedModules: ["control_center", "crm", "quotes", "maintenance", "orders", "shipment"],
+    allowedModules: ["control_center", "quotes", "maintenance"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -88,16 +82,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-amber-500/15 text-amber-400 border-amber-500/30",
     description: "Saha montaj rotası, aylık bakım takvimi, ekip ataması ve termin planlama.",
     maxDiscountPct: 0,
-    allowedModules: [
-      "control_center",
-      "maintenance",
-      "orders",
-      "production",
-      "inventory",
-      "quality",
-      "shipment",
-      "reports",
-    ],
+    allowedModules: ["control_center", "maintenance", "inventory"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -115,7 +100,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-orange-500/15 text-orange-400 border-orange-500/30",
     description: "Atanmış saha montaj, revizyon, arıza ve periyodik bakım iş emirleri.",
     maxDiscountPct: 0,
-    allowedModules: ["maintenance", "production", "quality"],
+    allowedModules: ["maintenance"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -133,7 +118,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-rose-500/15 text-rose-400 border-rose-500/30",
     description: "Kuyu ön kontrol, A-tipi periyodik muayene öncesi güvenlik doğrulama ve yeşil etiket kontrolü.",
     maxDiscountPct: 0,
-    allowedModules: ["control_center", "maintenance", "production", "quality", "shipment", "reports"],
+    allowedModules: ["control_center", "maintenance", "inventory"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -152,7 +137,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     description:
       "Motor, kumanda panosu, halat, kılavuz ray ve otomatik kapı yedek parça stok yönetimi.",
     maxDiscountPct: 0,
-    allowedModules: ["control_center", "inventory", "quality", "shipment"],
+    allowedModules: ["control_center", "inventory"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,
@@ -170,7 +155,7 @@ export const ROLE_DEFINITIONS: Record<UserRole, RoleDefinition> = {
     badgeColor: "bg-teal-500/15 text-teal-400 border-teal-500/30",
     description: "Site/apartman bakım aidatı faturalama, hak ediş, kasa/banka ve mutabakat.",
     maxDiscountPct: 15,
-    allowedModules: ["control_center", "maintenance", "orders", "finance", "reports"],
+    allowedModules: ["control_center", "maintenance", "quotes", "finance"],
     permissions: {
       canEditPrices: false,
       canApproveDiscount: false,

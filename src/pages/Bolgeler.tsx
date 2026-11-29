@@ -192,7 +192,7 @@ export default function Bolgeler() {
                     </td>
                     <td className="py-3.5 px-4 text-slate-600">{r.climateProfile}</td>
                     <td className="py-3.5 px-4 font-semibold text-slate-800">{r.recommendedSystem}</td>
-                    <td className="py-3.5 px-4 font-mono font-bold text-emerald-700">{r.recommendedUValue}</td>
+                    <td className="py-3.5 px-4 font-mono font-bold text-emerald-700">{r.recommendedStandard}</td>
                     <td className="py-3.5 px-4 text-slate-600">{r.deliverySchedule}</td>
                   </tr>
                 ))}

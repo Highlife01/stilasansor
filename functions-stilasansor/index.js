@@ -97,8 +97,8 @@ const TOKEN_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const ALLOWED_ORIGINS = new Set([
   "https://stilasansor.web.app",
   "https://stilasansor.firebaseapp.com",
-  "https://www.stilasansor.com",
-  "https://stilasansor.com",
+  "https://www.stilasansor.com.tr",
+  "https://stilasansor.com.tr",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
   "http://localhost:8080",

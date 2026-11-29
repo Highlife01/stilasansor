@@ -37,6 +37,7 @@ import {
   deleteAdminPurchase,
   addAdminCashLedgerEntry,
   addAdminQuality,
+  generateUniqueId,
 } from "@/lib/adminStorage";
 import { printThermalLabelDocument } from "./PrintHelpers";
 import { toast } from "sonner";
@@ -613,7 +614,7 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
       totalAmount: qty * unitPrice,
       expectedDate: newPurchase.expectedDate || new Date().toISOString().slice(0, 10),
       status: newPurchase.status,
-      lotNo: newPurchase.lotNo.trim() || `LOT-${Date.now().toString().slice(-5)}`,
+      lotNo: newPurchase.lotNo.trim() || generateUniqueId("LOT"),
       requestedBy: activeRole,
     });
     toast.success(
@@ -668,8 +669,8 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
       }
       toast.success(`${po.id} mal kabulü yapıldı ve "${matchStock.name}" stoğu +${po.qty} ${po.unit} artırıldı.`);
     } else {
-      addAdminInventory({
-        code: `STOK-${Date.now().toString().slice(-4)}`,
+      const createdInv = addAdminInventory({
+        code: generateUniqueId("STOK"),
         name: po.materialName,
         category: INVENTORY_CATEGORIES.includes(po.category as InventoryItem["category"])
           ? (po.category as InventoryItem["category"])
@@ -678,7 +679,7 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
         dimensions: "-",
         supplier: po.supplier,
         warehouseLocation: "Merkez Depo / Adana",
-        lotNo: po.lotNo || `LOT-${Date.now().toString().slice(-4)}`,
+        lotNo: po.lotNo || generateUniqueId("LOT"),
         unit: INVENTORY_UNITS.includes(po.unit as InventoryItem["unit"])
           ? (po.unit as InventoryItem["unit"])
           : "Adet",
@@ -689,7 +690,13 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
         minStockLevel: Math.max(1, Math.floor(po.qty / 2)),
         unitCost: po.unitPrice || 0,
       });
-      toast.success(`${po.id} mal kabulü yapıldı ve yeni stok kartı olarak depoya işlendi.`);
+      if (!createdInv) {
+        toast.warning(`${po.id} mal kabulü kaydedildi ancak yeni stok kartı açma yetkiniz yok.`);
+        return;
+      }
+      toast.success(
+        `${po.id} mal kabulü yapıldı ve yeni stok kartı (${createdInv.name}) depoya işlendi.`
+      );
     }
   };
 
@@ -842,15 +849,15 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
                 toast.error("Lütfen malzeme / yedek parça adını giriniz.");
                 return;
               }
-              addAdminInventory({
-                code: newStock.code.trim() || `STOK-${Date.now().toString().slice(-4)}`,
+              const createdInv = addAdminInventory({
+                code: newStock.code.trim() || generateUniqueId("STOK"),
                 name: newStock.name.trim(),
                 category: newStock.category,
                 specification: newStock.specification.trim() || "-",
                 dimensions: newStock.dimensions.trim() || "-",
                 supplier: newStock.supplier.trim() || "-",
                 warehouseLocation: newStock.warehouseLocation.trim() || "Merkez Depo",
-                lotNo: newStock.lotNo.trim() || `LOT-${Date.now().toString().slice(-4)}`,
+                lotNo: newStock.lotNo.trim() || generateUniqueId("LOT"),
                 unit: newStock.unit,
                 availableQty: Math.max(0, Number(newStock.availableQty) || 0),
                 reservedQty: 0,
@@ -859,6 +866,10 @@ export const InventoryPurchasingModuleView: React.FC<InventoryModuleProps> = ({
                 minStockLevel: Math.max(0, Number(newStock.minStockLevel) || 0),
                 unitCost: Math.max(0, Number(newStock.unitCost) || 0),
               });
+              if (!createdInv) {
+                toast.error("YETKİ ENGELİ: Yeni stok kartı açma yetkiniz bulunmamaktadır.");
+                return;
+              }
               toast.success("Yeni asansör stok kartı depoya eklendi.");
               setNewStock({
                 ...newStock,

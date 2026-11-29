@@ -164,6 +164,7 @@ async function createMailbox(user, body, hooks = {}) {
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       }, { merge: true }),
     ]);
+    require('./access').invalidateAccount(accountId);
     return publicAccount(account);
   }
   // Re-count inside the transaction: verification takes seconds, so parallel

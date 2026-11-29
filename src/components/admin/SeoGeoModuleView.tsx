@@ -29,6 +29,7 @@ import {
 import { GEO_QUESTIONS_DATABASE } from "@/data/geoQuestionsData";
 import { buildSeoKeywordsCsv, escapeCsvCell } from "@/lib/csvExport";
 import { migrateLegacyLocalSeoResearch, saveSeoResearch, subscribeSeoResearch } from "@/lib/seoResearchStore";
+import { generateUniqueId } from "@/lib/adminStorage";
 
 type SeoTab = "overview" | "keywords" | "technical" | "geo_ai" | "competitors";
 
@@ -217,7 +218,7 @@ export const SeoGeoModuleView: React.FC = () => {
     }
     const next: CompetitorEntry[] = [
       {
-        id: `CMP-${Date.now().toString().slice(-5)}`,
+        id: generateUniqueId("CMP"),
         firmName: compForm.firmName.trim(),
         website: compForm.website.trim() || "-",
         city: compForm.city,
@@ -297,7 +298,7 @@ export const SeoGeoModuleView: React.FC = () => {
       return;
     }
     const created: GeoVisibilityTestRow = {
-      id: `GEO-${Date.now().toString().slice(-4)}`,
+      id: generateUniqueId("GEO"),
       prompt: geoPromptInput.trim(),
       engine: geoEngineInput,
       status: "Ölçülmedi",

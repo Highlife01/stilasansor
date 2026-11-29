@@ -428,6 +428,7 @@ export interface ContactMessage {
   isRead: boolean;
   replied?: boolean;
   tenantId?: string;
+  createdByUid?: string;
   assignedToUid?: string;
 }
 

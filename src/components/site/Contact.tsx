@@ -110,7 +110,7 @@ export const Contact = () => {
         `• Hizmet Türü: ${productType}\n` +
         `• Durak Sayısı, Kapasite & Notlar: ${details || "Belirtilmedi"}`
     );
-    window.open(`https://wa.me/905446751651?text=${text}`, "_blank");
+    window.open(`https://wa.me/905446751651?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -212,10 +212,11 @@ export const Contact = () => {
 
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
+                <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                   Ad Soyad / Site Yönetimi / Firma *
                 </label>
                 <input
+                  id="contact-name"
                   required
                   type="text"
                   value={name}
@@ -225,10 +226,11 @@ export const Contact = () => {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
+                <label htmlFor="contact-phone" className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                   Telefon *
                 </label>
                 <input
+                  id="contact-phone"
                   required
                   type="tel"
                   value={phone}
@@ -241,10 +243,11 @@ export const Contact = () => {
 
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
+                <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                   E-Posta (Opsiyonel)
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -253,10 +256,11 @@ export const Contact = () => {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
+                <label htmlFor="contact-product" className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                   Hizmet Kategorisi
                 </label>
                 <select
+                  id="contact-product"
                   value={productType}
                   onChange={(e) => setProductType(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-sky-600 focus:bg-white transition-colors text-sm font-semibold"
@@ -274,10 +278,11 @@ export const Contact = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
               <div>
-                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
+                <label htmlFor="contact-city" className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
                   Şehir *
                 </label>
                 <select
+                  id="contact-city"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
@@ -293,10 +298,11 @@ export const Contact = () => {
                 </select>
               </div>
               <div>
-                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
+                <label htmlFor="contact-district" className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
                   İlçe
                 </label>
                 <input
+                  id="contact-district"
                   type="text"
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
@@ -305,10 +311,11 @@ export const Contact = () => {
                 />
               </div>
               <div>
-                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
+                <label htmlFor="contact-building" className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
                   Bina Türü
                 </label>
                 <select
+                  id="contact-building"
                   value={buildingType}
                   onChange={(e) => setBuildingType(e.target.value)}
                   className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-semibold"
@@ -324,10 +331,11 @@ export const Contact = () => {
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
+                  <label htmlFor="contact-floors" className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
                     Kat
                   </label>
                   <input
+                    id="contact-floors"
                     type="number"
                     min={2}
                     max={60}
@@ -337,10 +345,11 @@ export const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
+                  <label htmlFor="contact-count" className="text-[11px] font-bold uppercase tracking-wider text-slate-700 block mb-1.5">
                     Adet
                   </label>
                   <input
+                    id="contact-count"
                     type="number"
                     min={1}
                     max={40}
@@ -353,10 +362,11 @@ export const Contact = () => {
             </div>
 
             <div>
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
+              <label htmlFor="contact-details" className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                 Durak Sayısı, Kuyu / Etiket Durumu &amp; Notlar
               </label>
               <textarea
+                id="contact-details"
                 rows={4}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}

@@ -278,7 +278,7 @@ export function QuotesPricingModuleView({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {(
               [
                 { id: "new", title: "Yeni Talep" },
@@ -286,6 +286,7 @@ export function QuotesPricingModuleView({
                 { id: "quoted", title: "Teklif Verildi" },
                 { id: "approved", title: "Üretimde" },
                 { id: "completed", title: "Teslim Edildi" },
+                { id: "cancelled", title: "İptal" },
               ] as const
             ).map((col) => {
               const colItems = filteredQuotes.filter((q) => q.status === col.id);
@@ -430,7 +431,11 @@ export function QuotesPricingModuleView({
                   <div className="flex items-start justify-between gap-2">
                     <div className="font-extrabold text-white leading-snug">{p.name}</div>
                     <button
-                      onClick={() => deleteAdminPrice(p.id)}
+                      onClick={() => {
+                        const res = deleteAdminPrice(p.id);
+                        if (!res.ok) toast.error(res.error || "Fiyat kalemi silinemedi.");
+                        else toast.info(`${p.name} fiyat kartı silindi.`);
+                      }}
                       className="text-slate-400 hover:text-rose-500 shrink-0"
                       title="Kalemi Sil"
                     >
@@ -537,7 +542,11 @@ export function QuotesPricingModuleView({
                       className="w-24 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-sky-400 font-mono font-black"
                     />
                     <button
-                      onClick={() => deleteAdminService(srv.id)}
+                      onClick={() => {
+                        const res = deleteAdminService(srv.id);
+                        if (!res.ok) toast.error(res.error || "Hizmet kalemi silinemedi.");
+                        else toast.info(`${srv.ad} hizmet kartı silindi.`);
+                      }}
                       className="text-slate-400 hover:text-rose-500"
                     >
                       <Trash2 className="h-4 w-4" />

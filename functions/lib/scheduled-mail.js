@@ -187,9 +187,18 @@ async function scheduleEmails(uid, body = {}, customDeps = {}) {
     });
   }
 
-  await Promise.all(
-    prepared.map((record) => store.collection(COLLECTION).doc(record.id).set(record)),
-  );
+  await store.runTransaction(async (tx) => {
+    for (const record of prepared) {
+      const docRef = store.collection(COLLECTION).doc(record.id);
+      const existingSnap = await tx.get(docRef);
+      if (existingSnap.exists && String(existingSnap.get('uid') || '') !== uid) {
+        throw publicError(403, 'Bu zamanlanmış gönderim kaydı başka bir kullanıcıya ait.');
+      }
+    }
+    for (const record of prepared) {
+      tx.set(store.collection(COLLECTION).doc(record.id), record);
+    }
+  });
 
   const scheduled = await listScheduledEmails(uid, customDeps);
   return { ok: true, scheduled };

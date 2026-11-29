@@ -4,8 +4,8 @@ import { SEO } from "@/components/SEO";
 import { ShieldCheck, Award, CheckCircle2, Users, Target, MapPin, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import corporateImg from "@/assets/elev-passenger-luxury.jpg";
-import serviceImg from "@/assets/elev-maintenance-tech.jpg";
+import corporateImg from "@/assets/elev-passenger-luxury.webp";
+import serviceImg from "@/assets/elev-maintenance-tech.webp";
 
 export default function Hakkimizda() {
   return (
@@ -187,21 +187,28 @@ export default function Hakkimizda() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <Link to="/hesaplama">
-              <Button size="lg" className="rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm">
-                Teklif Hesapla
-              </Button>
-            </Link>
-            <a
-              href="https://wa.me/905446751651?text=Merhaba%20ST%C4%B0LL%20Asans%C3%B6rleri%2C%20kurumsal%20teklif%20almak%20istiyorum."
-              target="_blank"
-              rel="noopener noreferrer"
+            <Button
+              asChild
+              size="lg"
+              className="rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm"
             >
-              <Button size="lg" variant="outline" className="rounded-full border-white/40 text-white hover:bg-white/10 font-bold text-xs sm:text-sm">
+              <Link to="/hesaplama">Teklif Hesapla</Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-full border-white/45 bg-transparent hover:bg-white/15 text-white hover:text-white font-bold text-xs sm:text-sm"
+            >
+              <a
+                href="https://wa.me/905446751651?text=Merhaba%20ST%C4%B0LL%20Asans%C3%B6rleri%2C%20kurumsal%20teklif%20almak%20istiyorum."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <MessageCircle className="mr-1.5 h-4 w-4" />
                 WhatsApp: 0544 675 16 51
-              </Button>
-            </a>
+              </a>
+            </Button>
           </div>
         </div>
       </section>

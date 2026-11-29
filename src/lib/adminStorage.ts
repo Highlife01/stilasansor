@@ -9,6 +9,8 @@ import {
   query,
   orderBy,
   limit,
+  where,
+  runTransaction,
   type Query,
   type Unsubscribe,
 } from "firebase/firestore";
@@ -204,6 +206,12 @@ function boundedQuery(colName: string, maxDocs: number, orderByCreated = true): 
   return orderByCreated
     ? query(colRef, orderBy("createdAt", "desc"), limit(maxDocs))
     : query(colRef, limit(maxDocs));
+}
+
+export function generateUniqueId(prefix: string): string {
+  const ts = Date.now().toString(36).toUpperCase();
+  const rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `${prefix}-${ts}-${rnd}`;
 }
 
 function stripUndefined<T extends object>(obj: T): Record<string, Partial<unknown> | undefined> {
@@ -770,6 +778,82 @@ class ActiveDataStore {
     this.realtimeUnsubscribers = [];
   }
 
+  private attachSalesScopedListener<T extends { id: string; createdAt?: number }>(
+    colName: string,
+    errLabel: string,
+    onMerged: (items: T[]) => void,
+    transform: (docId: string, raw: Record<string, unknown>) => T | null
+  ): void {
+    const role = this.assignedBackendRole;
+    if (role !== "satis" || !this.sessionUid) {
+      this.realtimeUnsubscribers.push(
+        onSnapshot(
+          boundedQuery(colName, TRANSACTIONAL_QUERY_LIMIT),
+          (snapshot) => {
+            const list: T[] = [];
+            snapshot.forEach((docSnap) => {
+              const parsed = transform(docSnap.id, docSnap.data());
+              if (parsed) list.push(parsed);
+            });
+            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            onMerged(list);
+          },
+          (err) => this.recordSyncError(errLabel, err)
+        )
+      );
+      return;
+    }
+
+    // Mirrors firestore.rules canListSalesScoped without requiring composite indexes in firestore.indexes.json.
+    const colRef = collection(db, colName);
+    const assignedMap = new Map<string, T>();
+    const createdMap = new Map<string, T>();
+    const emit = () => {
+      const merged = new Map<string, T>([...assignedMap, ...createdMap]);
+      const list = Array.from(merged.values());
+      list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      onMerged(list);
+    };
+
+    const assignedQ = query(
+      colRef,
+      where("assignedToUid", "in", [this.sessionUid, ""]),
+      limit(TRANSACTIONAL_QUERY_LIMIT)
+    );
+    const createdQ = query(
+      colRef,
+      where("createdByUid", "==", this.sessionUid),
+      limit(TRANSACTIONAL_QUERY_LIMIT)
+    );
+
+    this.realtimeUnsubscribers.push(
+      onSnapshot(
+        assignedQ,
+        (snapshot) => {
+          assignedMap.clear();
+          snapshot.forEach((docSnap) => {
+            const parsed = transform(docSnap.id, docSnap.data());
+            if (parsed) assignedMap.set(parsed.id, parsed);
+          });
+          emit();
+        },
+        (err) => this.recordSyncError(errLabel, err)
+      ),
+      onSnapshot(
+        createdQ,
+        (snapshot) => {
+          createdMap.clear();
+          snapshot.forEach((docSnap) => {
+            const parsed = transform(docSnap.id, docSnap.data());
+            if (parsed) createdMap.set(parsed.id, parsed);
+          });
+          emit();
+        },
+        (err) => this.recordSyncError(errLabel, err)
+      )
+    );
+  }
+
   private attachRealtimeListeners(): void {
     if (this.realtimeUnsubscribers.length > 0 || !isFirebaseConfigured || !this.isAuthorizedStaff) {
       return;
@@ -786,32 +870,26 @@ class ActiveDataStore {
     try {
       // 1a. Full Quotes & Orders (Strictly sales & finance roles only; workshop roles use production_orders)
       if (canReadQuotes) {
-        this.realtimeUnsubscribers.push(
-          onSnapshot(
-            boundedQuery(COLLECTIONS.QUOTES, TRANSACTIONAL_QUERY_LIMIT),
-            (snapshot) => {
-              const remoteMap = new Map<string, QuoteItem>();
-              snapshot.forEach((docSnap) => {
-                const docId = docSnap.id;
-                if (LEGACY_MOCK_IDS.has(docId)) {
-                  this.persistWrite(
-                    `Eski sahte kayıt temizliği (${docId})`,
-                    deleteDoc(doc(db, COLLECTIONS.QUOTES, docId))
-                  );
-                  return;
-                }
-                const data = upgradeLegacyKeys(docSnap.data()) as QuoteItem;
-                remoteMap.set(data.id || docId, { ...data, id: data.id || docId });
-              });
-              const merged = Array.from(remoteMap.values());
-              merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-              this.quotes = merged;
-              this.applyProductionOrdersMerge();
-              this.notifyQuotes();
-              this.recordSyncSuccess();
-            },
-            (err) => this.recordSyncError("Teklif/Sipariş dinleyicisi", err)
-          )
+        this.attachSalesScopedListener<QuoteItem>(
+          COLLECTIONS.QUOTES,
+          "Teklif/Sipariş dinleyicisi",
+          (merged) => {
+            this.quotes = merged;
+            this.applyProductionOrdersMerge();
+            this.notifyQuotes();
+            this.recordSyncSuccess();
+          },
+          (docId, raw) => {
+            if (LEGACY_MOCK_IDS.has(docId)) {
+              this.persistWrite(
+                `Eski sahte kayıt temizliği (${docId})`,
+                deleteDoc(doc(db, COLLECTIONS.QUOTES, docId))
+              );
+              return null;
+            }
+            const data = upgradeLegacyKeys(raw) as unknown as QuoteItem;
+            return { ...data, id: data.id || docId };
+          }
         );
       }
 
@@ -848,28 +926,24 @@ class ActiveDataStore {
           this.notifyMessages();
         };
 
-        this.realtimeUnsubscribers.push(
-          onSnapshot(
-            boundedQuery(COLLECTIONS.MESSAGES, TRANSACTIONAL_QUERY_LIMIT),
-            (snapshot) => {
-              const list: ContactMessage[] = [];
-              snapshot.forEach((docSnap) => {
-                const docId = docSnap.id;
-                if (LEGACY_MOCK_IDS.has(docId)) {
-                  this.persistWrite(
-                    `Eski mesaj temizliği (${docId})`,
-                    deleteDoc(doc(db, COLLECTIONS.MESSAGES, docId))
-                  );
-                  return;
-                }
-                const data = docSnap.data() as ContactMessage;
-                list.push({ ...data, id: data.id || docId });
-              });
-              this.directMessages = list;
-              mergeMessagesFromStreams();
-            },
-            (err) => this.recordSyncError("Mesajlar dinleyicisi", err)
-          )
+        this.attachSalesScopedListener<ContactMessage>(
+          COLLECTIONS.MESSAGES,
+          "Mesajlar dinleyicisi",
+          (list) => {
+            this.directMessages = list;
+            mergeMessagesFromStreams();
+          },
+          (docId, raw) => {
+            if (LEGACY_MOCK_IDS.has(docId)) {
+              this.persistWrite(
+                `Eski mesaj temizliği (${docId})`,
+                deleteDoc(doc(db, COLLECTIONS.MESSAGES, docId))
+              );
+              return null;
+            }
+            const data = raw as unknown as ContactMessage;
+            return { ...data, id: data.id || docId };
+          }
         );
 
         this.realtimeUnsubscribers.push(
@@ -992,58 +1066,46 @@ class ActiveDataStore {
 
       // 5. Customers (Sales & Finance only)
       if (canSell || canFinance) {
-        this.realtimeUnsubscribers.push(
-          onSnapshot(
-            boundedQuery(COLLECTIONS.CUSTOMERS, TRANSACTIONAL_QUERY_LIMIT),
-            (snapshot) => {
-              const items: CustomerRecord[] = [];
-              snapshot.forEach((docSnap) => {
-                const data = upgradeLegacyKeys(docSnap.data()) as CustomerRecord;
-                items.push({ ...data, id: data.id || docSnap.id });
-              });
-              items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-              this.customers = items;
-              this.notifyCustomers();
-            },
-            (err) => this.recordSyncError("Müşteriler dinleyicisi", err)
-          )
+        this.attachSalesScopedListener<CustomerRecord>(
+          COLLECTIONS.CUSTOMERS,
+          "Müşteriler dinleyicisi",
+          (items) => {
+            this.customers = items;
+            this.notifyCustomers();
+          },
+          (docId, raw) => {
+            const data = upgradeLegacyKeys(raw) as unknown as CustomerRecord;
+            return { ...data, id: data.id || docId };
+          }
         );
       }
 
       // 6 & 7. Opportunities & Activities (Sales/Management only)
       if (canSell) {
-        this.realtimeUnsubscribers.push(
-          onSnapshot(
-            boundedQuery(COLLECTIONS.OPPORTUNITIES, TRANSACTIONAL_QUERY_LIMIT),
-            (snapshot) => {
-              const items: OpportunityItem[] = [];
-              snapshot.forEach((docSnap) => {
-                const data = upgradeLegacyKeys(docSnap.data()) as OpportunityItem;
-                items.push({ ...data, id: data.id || docSnap.id });
-              });
-              items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-              this.opportunities = items;
-              this.notifyOpportunities();
-            },
-            (err) => this.recordSyncError("Fırsatlar dinleyicisi", err)
-          )
+        this.attachSalesScopedListener<OpportunityItem>(
+          COLLECTIONS.OPPORTUNITIES,
+          "Fırsatlar dinleyicisi",
+          (items) => {
+            this.opportunities = items;
+            this.notifyOpportunities();
+          },
+          (docId, raw) => {
+            const data = upgradeLegacyKeys(raw) as unknown as OpportunityItem;
+            return { ...data, id: data.id || docId };
+          }
         );
 
-        this.realtimeUnsubscribers.push(
-          onSnapshot(
-            boundedQuery(COLLECTIONS.ACTIVITIES, TRANSACTIONAL_QUERY_LIMIT),
-            (snapshot) => {
-              const items: ActivityItem[] = [];
-              snapshot.forEach((docSnap) => {
-                const data = docSnap.data() as ActivityItem;
-                items.push({ ...data, id: data.id || docSnap.id });
-              });
-              items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-              this.activities = items;
-              this.notifyActivities();
-            },
-            (err) => this.recordSyncError("Aktiviteler dinleyicisi", err)
-          )
+        this.attachSalesScopedListener<ActivityItem>(
+          COLLECTIONS.ACTIVITIES,
+          "Aktiviteler dinleyicisi",
+          (items) => {
+            this.activities = items;
+            this.notifyActivities();
+          },
+          (docId, raw) => {
+            const data = raw as unknown as ActivityItem;
+            return { ...data, id: data.id || docId };
+          }
         );
       }
 
@@ -1289,27 +1351,28 @@ class ActiveDataStore {
     const phoneDocId = getPhoneTrackingDocId(quote.phone, quote.trackingPin);
     if (phoneDocId) {
       const phoneRef = doc(db, COLLECTIONS.ORDER_TRACKING, phoneDocId);
+      const entryPayload = stripUndefined(trackingItem);
       this.persistWrite(
         `Telefon takip projeksiyonu (${quote.id})`,
-        (async () => {
-          const snap = await getDoc(phoneRef);
+        runTransaction(db, async (tx) => {
+          const snap = await tx.get(phoneRef);
           if (!snap.exists()) {
-            await setDoc(phoneRef, {
+            tx.set(phoneRef, {
               kind: "phone",
               latestOrderId: trackingItem.orderId,
               entries: {
-                [trackingItem.orderId]: stripUndefined(trackingItem),
+                [trackingItem.orderId]: entryPayload,
               },
               updatedAt: trackingItem.updatedAt,
             });
           } else {
-            await updateDoc(phoneRef, {
+            tx.update(phoneRef, {
               latestOrderId: trackingItem.orderId,
-              [`entries.${trackingItem.orderId}`]: stripUndefined(trackingItem),
+              [`entries.${trackingItem.orderId}`]: entryPayload,
               updatedAt: trackingItem.updatedAt,
             });
           }
-        })()
+        })
       );
     }
   }
@@ -1502,7 +1565,7 @@ class ActiveDataStore {
       id: `AUD-${now}-${Math.floor(Math.random() * 900 + 100)}`,
       actorUid: this.sessionUid || undefined,
       actorEmail: actorEmail || auth.currentUser?.email || "info@stilasansor.com.tr",
-      actorRole: this.activeRole,
+      actorRole: this.assignedBackendRole || this.activeRole,
       tenantId: TENANT_ID,
       actionType,
       targetId,
@@ -1575,10 +1638,10 @@ class ActiveDataStore {
       actualCost: estimatedCost,
       tenantId: TENANT_ID,
       createdByUid: quote.createdByUid ?? (this.sessionUid || undefined),
+      ...quote,
       assignedToUid:
         quote.assignedToUid ??
-        (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : undefined),
-      ...quote,
+        (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : ""),
       trackingPin,
       id: generatedId,
       createdAt: now,
@@ -1788,6 +1851,36 @@ class ActiveDataStore {
             deleteDoc(doc(db, COLLECTIONS.ORDER_TRACKING, orderDocId))
           );
         }
+        const phoneDocId = getPhoneTrackingDocId(existing.phone, existing.trackingPin);
+        const normalizedOrderId = normalizeOrderId(id);
+        if (phoneDocId && normalizedOrderId) {
+          const phoneRef = doc(db, COLLECTIONS.ORDER_TRACKING, phoneDocId);
+          this.persistWrite(
+            `Telefon takip projeksiyonu silme (${id})`,
+            runTransaction(db, async (tx) => {
+              const snap = await tx.get(phoneRef);
+              if (!snap.exists()) return;
+              const data = snap.data() as {
+                entries?: Record<string, PublicOrderTrackingItem>;
+              };
+              const entries = { ...(data.entries || {}) };
+              if (!(normalizedOrderId in entries)) return;
+              delete entries[normalizedOrderId];
+              const remaining = Object.values(entries);
+              if (remaining.length === 0) {
+                tx.delete(phoneRef);
+              } else {
+                remaining.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                tx.set(phoneRef, {
+                  kind: "phone",
+                  latestOrderId: remaining[0].orderId,
+                  entries,
+                  updatedAt: Date.now(),
+                });
+              }
+            })
+          );
+        }
       }
     }
   }
@@ -1822,14 +1915,15 @@ class ActiveDataStore {
     record: Omit<CustomerRecord, "id" | "createdAt"> & { id?: string }
   ): CustomerRecord {
     const now = Date.now();
-    const id = record.id || `MUS-${now.toString().slice(-6)}`;
+    const id = record.id || generateUniqueId("MUS");
+    const defaultAssigned =
+      record.assignedToUid ??
+      (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : "");
     const fullRecord: CustomerRecord = {
       tenantId: TENANT_ID,
       createdByUid: record.createdByUid ?? (this.sessionUid || undefined),
-      assignedToUid:
-        record.assignedToUid ??
-        (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : undefined),
       ...record,
+      assignedToUid: defaultAssigned,
       id,
       createdAt: now,
     };
@@ -1873,14 +1967,15 @@ class ActiveDataStore {
     item: Omit<OpportunityItem, "id" | "createdAt" | "date"> & { id?: string }
   ): OpportunityItem {
     const now = Date.now();
-    const id = item.id || `FRS-${now.toString().slice(-6)}`;
+    const id = item.id || generateUniqueId("FRS");
+    const defaultAssigned =
+      item.assignedToUid ??
+      (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : "");
     const created: OpportunityItem = {
       tenantId: TENANT_ID,
       createdByUid: item.createdByUid ?? (this.sessionUid || undefined),
-      assignedToUid:
-        item.assignedToUid ??
-        (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : undefined),
       ...item,
+      assignedToUid: defaultAssigned,
       id,
       createdAt: now,
       date: formatTrNow(),
@@ -1936,14 +2031,15 @@ class ActiveDataStore {
 
   public addActivity(item: Omit<ActivityItem, "id" | "createdAt">): ActivityItem {
     const now = Date.now();
+    const defaultAssigned =
+      item.assignedToUid ??
+      (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : "");
     const created: ActivityItem = {
       tenantId: TENANT_ID,
       createdByUid: item.createdByUid ?? (this.sessionUid || undefined),
-      assignedToUid:
-        item.assignedToUid ??
-        (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : undefined),
       ...item,
-      id: `AKT-${now.toString().slice(-6)}`,
+      assignedToUid: defaultAssigned,
+      id: generateUniqueId("AKT"),
       createdAt: now,
     };
     if (!this.canMutateStore(`Aktivite ekleme (${created.id})`)) {
@@ -2032,12 +2128,20 @@ class ActiveDataStore {
     return { ok: true };
   }
 
-  public addInventoryItem(item: Omit<InventoryItem, "id">): InventoryItem {
-    const id = `stk-${Date.now().toString().slice(-6)}`;
-    const created: InventoryItem = { tenantId: TENANT_ID, ...item, id, updatedAt: formatTrNow() };
+  public addInventoryItem(item: Omit<InventoryItem, "id">): InventoryItem | null {
+    const id = generateUniqueId("STK").toLowerCase();
     if (!this.canMutateStore(`Yeni stok kartı (${id})`)) {
-      return created;
+      return null;
     }
+    if (!ROLE_DEFINITIONS[this.activeRole].permissions.canAdjustStock) {
+      this.logAuditEvent(
+        "RBAC_DENIED",
+        "NEW_INVENTORY",
+        "Yetkisiz yeni stok kartı ekleme girişimi engellendi."
+      );
+      return null;
+    }
+    const created: InventoryItem = { tenantId: TENANT_ID, ...item, id, updatedAt: formatTrNow() };
     this.inventory = [...this.inventory, created];
     this.notifyInventory();
 
@@ -2101,7 +2205,7 @@ class ActiveDataStore {
       tenantId: TENANT_ID,
       createdByUid: po.createdByUid ?? (this.sessionUid || undefined),
       ...po,
-      id: `SAT-${now.toString().slice(-6)}`,
+      id: generateUniqueId("SAT"),
       createdAt: now,
       date: formatTrNow(),
     };
@@ -2179,7 +2283,7 @@ class ActiveDataStore {
     const created: QualityInspectionItem = {
       tenantId: TENANT_ID,
       ...q,
-      id: `KAL-${now.toString().slice(-6)}`,
+      id: generateUniqueId("KAL"),
       createdAt: now,
       date: formatTrNow(),
     };
@@ -2267,17 +2371,22 @@ class ActiveDataStore {
     if (!this.canReadOperationalStore()) return [];
     if (this.sessionUid !== null && !this.canRoleSell(this.assignedBackendRole)) return [];
     if (this.sessionUid !== null && this.assignedBackendRole === "satis") {
-      return this.messages.filter((m) => !m.assignedToUid || m.assignedToUid === this.sessionUid);
+      return this.messages.filter((m) => this.isVisibleToCurrentSalesRep(m));
     }
     return [...this.messages];
   }
 
   public addMessage(msg: Omit<ContactMessage, "id" | "date" | "isRead">): ContactMessage {
     const now = Date.now();
+    const defaultAssigned =
+      msg.assignedToUid ??
+      (this.assignedBackendRole === "satis" && this.sessionUid ? this.sessionUid : "");
     const newMsg: ContactMessage = {
       tenantId: TENANT_ID,
+      createdByUid: msg.createdByUid ?? (this.sessionUid || undefined),
       ...msg,
-      id: `MSG-${now.toString().slice(-6)}`,
+      assignedToUid: defaultAssigned,
+      id: generateUniqueId("MSG"),
       createdAt: now,
       date: formatTrNow(),
       isRead: false,
@@ -2321,8 +2430,14 @@ class ActiveDataStore {
     }
   }
 
-  public deleteMessage(id: string): void {
-    if (!this.canMutateStore(`Mesaj silme (${id})`)) return;
+  public deleteMessage(id: string): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Mesaj silme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
+    if (this.sessionUid !== null && !this.canRoleSell(this.assignedBackendRole)) {
+      this.logAuditEvent("RBAC_DENIED", id, "Yetkisiz mesaj silme girişimi engellendi.");
+      return { ok: false, error: "Mesaj silme yetkiniz bulunmamaktadır." };
+    }
     this.messages = this.messages.filter((m) => m.id !== id);
     this.directMessages = this.directMessages.filter((m) => m.id !== id);
     this.publicLeadMessages = this.publicLeadMessages.filter((m) => m.id !== id);
@@ -2342,6 +2457,7 @@ class ActiveDataStore {
         );
       }
     }
+    return { ok: true };
   }
 
   public subscribeMessages(callback: (messages: ContactMessage[]) => void): () => void {
@@ -2467,14 +2583,11 @@ class ActiveDataStore {
       return null;
     }
 
-    const slugId =
-      item.id ||
-      item.name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") +
-        "-" +
-        Date.now().toString().slice(-4);
+    const slugBase = item.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    const slugId = item.id || generateUniqueId(slugBase || "FYT");
     const created: FactoryPriceItem = {
       tenantId: TENANT_ID,
       category: "Özel Asansör Sistemi",
@@ -2496,9 +2609,14 @@ class ActiveDataStore {
     return created;
   }
 
-  public deletePriceItem(id: string): void {
-    if (!this.canMutateStore(`Fiyat kartı silme (${id})`)) return;
-    if (!this.canEditPrices()) return;
+  public deletePriceItem(id: string): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Fiyat kartı silme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
+    if (!this.canEditPrices()) {
+      this.logAuditEvent("RBAC_DENIED", id, "Yetkisiz fiyat kartı silme girişimi engellendi.");
+      return { ok: false, error: "Fiyat kartı silme yetkiniz bulunmamaktadır." };
+    }
     this.prices = this.prices.filter((p) => p.id !== id);
     this.notifyPrices();
 
@@ -2508,6 +2626,7 @@ class ActiveDataStore {
         deleteDoc(doc(db, COLLECTIONS.PRICES, id))
       );
     }
+    return { ok: true };
   }
 
   public subscribePrices(callback: (prices: FactoryPriceItem[]) => void): () => void {
@@ -2547,15 +2666,11 @@ class ActiveDataStore {
   public addService(item: Omit<FactoryServiceItem, "id"> & { id?: string }): FactoryServiceItem | null {
     if (!this.canMutateStore("Yeni hizmet kartı")) return null;
     if (!this.canEditPrices()) return null;
-    const slugId =
-      item.id ||
-      "srv-" +
-        item.ad
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") +
-        "-" +
-        Date.now().toString().slice(-4);
+    const srvBase = item.ad
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+    const slugId = item.id || generateUniqueId(`srv-${srvBase || "hizmet"}`).toLowerCase();
     const created: FactoryServiceItem = {
       tenantId: TENANT_ID,
       birim: "İşlem",
@@ -2574,9 +2689,14 @@ class ActiveDataStore {
     return created;
   }
 
-  public deleteService(id: string): void {
-    if (!this.canMutateStore(`Hizmet kartı silme (${id})`)) return;
-    if (!this.canEditPrices()) return;
+  public deleteService(id: string): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Hizmet kartı silme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
+    if (!this.canEditPrices()) {
+      this.logAuditEvent("RBAC_DENIED", id, "Yetkisiz hizmet kartı silme girişimi engellendi.");
+      return { ok: false, error: "Hizmet kartı silme yetkiniz bulunmamaktadır." };
+    }
     this.services = this.services.filter((s) => s.id !== id);
     this.notifyServices();
 
@@ -2586,6 +2706,7 @@ class ActiveDataStore {
         deleteDoc(doc(db, COLLECTIONS.SERVICES, id))
       );
     }
+    return { ok: true };
   }
 
   public subscribeServices(callback: (services: FactoryServiceItem[]) => void): () => void {
@@ -2616,7 +2737,7 @@ class ActiveDataStore {
     const created: CheckInstrumentItem = {
       instrumentType: kind,
       ...item,
-      id: `${prefix}-${now.toString().slice(-6)}`,
+      id: generateUniqueId(prefix),
       issueDate: item.issueDate || formatTrNow().slice(0, 10),
       createdAt: now,
     };
@@ -2690,7 +2811,7 @@ class ActiveDataStore {
     const now = Date.now();
     const created: CashLedgerItem = {
       ...item,
-      id: `KASA-${now.toString().slice(-6)}`,
+      id: generateUniqueId("KASA"),
       date: formatTrNow(),
       createdAt: now,
     };
@@ -2750,7 +2871,7 @@ class ActiveDataStore {
     options?: { deductFromCash?: boolean }
   ): StaffPaymentItem {
     const now = Date.now();
-    const id = `PRS-${now.toString().slice(-6)}`;
+    const id = generateUniqueId("PRS");
     if (!this.canMutateStore(`Personel ödemesi (${id})`)) {
       return {
         tenantId: TENANT_ID,
@@ -2883,8 +3004,8 @@ class ActiveDataStore {
     }
   ): ApartmentElevatorRecord {
     const now = Date.now();
-    const id = `APT-${now.toString().slice(-6)}`;
-    const elevatorCode = item.elevatorCode?.trim() || `STL-${now.toString().slice(-5)}`;
+    const id = generateUniqueId("APT");
+    const elevatorCode = item.elevatorCode?.trim() || generateUniqueId("STL");
     const created: ApartmentElevatorRecord = {
       tenantId: TENANT_ID,
       createdByUid: this.sessionUid || undefined,
@@ -2930,8 +3051,24 @@ class ActiveDataStore {
     }
   }
 
-  public deleteApartment(id: string): void {
-    if (!this.canMutateStore(`Apartman kaydı silme (${id})`)) return;
+  public deleteApartment(id: string): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Apartman kaydı silme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
+    if (
+      this.sessionUid !== null &&
+      this.assignedBackendRole !== "yonetici" &&
+      this.assignedBackendRole !== "uretim_planlama"
+    ) {
+      this.logAuditEvent("RBAC_DENIED", id, "Yetkisiz apartman sicili silme girişimi engellendi.");
+      return {
+        ok: false,
+        error: "Apartman sicili silme yetkisi yalnızca Yönetici veya Üretim Planlama rolüne aittir.",
+      };
+    }
+    const childLogIds = this.maintenanceLogs
+      .filter((l) => l.apartmentId === id)
+      .map((l) => l.id);
     this.apartments = this.apartments.filter((a) => a.id !== id);
     this.maintenanceLogs = this.maintenanceLogs.filter((l) => l.apartmentId !== id);
     this.notifyApartments();
@@ -2942,7 +3079,14 @@ class ActiveDataStore {
         `Apartman kaydı silme (${id})`,
         deleteDoc(doc(db, COLLECTIONS.APARTMENTS, id))
       );
+      childLogIds.forEach((logId) => {
+        this.persistWrite(
+          `Bağlı bakım kaydı silme (${logId})`,
+          deleteDoc(doc(db, COLLECTIONS.MAINTENANCE_LOGS, logId))
+        );
+      });
     }
+    return { ok: true };
   }
 
   public subscribeApartments(callback: (items: ApartmentElevatorRecord[]) => void): () => void {
@@ -2966,11 +3110,15 @@ class ActiveDataStore {
     options?: { recordCashCollection?: boolean }
   ): MaintenanceLogItem {
     const now = Date.now();
-    const id = `BKM-${now.toString().slice(-6)}`;
+    const id = generateUniqueId("BKM");
+    const canCollectCash = this.canRoleFinance(this.activeRole);
+    const wantsCollect = Boolean(options?.recordCashCollection || item.paymentCollected);
+    const effectiveCollected = Boolean(wantsCollect && canCollectCash);
     const created: MaintenanceLogItem = {
       tenantId: TENANT_ID,
       createdByUid: this.sessionUid || undefined,
       ...item,
+      paymentCollected: effectiveCollected,
       id,
       createdAt: now,
     };
@@ -3005,11 +3153,7 @@ class ActiveDataStore {
     }
 
     // Optional automatic CashLedger collection when maintenance fee is collected on site
-    if (
-      (options?.recordCashCollection || created.paymentCollected) &&
-      (created.totalServiceFee || 0) > 0 &&
-      this.canRoleFinance(this.activeRole)
-    ) {
+    if (effectiveCollected && (created.totalServiceFee || 0) > 0) {
       this.addCashLedgerEntry({
         type: "in",
         accountName: created.paymentAccount || "Saha Servis Kasası",
@@ -3024,8 +3168,21 @@ class ActiveDataStore {
     return created;
   }
 
-  public deleteMaintenanceLog(id: string): void {
-    if (!this.canMutateStore(`Bakım kaydı silme (${id})`)) return;
+  public deleteMaintenanceLog(id: string): { ok: boolean; error?: string } {
+    if (!this.canMutateStore(`Bakım kaydı silme (${id})`)) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
+    if (
+      this.sessionUid !== null &&
+      this.assignedBackendRole !== "yonetici" &&
+      this.assignedBackendRole !== "uretim_planlama"
+    ) {
+      this.logAuditEvent("RBAC_DENIED", id, "Yetkisiz bakım kaydı silme girişimi engellendi.");
+      return {
+        ok: false,
+        error: "Bakım tutanağı silme yetkisi yalnızca Yönetici veya Üretim Planlama rolüne aittir.",
+      };
+    }
     this.maintenanceLogs = this.maintenanceLogs.filter((l) => l.id !== id);
     this.notifyMaintenanceLogs();
 
@@ -3035,6 +3192,7 @@ class ActiveDataStore {
         deleteDoc(doc(db, COLLECTIONS.MAINTENANCE_LOGS, id))
       );
     }
+    return { ok: true };
   }
 
   public subscribeMaintenanceLogs(callback: (items: MaintenanceLogItem[]) => void): () => void {
@@ -3048,9 +3206,29 @@ class ActiveDataStore {
     this.maintenanceLogListeners.forEach((cb) => cb(current));
   }
 
-  public purgeAllTransactionalData(): void {
-    if (!this.canMutateStore("Toplu veri temizliği")) return;
+  public purgeAllTransactionalData(): { ok: boolean; error?: string } {
+    if (!this.canMutateStore("Toplu veri temizliği")) {
+      return { ok: false, error: "Yetkili personel oturumu olmadan değişiklik kaydedilemez." };
+    }
+    if (this.sessionUid !== null && this.assignedBackendRole !== "yonetici") {
+      this.logAuditEvent(
+        "RBAC_DENIED",
+        "PURGE_ALL",
+        "Yönetici yetkisi olmadan toplu veri silme girişimi engellendi."
+      );
+      return {
+        ok: false,
+        error: "Toplu veri sıfırlama yalnızca Yönetici yetkisiyle yapılabilir.",
+      };
+    }
     const existingQuotes = [...this.quotes];
+    const phoneDocIds = new Set<string>();
+    existingQuotes.forEach((q) => {
+      if (q.trackingPin && q.phone) {
+        const pid = getPhoneTrackingDocId(q.phone, q.trackingPin);
+        if (pid) phoneDocIds.add(pid);
+      }
+    });
     const leadIdSet = new Set(this.publicLeadIds);
     const msgIds = this.messages.map((m) => m.id);
     const custIds = this.customers.map((c) => c.id);
@@ -3115,6 +3293,12 @@ class ActiveDataStore {
           }
         }
       });
+      phoneDocIds.forEach((phoneDocId) =>
+        this.persistWrite(
+          `Toplu temizlik telefon takip (${phoneDocId})`,
+          deleteDoc(doc(db, COLLECTIONS.ORDER_TRACKING, phoneDocId))
+        )
+      );
       msgIds.forEach((id) => {
         const colName = leadIdSet.has(id) ? COLLECTIONS.PUBLIC_LEADS : COLLECTIONS.MESSAGES;
         this.persistWrite(`Toplu temizlik mesaj (${id})`, deleteDoc(doc(db, colName, id)));
@@ -3162,6 +3346,7 @@ class ActiveDataStore {
         )
       );
     }
+    return { ok: true };
   }
 }
 
@@ -3400,8 +3585,8 @@ export async function submitPublicLead(
           id: refId,
           tenantId: TENANT_ID,
           kind: input.kind,
-          customerName: (input.customerName || "").trim().slice(0, 120),
-          phone: (input.phone || "").trim().slice(0, 32),
+          customerName: (input.customerName || "").trim().slice(0, 100),
+          phone: (input.phone || "").trim().slice(0, 24),
           email: (input.email || "").trim().slice(0, 120) || undefined,
           city: (input.city || "Adana").trim().slice(0, 80),
           siteName: (input.siteName || "").trim().slice(0, 160) || undefined,

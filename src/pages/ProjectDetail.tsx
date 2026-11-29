@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { SEO } from "@/components/SEO";
+import NotFound from "./NotFound";
 import { Button } from "@/components/ui/button";
 import { projectsData } from "@/components/site/Projects";
 import {
@@ -18,7 +19,11 @@ import { trackConversion } from "@/lib/conversionTracker";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const project = projectsData.find((p) => p.slug === slug) || projectsData[0];
+  const project = projectsData.find((p) => p.slug === slug);
+
+  if (!project) {
+    return <NotFound />;
+  }
 
   const handleDownloadSpec = () => {
     const specContent = `====================================================================
@@ -165,12 +170,15 @@ E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3 pt-2">
-                <Link to="/hesaplama" className="w-full">
-                  <Button className="w-full rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs h-11 shadow-md">
+                <Button
+                  asChild
+                  className="w-full rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs h-11 shadow-md"
+                >
+                  <Link to="/hesaplama">
                     <Calculator className="mr-1.5 h-4 w-4" />
                     Benzer Proje Fiyatla
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
                 <Button
                   type="button"
                   variant="outline"

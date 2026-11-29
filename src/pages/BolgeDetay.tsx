@@ -31,7 +31,7 @@ export default function BolgeDetay() {
   const otherRegions = REGIONS_DATA.filter((r) => r.slug !== region.slug);
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 pt-20 lg:pt-28">
+    <main className="min-h-screen bg-slate-50 text-slate-900 pt-28 lg:pt-32">
       <SEO
         title={region.metaTitle}
         description={region.metaDescription}
@@ -73,27 +73,32 @@ export default function BolgeDetay() {
               </p>
 
               <div className="pt-2 flex flex-wrap gap-3.5">
-                <Link to="/hesaplama">
-                  <Button size="lg" className="rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-glow">
-                    <Calculator className="mr-2 h-4 w-4" /> {region.city} İçin Keşif &amp; Bakım Hesapla
-                  </Button>
-                </Link>
-                <a
-                  href={`https://wa.me/905446751651?text=${encodeURIComponent(
-                    `Merhaba Stil Asansör, ${region.city} bölgesindeki projemiz için asansör kurulumu / bakımı / revizyon teklifi almak istiyorum.`
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => trackConversion("region_cta_click", `Bölge Detay WhatsApp: ${region.city}`)}
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-lg shadow-sky-500/25"
                 >
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="rounded-xl border-white/25 bg-white/10 text-white hover:bg-white/20 font-bold"
+                  <Link to="/hesaplama">
+                    <Calculator className="mr-2 h-4 w-4" /> {region.city} İçin Keşif &amp; Bakım Hesapla
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="rounded-xl border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white font-bold"
+                >
+                  <a
+                    href={`https://wa.me/905446751651?text=${encodeURIComponent(
+                      `Merhaba Stil Asansör, ${region.city} bölgesindeki projemiz için asansör kurulumu / bakımı / revizyon teklifi almak istiyorum.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackConversion("region_cta_click", `Bölge Detay WhatsApp: ${region.city}`)}
                   >
                     WhatsApp {region.city} Destek Hattı
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </div>
             </div>
 
@@ -119,7 +124,7 @@ export default function BolgeDetay() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
                     <span className="text-slate-400 block text-[10px] uppercase font-bold">Yönetmelik Normu</span>
-                    <span className="text-emerald-300 font-mono font-bold mt-0.5 block">{region.recommendedUValue}</span>
+                    <span className="text-emerald-300 font-mono font-bold mt-0.5 block">{region.recommendedStandard}</span>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-950/60 border border-white/10">
                     <span className="text-slate-400 block text-[10px] uppercase font-bold">Merkez Mesafesi</span>

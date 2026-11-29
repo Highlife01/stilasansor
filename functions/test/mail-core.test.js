@@ -111,11 +111,73 @@ test('sendNotification uses SSRF-pinned host resolution and sets valid replyTo w
   assert.equal(calls.appends.length, 0);
 });
 
-test('access.js allows verified stilasansorRole yonetici admins and rejects unverified non-admins', () => {
+test('access.js enforces emailVerified before admin/superadmin checks, blocks unauthorized mailbox creation, and keeps secrets in listAuthorizedWithSecrets', async () => {
   const access = loadWithMocks('../lib/access.js', {
-    './firestore-db': { withDatabase: (a) => a },
+    './firestore-db': {
+      withDatabase: () => ({
+        firestore: () => ({
+          collection(col) {
+            return {
+              doc(id) {
+                return {
+                  collection() {
+                    return {
+                      async get() {
+                        if (col === 'userMailAccess' && id === 'u1') {
+                          return {
+                            docs: [
+                              {
+                                id: 'mail-01',
+                                data: () => ({ permissions: { read: true, send: true, manage: false } }),
+                              },
+                            ],
+                          };
+                        }
+                        return { docs: [] };
+                      },
+                    };
+                  },
+                  async get() {
+                    if (col === 'mailAccounts' && id === 'mail-01') {
+                      return {
+                        exists: true,
+                        get: () => true,
+                        data: () => ({
+                          email: 'info@stilasansor.com.tr',
+                          imapHost: 'mail.kurumsaleposta.com',
+                          smtpHost: 'mail.kurumsaleposta.com',
+                          imapPort: 993,
+                          smtpPort: 465,
+                          displayName: 'Stil',
+                          enabled: true,
+                        }),
+                      };
+                    }
+                    if (col === 'mailSecrets' && id === 'mail-01') {
+                      return { exists: true, get: () => 'top-secret-password' };
+                    }
+                    return { exists: false };
+                  },
+                };
+              },
+            };
+          },
+        }),
+      }),
+    },
     'firebase-admin': {},
   });
   assert.equal(access.isAdmin({ email: 'staff@stilasansor.com.tr', stilasansorRole: 'yonetici', emailVerified: true }), true);
+  assert.equal(access.isAdmin({ email: 'cebrailkara@gmail.com', emailVerified: false }), false);
   assert.equal(access.isAdmin({ email: 'other@example.com', emailVerified: false }), false);
+  assert.equal(access.canCreateMailbox({ uid: 'u9', email: 'stranger@example.com', emailVerified: true }), false);
+  assert.equal(access.canCreateMailbox({ uid: 'u1', email: 'staff@stilasansor.com.tr', stilasansorRole: 'yonetici', emailVerified: true }), true);
+
+  const pubList = await access.listAuthorized('u1');
+  const secList = await access.listAuthorizedWithSecrets('u1');
+  assert.equal(pubList.length, 1);
+  assert.equal('password' in pubList[0], false);
+  assert.equal(secList.length, 1);
+  assert.equal(secList[0].password, 'top-secret-password');
+  assert.equal(secList[0].imapHost, 'mail.kurumsaleposta.com');
 });

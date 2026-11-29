@@ -8,13 +8,19 @@ function db() {
 }
 
 const SUPER_ADMIN_EMAILS = new Set(['cebrailkara@gmail.com']);
+const TENANT_ID = 'stilasansor';
+
+function isVerifiedIdentity(user) {
+  if (!user) return false;
+  if (process.env.FUNCTIONS_EMULATOR === 'true') return true;
+  return user.emailVerified === true;
+}
 
 function isAdmin(user) {
-  if (!user) return false;
+  if (!isVerifiedIdentity(user)) return false;
   const email = String(user.email || '').trim().toLowerCase();
   if (user.mailAdmin === true || user.stilasansorRole === 'yonetici') return true;
   if (email && SUPER_ADMIN_EMAILS.has(email)) return true;
-  if (user.emailVerified !== true && process.env.FUNCTIONS_EMULATOR !== 'true') return false;
   const configured = String(process.env.BOOTSTRAP_ADMIN_EMAIL || '')
     .split(',')
     .map((item) => item.trim().toLowerCase())
@@ -26,22 +32,71 @@ function requireAdmin(user) {
   if (!isAdmin(user)) throw publicError(403, 'Bu işlem için yönetici yetkisi gerekiyor.');
 }
 
-// Adding a mailbox creates an isolated, encrypted account scoped strictly to
-// the caller's ownerUid and userMailAccess. Permitted for administrators,
-// configured creator allow-lists, or any authenticated user when no restrictive
-// allow-list is configured.
+// Adding a mailbox is restricted strictly to verified administrators or
+// explicitly allow-listed creator addresses configured in MAILBOX_CREATOR_EMAILS.
 function canCreateMailbox(user) {
-  if (!user) return false;
+  if (!isVerifiedIdentity(user)) return false;
   if (isAdmin(user)) return true;
   const email = String(user.email || '').trim().toLowerCase();
-  if (email && SUPER_ADMIN_EMAILS.has(email)) return true;
   const allowed = String(process.env.MAILBOX_CREATOR_EMAILS || '')
     .split(',').map((item) => item.trim().toLowerCase()).filter(Boolean);
-  if (allowed.length > 0) {
-    if (user.emailVerified !== true && process.env.FUNCTIONS_EMULATOR !== 'true') return false;
-    return Boolean(email && allowed.includes(email));
+  return Boolean(email && allowed.length > 0 && allowed.includes(email));
+}
+
+const staffAuthCache = new Map();
+const STAFF_AUTH_TTL_MS = 60 * 1000;
+
+function invalidateStaffCache(uid) {
+  if (uid) staffAuthCache.delete(uid);
+  else staffAuthCache.clear();
+}
+
+async function assertActiveStaffUser(user) {
+  if (!user || !user.uid || !isVerifiedIdentity(user)) {
+    throw publicError(403, 'E-posta adresinizi doğrulayın.');
   }
-  return Boolean(user.uid || email);
+  const cacheKey = `${user.uid}:${String(user.email || '').toLowerCase()}:${user.stilasansorRole || ''}:${user.mailAdmin === true}`;
+  const cached = staffAuthCache.get(cacheKey);
+  if (cached && cached.expires > Date.now()) {
+    if (!cached.allowed) throw publicError(403, cached.reason || 'Yetkili personel kaydı bulunamadı.');
+    return cached.staffRole || user.stilasansorRole || '';
+  }
+
+  const [staffSnap, accessSnap] = await Promise.all([
+    db().collection('stilasansor_users').doc(user.uid).get().catch(() => null),
+    db().collection('userMailAccess').doc(user.uid).collection('accounts').limit(1).get().catch(() => null),
+  ]);
+
+  if (staffSnap && staffSnap.exists) {
+    const data = staffSnap.data() || {};
+    const tenantOk = !data.tenantId || data.tenantId === TENANT_ID;
+    const allowed = data.active === true && tenantOk && Boolean(data.role);
+    const reason = data.active !== true
+      ? 'Personel hesabınız pasif durumda.'
+      : !tenantOk
+        ? 'Bu oturum farklı bir kuruma aittir.'
+        : 'Personel rolü tanımlı değil.';
+    staffAuthCache.set(cacheKey, {
+      allowed,
+      reason,
+      staffRole: String(data.role || ''),
+      expires: Date.now() + STAFF_AUTH_TTL_MS,
+    });
+    if (!allowed) throw publicError(403, reason);
+    return String(data.role || '');
+  }
+
+  const hasMailboxAccess = Boolean(accessSnap && !accessSnap.empty);
+  const allowed = Boolean(isAdmin(user) || user.stilasansorRole || hasMailboxAccess);
+  const reason = 'Stil Asansör yetkili personel veya posta erişim kaydınız bulunamadı.';
+  staffAuthCache.set(cacheKey, {
+    allowed,
+    reason,
+    staffRole: user.stilasansorRole || '',
+    expires: Date.now() + STAFF_AUTH_TTL_MS,
+  });
+  if (!allowed) throw publicError(403, reason);
+  return user.stilasansorRole || '';
 }
 
 function grantPermissions(record) {
@@ -185,15 +240,23 @@ async function resolveAccount(accountId, { includeDisabled } = {}) {
   return resolved;
 }
 
-async function listAuthorized(uid) {
+async function listAuthorized(uid, { includeSecrets = false, requireRead = false } = {}) {
   const snap = await db().collection('userMailAccess').doc(uid).collection('accounts').get();
   const rows = await Promise.all(snap.docs.map(async (doc) => {
     const permissions = grantPermissions(doc.data());
+    if (requireRead && !permissions.read) return null;
     if (!permissions.read && !permissions.send && !permissions.manage) return null;
-    const account = await resolveAccount(doc.id, { includeDisabled: true });
-    return account ? { ...publicAccount(account), permissions } : null;
+    const account = await resolveAccount(doc.id, { includeDisabled: !includeSecrets });
+    if (!account) return null;
+    return includeSecrets
+      ? { ...account, permissions }
+      : { ...publicAccount(account), permissions };
   }));
   return rows.filter(Boolean);
+}
+
+async function listAuthorizedWithSecrets(uid) {
+  return listAuthorized(uid, { includeSecrets: true, requireRead: true });
 }
 
 async function requireAccount(uid, accountId, permission = 'read', { allowDisabled } = {}) {
@@ -227,10 +290,13 @@ module.exports = {
   upsertUser,
   maybeBootstrap,
   listAuthorized,
+  listAuthorizedWithSecrets,
   requireAccount,
   resolveAccount,
   invalidateAccount,
   invalidateAccess,
+  invalidateStaffCache,
+  assertActiveStaffUser,
   isAdmin,
   requireAdmin,
   canCreateMailbox,

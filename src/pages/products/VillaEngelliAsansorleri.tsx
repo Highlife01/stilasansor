@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Calculator, MessageCircle, Home, ShieldCheck, Layers } from "lucide-react";
 import { trackConversion } from "@/lib/conversionTracker";
-import heroImg from "@/assets/elev-modernization-cabin.jpg";
+import heroImg from "@/assets/elev-modernization-cabin.webp";
 
 const faqs: FAQItem[] = [
   {

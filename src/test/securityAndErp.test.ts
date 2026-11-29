@@ -498,6 +498,9 @@ describe("Firestore Security Rules & Data Isolation Contract Verification", () =
     expect(rules).toContain("isSameTenant");
     expect(rules).toContain("incomingTenantValid");
     expect(rules).toContain("data.tenantId == 'stilasansor'");
+    expect(rules).toContain("canListSalesScoped");
+    expect(rules).toContain("request.resource.data.get('qualityHold', true) == true");
+    expect(rules).toContain("'admin'");
   });
 
   it("separates PII/financial stilasansor_quotes from sanitized stilasansor_production_orders and locks tracking to two-factor hashes", () => {
@@ -537,7 +540,10 @@ describe("Firestore Security Rules & Data Isolation Contract Verification", () =
     expect(rules).toMatch(/match \/stilasansor_rate_limits\/\{id\}[\s\S]*allow read, write:\s*if\s*false/);
     expect(rules).toMatch(/match \/stilasansor_audit_logs\/\{id\}[\s\S]*allow update, delete:\s*if\s*false/);
     expect(rules).toMatch(/match \/stilasansor_audit_logs\/\{id\}[\s\S]*actorUid/);
-    expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow create, update:\s*if\s*isYonetici\(\)/);
+    expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow get:\s*if\s*signedIn\(\)\s*&&\s*\(request\.auth\.uid == uid \|\| isYonetici\(\)\)/);
+    expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow list:\s*if\s*isYonetici\(\)/);
+    expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow create:\s*if\s*isYonetici\(\)/);
+    expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow update:\s*if\s*isYonetici\(\)/);
     expect(rules).toMatch(/match \/stilasansor_users\/\{uid\}[\s\S]*allow delete:\s*if\s*isYonetici\(\)/);
     expect(rules).toMatch(/match \/stilasansor_prices\/\{id\}[\s\S]*allow create, update:\s*if\s*canEditPrices\(\)/);
     expect(rules).toMatch(/match \/stilasansor_prices\/\{id\}[\s\S]*allow delete:\s*if\s*canEditPrices\(\)/);
@@ -647,6 +653,8 @@ describe("Real-Data Staff Payroll, Promissory Notes, Stock/Orders & Apartment Ma
       minStockLevel: 2,
       unitCost: 48000,
     });
+    expect(item).not.toBeNull();
+    if (!item) throw new Error("Expected inventory item");
     expect(getAdminInventory().some((i) => i.id === item.id)).toBe(true);
 
     const po = addAdminPurchase({
@@ -751,12 +759,33 @@ describe("Real-Data Staff Payroll, Promissory Notes, Stock/Orders & Apartment Ma
       { recordCashCollection: true }
     );
     expect(getAdminCashLedger().some((c) => c.referenceNo === fieldLog.id)).toBe(false);
+    expect(fieldLog.paymentCollected).toBe(false);
+
+    // Operator cannot add inventory cards
+    expect(
+      addAdminInventory({
+        code: "STOK-UNAUTH",
+        name: "Yetkisiz Kart",
+        category: "Güvenlik & Yedek Parça",
+        specification: "-",
+        dimensions: "-",
+        supplier: "-",
+        warehouseLocation: "Merkez Depo",
+        lotNo: "LOT-0",
+        unit: "Adet",
+        availableQty: 1,
+        reservedQty: 0,
+        quarantineQty: 0,
+        damagedQty: 0,
+        minStockLevel: 1,
+        unitCost: 0,
+      })
+    ).toBeNull();
 
     setActiveUserRole("yonetici");
-    deleteAdminMaintenanceLog(fieldLog.id);
-    deleteAdminMaintenanceLog(log.id);
-    deleteAdminApartment(apt.id);
-    expect(getAdminMaintenanceLogs().some((l) => l.id === log.id)).toBe(false);
+    // deleteAdminApartment cascades and removes all child maintenance logs
+    expect(deleteAdminApartment(apt.id).ok).toBe(true);
+    expect(getAdminMaintenanceLogs().some((l) => l.apartmentId === apt.id)).toBe(false);
     expect(getAdminApartments().some((a) => a.id === apt.id)).toBe(false);
 
     setLiveSession(null);

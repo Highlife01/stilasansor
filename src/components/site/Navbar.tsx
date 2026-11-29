@@ -46,6 +46,17 @@ export const Navbar = () => {
     setMobileProductsOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setDropdownOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
@@ -116,9 +127,17 @@ export const Navbar = () => {
             className="relative"
             onMouseEnter={() => setDropdownOpen(true)}
             onMouseLeave={() => setDropdownOpen(false)}
+            onFocus={() => setDropdownOpen(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setDropdownOpen(false);
+              }
+            }}
           >
             <Link
               to="/hizmetler"
+              aria-expanded={dropdownOpen}
+              aria-haspopup="menu"
               className={`flex items-center gap-1 text-sm font-semibold transition-colors py-2 whitespace-nowrap ${
                 location.pathname.startsWith("/urunler") || location.pathname === "/hizmetler"
                   ? "text-sky-600"
@@ -134,7 +153,7 @@ export const Navbar = () => {
             </Link>
 
             {dropdownOpen && (
-              <div className="absolute top-full left-0 w-[340px] pt-2 z-50">
+              <div role="menu" className="absolute top-full start-0 w-[340px] pt-2 z-50">
                 <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-2xl space-y-1">
                   {productLinks.map((item) => (
                     <Link
@@ -199,30 +218,35 @@ export const Navbar = () => {
         <div className="hidden lg:flex items-center gap-2 shrink-0">
           <LanguageSelector />
 
-          <Link to="/hesaplama" className="shrink-0">
-            <Button
-              variant="outline"
-              className="rounded-full border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-3.5 text-xs h-9 whitespace-nowrap"
-            >
+          <Button
+            asChild
+            variant="outline"
+            className="rounded-full border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold px-3.5 text-xs h-9 whitespace-nowrap shrink-0"
+          >
+            <Link to="/hesaplama">
               <Calculator className="h-3.5 w-3.5 mr-1.5 text-sky-600" />
-              Hesapla
-            </Button>
-          </Link>
+              {t("navCalculator", "Hesapla")}
+            </Link>
+          </Button>
 
-          <Link to="/iletisim" className="shrink-0">
-            <Button className="rounded-full bg-sky-600 hover:bg-sky-700 text-white font-semibold px-4 text-xs h-9 shadow-sm whitespace-nowrap">
-              {t("navQuoteBtn", "Teklif Al")}
-            </Button>
-          </Link>
+          <Button
+            asChild
+            className="rounded-full bg-sky-600 hover:bg-sky-700 text-white font-semibold px-4 text-xs h-9 shadow-sm whitespace-nowrap shrink-0"
+          >
+            <Link to="/iletisim">{t("navQuoteBtn", "Teklif Al")}</Link>
+          </Button>
         </div>
 
         {/* Mobile Actions & Hamburger */}
         <div className="flex lg:hidden items-center gap-2">
           <LanguageSelector />
           <button
+            type="button"
             className="text-slate-800 p-2 rounded-lg hover:bg-slate-100"
             onClick={() => setOpen((v) => !v)}
             aria-label="Menü"
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -231,7 +255,10 @@ export const Navbar = () => {
 
       {/* Streamlined Mobile Drawer */}
       {open && (
-        <div className="lg:hidden bg-white border-t border-slate-200 px-6 py-5 space-y-3.5 max-h-[85vh] overflow-y-auto shadow-xl">
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden bg-white border-t border-slate-200 px-6 py-5 space-y-3.5 max-h-[85vh] overflow-y-auto shadow-xl"
+        >
           <Link to="/" className="block text-base font-bold text-slate-900 hover:text-sky-600 py-1">
             {t("navHome", "Ana Sayfa")}
           </Link>
@@ -296,20 +323,19 @@ export const Navbar = () => {
           </Link>
 
           <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <Link to="/hesaplama" className="w-full">
-              <Button
-                variant="outline"
-                className="w-full rounded-full border-sky-300 bg-sky-50 text-sky-700 font-bold"
-              >
+            <Button
+              asChild
+              variant="outline"
+              className="w-full rounded-full border-sky-300 bg-sky-50 text-sky-700 font-bold"
+            >
+              <Link to="/hesaplama">
                 <Calculator className="h-4 w-4 mr-2" />
-                Keşif &amp; Bakım Robotu
-              </Button>
-            </Link>
-            <Link to="/iletisim" className="w-full">
-              <Button className="w-full rounded-full bg-sky-600 text-white font-bold">
-                {t("navQuoteBtn", "Hemen Teklif Al")}
-              </Button>
-            </Link>
+                {t("navCalculator", "Keşif & Bakım Robotu")}
+              </Link>
+            </Button>
+            <Button asChild className="w-full rounded-full bg-sky-600 text-white font-bold">
+              <Link to="/iletisim">{t("navQuoteBtn", "Hemen Teklif Al")}</Link>
+            </Button>
           </div>
         </div>
       )}

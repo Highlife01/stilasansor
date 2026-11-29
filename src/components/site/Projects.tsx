@@ -1,10 +1,10 @@
 import { MapPin, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import projectResidential from "@/assets/elev-passenger-luxury.jpg";
-import projectHospital from "@/assets/elev-hospital-stretcher.jpg";
-import projectHotel from "@/assets/elev-panoramic-glass.jpg";
-import projectSchool from "@/assets/elev-modernization-cabin.jpg";
-import projectConstruction from "@/assets/elev-freight-industrial.jpg";
+import projectResidential from "@/assets/elev-passenger-luxury.webp";
+import projectHospital from "@/assets/elev-hospital-stretcher.webp";
+import projectHotel from "@/assets/elev-panoramic-glass.webp";
+import projectSchool from "@/assets/elev-modernization-cabin.webp";
+import projectConstruction from "@/assets/elev-freight-industrial.webp";
 
 export const projectsData = [
   {

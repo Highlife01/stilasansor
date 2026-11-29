@@ -853,6 +853,37 @@ export default function Mailbox(props: Props) {
     if (!senderDomain || !recipientDomain) return false;
     return senderDomain !== recipientDomain;
   };
+
+  async function applyIncomingFilterRules() {
+    if (!accountId || folder !== 'inbox' || isGlobalSearchActive) return;
+    const activeRules = (settings.rules || []).filter((r) => r.enabled !== false && r.action !== 'label');
+    if (!activeRules.length || !items.length) return;
+    setBusy(true);
+    let affected = 0;
+    try {
+      for (const it of items) {
+        const res = evaluateRules(it, activeRules);
+        if (res.shouldStar && !it.flagged) {
+          await props.setFlagged(accountId, folder, it.uid, true);
+          affected++;
+        }
+        if (res.shouldRead && !it.seen) {
+          await props.setSeen(accountId, folder, it.uid, true);
+          affected++;
+        }
+        if (res.moveTo && res.moveTo !== folder) {
+          await props.moveMessage(accountId, folder, it.uid, res.moveTo as FolderRole);
+          affected++;
+        }
+      }
+      showToast(affected > 0 ? `Filtre kuralları ${affected} işlemde uygulandı.` : 'Kurallara uyan yeni işlem bulunamadı.');
+      if (affected > 0) void refreshList(true);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Kural uygulanırken hata oluştu.');
+    } finally {
+      setBusy(false);
+    }
+  }
   const touchRowRef = useRef<{ uid: number; startX: number; startY: number } | null>(null);
 
   function toggleMessageLabel(uid: number, labelId: string) {
@@ -4191,6 +4222,17 @@ export default function Mailbox(props: Props) {
                     ⚠️ DMARC/SPF Yok{unauthCount > 0 ? ` (${unauthCount})` : ''}
                   </button>
                 ) : null}
+                {(folder === 'inbox' && !isGlobalSearchActive && (settings.rules || []).some((r) => r.enabled !== false && r.action !== 'label') && items.length > 0) ? (
+                  <button
+                    type="button"
+                    className="text-btn"
+                    onClick={() => { void applyIncomingFilterRules(); }}
+                    disabled={busy}
+                    title="Yıldızla, okundu işaretle ve klasöre taşıma kurallarını bu listeye uygula"
+                  >
+                    ⚡ Kuralları Uygula
+                  </button>
+                ) : null}
                 {(settings.labels || []).length > 0 && ((settings.rules || []).length > 0 || Object.keys(customLabels).length > 0) ? (
                   <select
                     aria-label="Etiket filtresi"
@@ -4448,6 +4490,7 @@ export default function Mailbox(props: Props) {
             <SettingsPanel
               accounts={accounts}
               accountId={accountId}
+              customFolders={customFolders}
               settings={settings}
               busy={busy}
               onClose={() => setShowSettings(false)}

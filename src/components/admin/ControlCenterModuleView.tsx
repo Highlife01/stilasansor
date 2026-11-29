@@ -32,6 +32,7 @@ import {
   deleteAdminMessage,
   markMessageAsRead,
 } from "@/lib/adminStorage";
+import { toast } from "sonner";
 import { maskPiiText, printProposalDocument } from "./PrintHelpers";
 import type { PrefillCustomerInfo } from "./QuoteConfiguratorModal";
 import { STATUS_LABELS, formatWhatsAppUrl } from "./adminUiHelpers";
@@ -432,7 +433,11 @@ export function ControlCenterModuleView({
                     </div>
                     <button
                       type="button"
-                      onClick={() => deleteAdminMessage(m.id)}
+                      onClick={() => {
+                        const res = deleteAdminMessage(m.id);
+                        if (!res.ok) toast.error(res.error || "Mesaj silinemedi.");
+                        else toast.info("Mesaj silindi.");
+                      }}
                       className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500"
                       title="Mesajı Sil"
                     >

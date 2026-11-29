@@ -149,7 +149,9 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
         },
       ]);
     }
-  }, [isOpen, editingQuote, prefillCustomer, prices]);
+    // Exclude `prices` so Firestore catalog snapshot refreshes while modal is open never wipe typed inputs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, editingQuote, prefillCustomer]);
 
   if (!isOpen) return null;
 
@@ -260,7 +262,12 @@ export const QuoteConfiguratorModal: React.FC<QuoteConfiguratorModalProps> = ({
           vehiclePlate,
           lines,
           priceListVersion: prices[0]?.version || "2026-Liste-v1",
-          approvalStatus: requiresManagerApproval ? "pending_approval" : "approved",
+          approvalStatus:
+            discPct === (editingQuote.discountRate || 0) && editingQuote.approvalStatus
+              ? editingQuote.approvalStatus
+              : requiresManagerApproval
+                ? "pending_approval"
+                : "approved",
         },
         revisionReason
       );

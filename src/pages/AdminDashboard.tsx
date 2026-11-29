@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -103,19 +103,64 @@ import { signOut } from "firebase/auth";
 import { toast } from "sonner";
 import { buildQuotesCsv } from "@/lib/csvExport";
 import { AdminLoginGate } from "@/components/admin/AdminLoginGate";
-import { ControlCenterModuleView } from "@/components/admin/ControlCenterModuleView";
-import { QuotesPricingModuleView } from "@/components/admin/QuotesPricingModuleView";
-import { ApartmentMaintenanceModuleView } from "@/components/admin/ApartmentMaintenanceModuleView";
-import { InventoryPurchasingModuleView } from "@/components/admin/ErpModulesPart2";
-import { FinanceModuleView, GovernanceModuleView } from "@/components/admin/ErpModulesPart4";
-import { SafirMailModuleView } from "@/components/admin/SafirMailModuleView";
 import {
   QuoteConfiguratorModal,
-  PrefillCustomerInfo,
+  type PrefillCustomerInfo,
 } from "@/components/admin/QuoteConfiguratorModal";
 import { QrOrderLabelModal } from "@/components/admin/QrOrderLabelModal";
+import { maskPiiText } from "@/components/admin/PrintHelpers";
+import { idbClearAll } from "@/components/admin/mail/offlineStore";
 import { SEO } from "@/components/SEO";
-import { SeoGeoModuleView } from "@/components/admin/SeoGeoModuleView";
+
+const ControlCenterModuleView = lazy(() =>
+  import("@/components/admin/ControlCenterModuleView").then((m) => ({
+    default: m.ControlCenterModuleView,
+  }))
+);
+const QuotesPricingModuleView = lazy(() =>
+  import("@/components/admin/QuotesPricingModuleView").then((m) => ({
+    default: m.QuotesPricingModuleView,
+  }))
+);
+const ApartmentMaintenanceModuleView = lazy(() =>
+  import("@/components/admin/ApartmentMaintenanceModuleView").then((m) => ({
+    default: m.ApartmentMaintenanceModuleView,
+  }))
+);
+const InventoryPurchasingModuleView = lazy(() =>
+  import("@/components/admin/ErpModulesPart2").then((m) => ({
+    default: m.InventoryPurchasingModuleView,
+  }))
+);
+const FinanceModuleView = lazy(() =>
+  import("@/components/admin/ErpModulesPart4").then((m) => ({
+    default: m.FinanceModuleView,
+  }))
+);
+const GovernanceModuleView = lazy(() =>
+  import("@/components/admin/ErpModulesPart4").then((m) => ({
+    default: m.GovernanceModuleView,
+  }))
+);
+const SafirMailModuleView = lazy(() =>
+  import("@/components/admin/SafirMailModuleView").then((m) => ({
+    default: m.SafirMailModuleView,
+  }))
+);
+const SeoGeoModuleView = lazy(() =>
+  import("@/components/admin/SeoGeoModuleView").then((m) => ({
+    default: m.SeoGeoModuleView,
+  }))
+);
+
+function escapeHtml(raw: string): string {
+  return String(raw || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function playNotificationChime(muted: boolean) {
   if (muted || typeof window === "undefined") return;
@@ -215,28 +260,56 @@ export default function AdminDashboard() {
   const [prefillCustomer, setPrefillCustomer] = useState<PrefillCustomerInfo | null>(null);
   const [qrModalOrder, setQrModalOrder] = useState<QuoteItem | null>(null);
 
-  const prevQuoteCountRef = useRef<number | null>(null);
-  const prevMsgCountRef = useRef<number | null>(null);
+  const soundMutedRef = useRef(soundMuted);
+  useEffect(() => {
+    soundMutedRef.current = soundMuted;
+  }, [soundMuted]);
+
+  const seenQuoteIdsRef = useRef<Set<string> | null>(null);
+  const seenMsgIdsRef = useRef<Set<string> | null>(null);
+  const authAuthorizedRef = useRef(false);
 
   useEffect(() => {
-    const unsubAuthState = subscribeAdminAuthState(setAuthState);
+    const unsubAuthState = subscribeAdminAuthState((nextAuth) => {
+      const authorized = Boolean(nextAuth.authResolved && nextAuth.isAuthorizedStaff);
+      if (!authorized) {
+        seenQuoteIdsRef.current = null;
+        seenMsgIdsRef.current = null;
+      }
+      authAuthorizedRef.current = authorized;
+      setAuthState(nextAuth);
+    });
     const unsubSync = subscribeAdminSyncState(setSyncState);
     const unsubStaff = subscribeStaffUsers(setStaffUsers);
     const unsubRole = subscribeActiveUserRole((r) => setActiveRole(r));
     const unsubQuotes = subscribeAdminQuotes((items) => {
-      if (prevQuoteCountRef.current !== null && items.length > prevQuoteCountRef.current) {
-        playNotificationChime(soundMuted);
-        toast.success("Yeni sipariş / teklif kaydı sisteme düştü!");
+      if (authAuthorizedRef.current && items.length > 0) {
+        if (seenQuoteIdsRef.current === null) {
+          seenQuoteIdsRef.current = new Set(items.map((q) => q.id));
+        } else {
+          const hasNew = items.some((q) => !seenQuoteIdsRef.current!.has(q.id));
+          items.forEach((q) => seenQuoteIdsRef.current!.add(q.id));
+          if (hasNew) {
+            playNotificationChime(soundMutedRef.current);
+            toast.success("Yeni sipariş / teklif kaydı sisteme düştü!");
+          }
+        }
       }
-      prevQuoteCountRef.current = items.length;
       setQuotes(items);
     });
     const unsubMsgs = subscribeAdminMessages((items) => {
-      if (prevMsgCountRef.current !== null && items.length > prevMsgCountRef.current) {
-        playNotificationChime(soundMuted);
-        toast.success("Siteden yeni müşteri mesajı geldi!");
+      if (authAuthorizedRef.current && items.length > 0) {
+        if (seenMsgIdsRef.current === null) {
+          seenMsgIdsRef.current = new Set(items.map((m) => m.id));
+        } else {
+          const hasNew = items.some((m) => !seenMsgIdsRef.current!.has(m.id));
+          items.forEach((m) => seenMsgIdsRef.current!.add(m.id));
+          if (hasNew) {
+            playNotificationChime(soundMutedRef.current);
+            toast.success("Siteden yeni müşteri mesajı geldi!");
+          }
+        }
       }
-      prevMsgCountRef.current = items.length;
       setMessages(items);
     });
     const unsubPrices = subscribeAdminPrices(setPrices);
@@ -275,13 +348,15 @@ export default function AdminDashboard() {
       unsubApts();
       unsubMaintLogs();
     };
-  }, [soundMuted]);
+  }, []);
 
   const handleLogout = async () => {
+    await idbClearAll().catch(() => undefined);
     try {
       if (isFirebaseConfigured) await signOut(auth);
+      toast.info("Oturum güvenle kapatıldı.");
     } catch {
-      // Ignore signout error
+      toast.error("Çıkış işlemi sırasında sunucu hatası oluştu.");
     }
     setLiveSession(null);
   };
@@ -671,7 +746,7 @@ export default function AdminDashboard() {
                               <span className="font-mono font-bold text-sky-400 mr-2">{q.id}</span>
                               <span className="font-bold text-white">{q.customerName}</span>
                               <span className="block text-[11px] text-slate-400">
-                                {q.productType} • {q.phone}
+                                {q.productType} • {maskPiiText(q.phone, maskPii)}
                               </span>
                             </div>
                             <span className="font-mono font-extrabold text-emerald-400">
@@ -700,7 +775,7 @@ export default function AdminDashboard() {
                             <div className="min-w-0">
                               <span className="font-bold text-white">{m.name}</span>
                               <span className="block text-[11px] text-slate-400 truncate">
-                                {m.subject} • {m.phone}
+                                {m.subject} • {maskPiiText(m.phone, maskPii)}
                               </span>
                             </div>
                             <ArrowRight className="h-3.5 w-3.5 text-sky-400 shrink-0" />
@@ -864,46 +939,52 @@ export default function AdminDashboard() {
                     <span>Tüm Verileri Excel / CSV İndir</span>
                   </button>
 
-                  {/* Safe 2-Step Confirmation Reset */}
-                  <div className="pt-2 border-t border-slate-800">
-                    {!confirmPurge ? (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmPurge(true)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/50 text-rose-400 font-bold flex items-center justify-center gap-1.5 hover:bg-rose-500/10"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        <span>Test / Önbellek Verilerini Sıfırla</span>
-                      </button>
-                    ) : (
-                      <div className="p-2.5 rounded-xl bg-rose-950 border border-rose-500 space-y-2">
-                        <p className="text-[11px] font-bold text-rose-200">
-                          Tüm yerel test kayıtları sıfırlanacak. Emin misiniz?
-                        </p>
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setConfirmPurge(false)}
-                            className="flex-1 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold"
-                          >
-                            Vazgeç
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              purgeAllAdminTransactionalData();
-                              setConfirmPurge(false);
-                              setToolsMenuOpen(false);
-                              toast.success("Tüm test ve önbellek verileri temizlendi.");
-                            }}
-                            className="flex-1 py-1.5 rounded-lg bg-rose-600 text-white font-extrabold"
-                          >
-                            Evet, Sıfırla
-                          </button>
+                  {/* Safe 2-Step Confirmation Reset (Yönetici Only) */}
+                  {authState.assignedBackendRole === "yonetici" && (
+                    <div className="pt-2 border-t border-slate-800">
+                      {!confirmPurge ? (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmPurge(true)}
+                          className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/50 text-rose-400 font-bold flex items-center justify-center gap-1.5 hover:bg-rose-500/10"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Veritabanı İşlem Kayıtlarını Sıfırla</span>
+                        </button>
+                      ) : (
+                        <div className="p-2.5 rounded-xl bg-rose-950 border border-rose-500 space-y-2">
+                          <p className="text-[11px] font-bold text-rose-200">
+                            Dikkat: Firestore üzerindeki teklif, mesaj, bakım, stok, finans ve sipariş takip kayıtları kalıcı olarak silinecektir. Emin misiniz?
+                          </p>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setConfirmPurge(false)}
+                              className="flex-1 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-bold"
+                            >
+                              Vazgeç
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const res = purgeAllAdminTransactionalData();
+                                setConfirmPurge(false);
+                                setToolsMenuOpen(false);
+                                if (!res.ok) {
+                                  toast.error(res.error || "Sıfırlama işlemi engellendi.");
+                                  return;
+                                }
+                                toast.success("Firestore işlem kayıtları ve önbellek temizlendi.");
+                              }}
+                              className="flex-1 py-1.5 rounded-lg bg-rose-600 text-white font-extrabold"
+                            >
+                              Evet, Kalıcı Sil
+                            </button>
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -979,6 +1060,13 @@ export default function AdminDashboard() {
               </Button>
             </div>
           )}
+          <Suspense
+            fallback={
+              <div className="p-10 rounded-3xl bg-slate-900 border-2 border-slate-800 text-center text-xs text-slate-300 font-bold">
+                Modül yükleniyor...
+              </div>
+            }
+          >
           {/* ================================================================ */}
           {/* MODÜL 1: GENEL ÖZET & İLETİŞİM MESAJLARI                         */}
           {/* ================================================================ */}
@@ -1004,7 +1092,7 @@ export default function AdminDashboard() {
                 setMailReplyPrefill({
                   to: m.email || "",
                   subject: `Re: ${m.subject}`,
-                  body: `<p>Sayın ${m.name},</p><p>Web sitemiz üzerinden ilettiğiniz talebiniz için size dönüş yapıyoruz.</p><blockquote style="border-left:3px solid #cbd5e1;padding-left:10px;color:#475569">${m.message}</blockquote><p><br/>Saygılarımızla,<br/>Stil Asansör Mühendislik Ekibi<br/>Tel: +90 (322) 224 16 16</p>`,
+                  body: `<p>Sayın ${escapeHtml(m.name)},</p><p>Web sitemiz üzerinden ilettiğiniz talebiniz için size dönüş yapıyoruz.</p><blockquote style="border-left:3px solid #cbd5e1;padding-left:10px;color:#475569">${escapeHtml(m.message).replace(/\r?\n/g, "<br/>")}</blockquote><p><br/>Saygılarımızla,<br/>Stil Asansör Mühendislik Ekibi<br/>Tel: +90 (322) 224 16 16</p>`,
                   key: Date.now(),
                 });
                 setActiveModule("mail");
@@ -1034,7 +1122,12 @@ export default function AdminDashboard() {
           {/* MODÜL 2: E-POSTA (SAFİRMAİL — info@stilasansor.com.tr)          */}
           {/* ================================================================ */}
           {activeModule === "mail" && (
-            <SafirMailModuleView initialComposePrefill={mailReplyPrefill} />
+            <SafirMailModuleView
+              initialComposePrefill={mailReplyPrefill}
+              onLogout={() => {
+                void handleLogout();
+              }}
+            />
           )}
 
           {/* ================================================================ */}
@@ -1102,6 +1195,7 @@ export default function AdminDashboard() {
               onNavigateModule={(modId) => setActiveModule(modId)}
             />
           )}
+          </Suspense>
         </main>
       </div>
 

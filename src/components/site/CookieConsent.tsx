@@ -102,7 +102,7 @@ export const CookieConsent: React.FC = () => {
     <aside
       aria-label="Cookie Consent Banner"
       dir={isRTL ? "rtl" : "ltr"}
-      className="fixed bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-md z-50 animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto"
+      className="fixed bottom-16 sm:bottom-4 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-md z-50 animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto"
     >
       <div className="bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl p-4 shadow-2xl border border-slate-700/70 flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">

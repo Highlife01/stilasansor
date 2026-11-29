@@ -126,7 +126,7 @@ export const ElevatorConfiguratorSection = () => {
         `• Hız & Kapı Tipi: ${speedSpec} / ${doorType}\n\n` +
         `Ücretsiz kuyu keşfi ve detaylı fiyat teklifi için dönüşünüzü rica ederim.`
     );
-    window.open(`https://wa.me/905446751651?text=${wpText}`, "_blank");
+    window.open(`https://wa.me/905446751651?text=${wpText}`, "_blank", "noopener,noreferrer");
     setShowOrderInput(false);
     setCustomerName("");
     setCustomerPhone("");
@@ -249,10 +249,11 @@ export const ElevatorConfiguratorSection = () => {
                 </div>
 
                 <div>
-                  <label className="text-xs font-extrabold text-slate-800 block mb-1">
+                  <label htmlFor="cfg-model" className="text-xs font-extrabold text-slate-800 block mb-1">
                     2. Asansör Tipi / Paket
                   </label>
                   <select
+                    id="cfg-model"
                     value={selectedModelId}
                     onChange={(e) => handleModelChange(e.target.value)}
                     className="w-full max-w-full min-w-0 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold focus:outline-none focus:border-sky-700 focus:bg-white transition-colors truncate"
@@ -297,12 +298,13 @@ export const ElevatorConfiguratorSection = () => {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2">
                   <div className="min-w-0">
-                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
+                    <label htmlFor="cfg-stops" className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
                       Durak
                     </label>
                     <input
+                      id="cfg-stops"
                       type="number"
                       min={2}
                       max={45}
@@ -312,10 +314,11 @@ export const ElevatorConfiguratorSection = () => {
                     />
                   </div>
                   <div className="min-w-0">
-                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
+                    <label htmlFor="cfg-capacity" className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
                       Kapasite (kg)
                     </label>
                     <input
+                      id="cfg-capacity"
                       type="number"
                       min={250}
                       max={10000}
@@ -326,10 +329,11 @@ export const ElevatorConfiguratorSection = () => {
                     />
                   </div>
                   <div className="min-w-0">
-                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
+                    <label htmlFor="cfg-units" className="text-[11px] font-extrabold text-slate-800 block mb-1 truncate">
                       Ünite
                     </label>
                     <input
+                      id="cfg-units"
                       type="number"
                       min={1}
                       max={20}
@@ -342,8 +346,9 @@ export const ElevatorConfiguratorSection = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div className="min-w-0">
-                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1">Kabin Kaplama</label>
+                    <label htmlFor="cfg-cabin" className="text-[11px] font-extrabold text-slate-800 block mb-1">Kabin Kaplama</label>
                     <select
+                      id="cfg-cabin"
                       value={cabinFinish}
                       onChange={(e) => setCabinFinish(e.target.value)}
                       className="w-full max-w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold truncate"
@@ -356,8 +361,9 @@ export const ElevatorConfiguratorSection = () => {
                     </select>
                   </div>
                   <div className="min-w-0">
-                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1">Nominal Hız</label>
+                    <label htmlFor="cfg-speed" className="text-[11px] font-extrabold text-slate-800 block mb-1">Nominal Hız</label>
                     <select
+                      id="cfg-speed"
                       value={speedSpec}
                       onChange={(e) => setSpeedSpec(e.target.value)}
                       className="w-full max-w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold truncate"
@@ -369,8 +375,9 @@ export const ElevatorConfiguratorSection = () => {
                     </select>
                   </div>
                   <div className="min-w-0">
-                    <label className="text-[11px] font-extrabold text-slate-800 block mb-1">Kat Kapısı</label>
+                    <label htmlFor="cfg-door" className="text-[11px] font-extrabold text-slate-800 block mb-1">Kat Kapısı</label>
                     <select
+                      id="cfg-door"
                       value={doorType}
                       onChange={(e) => setDoorType(e.target.value)}
                       className="w-full max-w-full min-w-0 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-bold truncate"
@@ -440,20 +447,19 @@ export const ElevatorConfiguratorSection = () => {
                       <MessageCircle className="mr-1.5 h-4 w-4 shrink-0" />
                       WhatsApp&apos;tan Keşif / Teklif Al
                     </Button>
-                    <Link to="/hesaplama" className="w-full">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className="w-full rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-100 text-slate-900 font-bold h-11 text-xs"
-                      >
-                        Çoklu Kuyu Hesapla →
-                      </Button>
-                    </Link>
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="w-full rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-100 text-slate-900 font-bold h-11 text-xs"
+                    >
+                      <Link to="/hesaplama">Çoklu Kuyu Hesapla →</Link>
+                    </Button>
                   </div>
                 ) : (
                   <div className="space-y-2.5 pt-2 border-t border-slate-200 animate-fade-up">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <input
+                        aria-label="Adınız, Site veya Firma"
                         type="text"
                         required
                         placeholder="Adınız / Site / Firma *"
@@ -462,6 +468,7 @@ export const ElevatorConfiguratorSection = () => {
                         className="w-full min-w-0 px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-950 text-xs font-semibold focus:outline-none focus:border-sky-700"
                       />
                       <input
+                        aria-label="Telefon Numaranız"
                         type="tel"
                         required
                         placeholder="Telefon Numaranız *"

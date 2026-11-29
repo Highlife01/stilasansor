@@ -40,12 +40,21 @@ function isPrivateIp(ip) {
     const dotted = value.match(/^(?:0{0,4}:){0,5}(?::|0{0,4}:)?ffff:(\d+\.\d+\.\d+\.\d+)$/);
     const v4 = dotted ? dotted[1] : mappedIpv4(value);
     if (v4) return isPrivateIp(v4);
+    // Reject deprecated IPv4-compatible IPv6 addresses (::/96 such as ::127.0.0.1)
+    if (value.startsWith('::') && value.includes('.')) return true;
+    try {
+      const hex = new URL(`http://[${value}]/`).hostname.slice(1, -1);
+      if (/^::(?:\d+\.\d+\.\d+\.\d+|[0-9a-f]{1,4}:[0-9a-f]{1,4})$/.test(hex)) return true;
+    } catch {
+      return true;
+    }
     return blocked.check(value, 'ipv6');
   }
   return true;
 }
 
 const DNS_CACHE_TTL_MS = 5 * 60 * 1000;
+const MAX_DNS_CACHE_ENTRIES = 500;
 const dnsCache = new Map();
 
 async function resolvePublicHost(host) {
@@ -66,6 +75,10 @@ async function resolvePublicHost(host) {
   // Callers connect to this exact address so a second DNS answer (rebinding)
   // cannot redirect the socket to an internal service.
   const address = records[0].address;
+  if (dnsCache.size >= MAX_DNS_CACHE_ENTRIES) {
+    const oldestKey = dnsCache.keys().next().value;
+    if (oldestKey) dnsCache.delete(oldestKey);
+  }
   dnsCache.set(host, { address, expires: Date.now() + DNS_CACHE_TTL_MS });
   return address;
 }

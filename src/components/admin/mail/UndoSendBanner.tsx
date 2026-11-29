@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export type UndoSendItem = {
   id: string;
@@ -12,22 +12,27 @@ export type UndoSendItem = {
 export default function UndoSendBanner(props: { item: UndoSendItem | null }) {
   const { item } = props;
   const [secondsLeft, setSecondsLeft] = useState(item ? item.totalSeconds : 0);
+  const firedIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!item) return;
-    setSecondsLeft(item.totalSeconds);
+    if (!item) {
+      firedIdRef.current = null;
+      return;
+    }
+    firedIdRef.current = null;
+    setSecondsLeft(Math.max(1, item.totalSeconds));
     const interval = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          item.onSendNow();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setSecondsLeft((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(interval);
   }, [item]);
+
+  useEffect(() => {
+    if (item && secondsLeft <= 0 && firedIdRef.current !== item.id) {
+      firedIdRef.current = item.id;
+      item.onSendNow();
+    }
+  }, [item, secondsLeft]);
 
   if (!item) return null;
 

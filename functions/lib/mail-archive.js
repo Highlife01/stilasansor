@@ -374,7 +374,7 @@ async function findArchivedDoc(accountId, idOrUid) {
   if (!idOrUid) return null;
   const col = archiveCollectionRef(accountId);
   const str = String(idOrUid).trim();
-  if (str.startsWith('arc_')) {
+  if (/^arc_[A-Za-z0-9_-]{4,80}$/.test(str)) {
     const snap = await col.doc(str).get();
     if (snap.exists) return snap;
   }
@@ -594,6 +594,26 @@ async function readArchivedThread(accountId, idOrUid) {
   return { messageId: String(data.messageId || ''), references: '' };
 }
 
+async function deletePayload(location, storagePath) {
+  if (!location && !storagePath) return;
+  try {
+    if (location === 'storage' && storagePath) {
+      await storageBucket().file(storagePath).delete({ ignoreNotFound: true });
+      return;
+    }
+    if (location === 'firestore' && storagePath) {
+      const ref = archiveBlobRef(storagePath);
+      const parts = await ref.collection('parts').get().catch(() => null);
+      if (parts && !parts.empty) {
+        const batch = admin.firestore().batch();
+        parts.docs.forEach((docSnap) => batch.delete(docSnap.ref));
+        await batch.commit().catch(() => undefined);
+      }
+      await ref.delete().catch(() => undefined);
+    }
+  } catch { /* ignore cleanup failure */ }
+}
+
 async function restoreArchivedToInbox(account, idOrUid, destination = 'inbox') {
   const snap = await findArchivedDoc(account.id, idOrUid);
   if (!snap || !snap.exists) throw publicError(404, 'Arşivlenmiş ileti bulunamadı.');
@@ -610,6 +630,12 @@ async function restoreArchivedToInbox(account, idOrUid, destination = 'inbox') {
     await client.append(path, emlBuffer, flags, new Date(data.date || Date.now()));
   });
   await snap.ref.delete().catch(() => undefined);
+  await deletePayload(data.emlLocation, data.emlPath);
+  if (Array.isArray(data.attachments)) {
+    await Promise.all(
+      data.attachments.map((att) => deletePayload(att && att.location, att && att.path)),
+    );
+  }
   invalidateMail(account);
 }
 

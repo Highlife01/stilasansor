@@ -51,6 +51,7 @@ interface SafirMailModuleViewProps {
     body: string;
     key: number;
   } | null;
+  onLogout?: () => void;
 }
 
 const PREVIEW_ACCOUNTS: MailAccount[] = [
@@ -94,7 +95,10 @@ const PREVIEW_DETAIL: MailMessage = {
   html: "<p>Merhaba Stil Asansör Mühendislik Ekibi,</p><p>Binamızdaki iki adet asansör için yıllık TSE HYB periyodik bakım ve yeşil etiket uyumluluk keşfi talep ediyoruz.</p><p>İyi çalışmalar dileriz.</p>",
 };
 
-export function SafirMailModuleView({ initialComposePrefill }: SafirMailModuleViewProps) {
+export function SafirMailModuleView({
+  initialComposePrefill,
+  onLogout,
+}: SafirMailModuleViewProps) {
   const [loading, setLoading] = useState(true);
   const [session, setSession] = useState<Session | null>(null);
   const [backendError, setBackendError] = useState<string>("");
@@ -321,7 +325,13 @@ export function SafirMailModuleView({ initialComposePrefill }: SafirMailModuleVi
       settings={session.settings}
       telegram={session.telegram}
       initialComposePrefill={initialComposePrefill}
-      onLogout={() => void loadMailSession()}
+      onLogout={() => {
+        if (onLogout) {
+          onLogout();
+          return;
+        }
+        void loadMailSession();
+      }}
       loadList={(accountId, folder, cursor, q, unseen, fresh) => {
         const params = new URLSearchParams({ folder });
         if (cursor) params.set("cursor", String(cursor));

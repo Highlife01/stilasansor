@@ -1,3 +1,4 @@
+const { createHash, randomBytes } = require('node:crypto');
 const express = require('express');
 const multer = require('multer');
 const admin = require('./firestore-db').withDatabase(require('firebase-admin'));
@@ -6,7 +7,7 @@ const { allow, clientIp } = require('./rate');
 const { listMessages, inboxPreview, readMessage, readAttachment, setSeen, setFlagged, deleteMessage, moveMessage, applyBulk, readRawMessage, listAllFolders, createCustomFolder, searchAcrossAccounts } = require('./imap-mail');
 const { deliver } = require('./smtp-mail');
 const { notifyPublicLead } = require('./lead-notify');
-const { upsertUser, maybeBootstrap, listAuthorized, requireAccount, canCreateMailbox } = require('./access');
+const { upsertUser, maybeBootstrap, listAuthorized, listAuthorizedWithSecrets, requireAccount, canCreateMailbox, assertActiveStaffUser, requireAdmin } = require('./access');
 const { getAdminOverview, inviteUser, acceptInvitations, setUserAccess } = require('./admin-management');
 const { createMailbox, updateMailboxName, testMailboxConnection, setMailboxEnabled, removeMailboxAccess } = require('./create-mailbox');
 const { readSettings, writeSettings, rememberRecipients, rememberMessagesContacts, sortAccounts } = require('./settings');
@@ -199,7 +200,7 @@ async function resolveSendAttachments(account, uid, listed) {
 
 const receiveFile = multer({
   storage: multer.memoryStorage(),
-  limits: { files: 1, fields: 4 },
+  limits: { files: 1, fields: 4, fileSize: 8 * 1024 * 1024 },
   defParamCharset: 'utf8',
   streamHandler(req, parser) {
     // Firebase Functions has already consumed the stream and kept its bytes here.
@@ -244,10 +245,7 @@ function createApp(options = {}) {
   async function requireUser(req, res, next) {
     try {
       const header = req.get('authorization') || '';
-      let token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-      if (!token && req.query.token && typeof req.query.token === 'string') {
-        token = req.query.token.trim();
-      }
+      const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
       if (!token) return res.status(401).json({ error: 'Oturum geçersiz' });
       const decoded = await admin.auth().verifyIdToken(token);
       const emulator = process.env.FUNCTIONS_EMULATOR === 'true';
@@ -258,7 +256,7 @@ function createApp(options = {}) {
       if (!allow(`uid:${decoded.uid}:${sendLimit ? 'send' : 'api'}`, sendLimit ? 300 : 1800, 60 * 1000)) {
         return res.status(429).json({ error: 'Çok fazla istek. Biraz bekleyin.' });
       }
-      req.user = {
+      const userObj = {
         uid: decoded.uid,
         email: decoded.email || '',
         name: decoded.name || '',
@@ -266,8 +264,14 @@ function createApp(options = {}) {
         mailAdmin: decoded.mailAdmin === true,
         stilasansorRole: typeof decoded.stilasansorRole === 'string' ? decoded.stilasansorRole : '',
       };
+      const resolvedStaffRole = await assertActiveStaffUser(userObj);
+      if (!userObj.stilasansorRole && resolvedStaffRole) {
+        userObj.stilasansorRole = resolvedStaffRole;
+      }
+      req.user = userObj;
       return next();
-    } catch {
+    } catch (err) {
+      if (err && err.public) return res.status(err.status || 403).json({ error: err.message });
       return res.status(401).json({ error: 'Oturum geçersiz' });
     }
   }
@@ -318,7 +322,7 @@ function createApp(options = {}) {
       const updated = await setMailboxEnabled(account, body.enabled);
       return res.json({ account: updated });
     }
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'manage');
     const updated = await updateMailboxName(account, body.displayName);
     res.json({ account: updated });
   }));
@@ -457,7 +461,7 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/accounts/:accountId/folders', requireUser, wrap(async (req, res) => {
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'manage');
     const name = String(req.body && req.body.name || '').trim();
     if (!name) throw publicError(400, 'Klasör adı gereklidir.');
     const result = await createCustomFolder(account, name);
@@ -465,7 +469,10 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/accounts/:accountId/messages/:uid/quick-replies', requireUser, wrap(async (req, res) => {
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'read');
+    if (!allow(`uid:${req.user.uid}:grok`, 30, 10 * 60 * 1000)) {
+      return res.status(429).json({ error: 'Çok fazla AI analiz isteği. Biraz bekleyin.' });
+    }
     const folder = roleOf(req.query.folder);
     const uid = uidOf(req.params.uid);
     const message = await readMessage(account, { role: folder, uid });
@@ -477,7 +484,7 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/accounts/:accountId/messages/:uid/seen', requireUser, wrap(async (req, res) => {
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'manage');
     const folder = roleOf(req.body && req.body.folder);
     const seen = !(req.body && req.body.seen === false);
     if (folder === 'archive') {
@@ -493,7 +500,7 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/accounts/:accountId/messages/:uid/delete', requireUser, wrap(async (req, res) => {
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'manage');
     const folder = roleOf(req.body && req.body.folder);
     if (folder === 'archive') {
       throw publicError(403, 'Firebase arşivindeki iletiler veri kaybını önlemek için silinemez (Salt Okunur Koruma).');
@@ -506,7 +513,7 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/accounts/:accountId/messages/:uid/flag', requireUser, wrap(async (req, res) => {
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'manage');
     const folder = roleOf(req.body && req.body.folder);
     const flagged = !(req.body && req.body.flagged === false);
     if (folder === 'archive') {
@@ -522,7 +529,7 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/accounts/:accountId/messages/:uid/move', requireUser, wrap(async (req, res) => {
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'manage');
     const sourceFolder = roleOf(req.body && req.body.folder);
     const destination = roleOf(req.body && req.body.destination);
     if (sourceFolder === 'archive') {
@@ -546,7 +553,7 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/accounts/:accountId/messages/bulk', requireUser, wrap(async (req, res) => {
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'manage');
     const body = req.body || {};
     const folder = roleOf(body.folder);
     const action = bulkActionOf(body.action);
@@ -577,7 +584,7 @@ function createApp(options = {}) {
         uids: body.uids,
       });
       if (result.archivedCount === 0 && Array.isArray(result.errors) && result.errors.length > 0) {
-        throw publicError(502, result.errors[0].error || 'İletiler arşivlenemedi.');
+        throw publicError(502, 'İletiler arşivlenemedi.');
       }
       return res.json({ ok: true, count: result.archivedCount, archived: true, ...result });
     }
@@ -595,7 +602,7 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/accounts/:accountId/archive/run', requireUser, wrap(async (req, res) => {
-    const account = await requireAccount(req.user.uid, req.params.accountId);
+    const account = await requireAccount(req.user.uid, req.params.accountId, 'manage');
     res.json(await bulkArchive(account, req.body || {}));
   }));
 
@@ -656,10 +663,14 @@ function createApp(options = {}) {
     const files = listed.length ? await resolveSendAttachments(attachmentAccount, req.user.uid, listed) : [];
     const shouldTrack = Boolean(body.track);
     const trackingId = shouldTrack ? generateTrackingId() : undefined;
+    const rawReplyUid = String(body.uid || '').trim();
+    const replyUid = mode === 'reply'
+      ? (/^arc_[A-Za-z0-9_-]{4,80}$/.test(rawReplyUid) ? rawReplyUid : uidOf(rawReplyUid))
+      : undefined;
     const result = await deliver(account, {
       mode,
       role: roleOf(body.folder),
-      uid: mode === 'reply' ? uidOf(body.uid) : undefined,
+      uid: replyUid,
       to: body.to,
       cc: body.cc,
       bcc: body.bcc,
@@ -834,7 +845,7 @@ function createApp(options = {}) {
     const q = queryOf(req.query.q);
     if (!q) throw publicError(400, 'Arama ifadesi en az 2 karakter olmalıdır.');
     const folder = req.query.folder ? roleOf(req.query.folder) : 'inbox';
-    const authorized = await listAuthorized(req.user.uid);
+    const authorized = await listAuthorizedWithSecrets(req.user.uid);
     const result = await searchAcrossAccounts(authorized, {
       role: folder,
       query: q,
@@ -861,7 +872,8 @@ function createApp(options = {}) {
   }));
 
   app.post('/api/scheduled/:scheduledId/send-now', requireUser, wrap(async (req, res) => {
-    if (!allow(`uid:${req.user.uid}:send`, 30, 10 * 60 * 1000)) {
+    if (!allow(`uid:${req.user.uid}:send`, 30, 10 * 60 * 1000)
+      || !(await allowShared(`send:${req.user.uid}`, 30, 10 * 60 * 1000))) {
       return res.status(429).json({ error: 'Gönderim sınırı aşıldı. Biraz bekleyin.' });
     }
     res.json(await sendScheduledEmailNow(req.user.uid, req.params.scheduledId));
@@ -916,7 +928,7 @@ function createApp(options = {}) {
     if (requestedAccountId) {
       await requireAccount(req.user.uid, requestedAccountId, 'read');
     }
-    const authorized = await listAuthorized(req.user.uid);
+    const authorized = await listAuthorizedWithSecrets(req.user.uid);
     const result = await findUnansweredQuotes(req.user.uid, authorized, {
       minDays: req.query.minDays,
       maxDays: req.query.maxDays,
@@ -958,11 +970,8 @@ function createApp(options = {}) {
   }));
 
   app.put('/api/ai/settings', requireUser, wrap(async (req, res) => {
+    requireAdmin(req.user);
     const body = req.body || {};
-    const hasAnyKey = Boolean(body.apiKey || body.geminiApiKey || body.openaiApiKey || body.claudeApiKey || body.grokApiKey);
-    if (hasAnyKey && !canCreateMailbox(req.user)) {
-      throw publicError(403, 'API anahtarını güncellemek için yönetici yetkisi gerekiyor.');
-    }
     res.json(await updateAiSystemSettings(req.user, body));
   }));
 
@@ -984,12 +993,36 @@ function createApp(options = {}) {
   }));
 
   // Public hardened lead & contact form intake (rate-limited, honeypot/timing protected)
+  const LEAD_TOKEN_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const makeLeadToken = (len) => {
+    const buf = randomBytes(len);
+    let out = '';
+    for (let i = 0; i < len; i += 1) out += LEAD_TOKEN_ALPHABET[buf[i] & 31];
+    return out;
+  };
+  const normalizeTrPhone10 = (phone) => {
+    const digits = String(phone || '').replace(/\D+/g, '');
+    if (digits.length === 12 && digits.startsWith('90')) return digits.slice(2);
+    if (digits.length === 13 && digits.startsWith('090')) return digits.slice(3);
+    if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+    if (digits.length === 10 && !digits.startsWith('0')) return digits;
+    return '';
+  };
+  const trackingSha256 = (val) => createHash('sha256').update(String(val), 'utf8').digest('hex');
+
   app.post('/api/public-lead', wrap(async (req, res) => {
     const body = req.body || {};
     if (body.website && String(body.website).trim().length > 0) {
       throw publicError(400, 'Güvenlik doğrulaması başarısız.');
     }
+    if (typeof body.formElapsedMs === 'number' && Number.isFinite(body.formElapsedMs) && body.formElapsedMs >= 0 && body.formElapsedMs < 800) {
+      throw publicError(400, 'Güvenlik doğrulaması: Lütfen formu gözden geçirip tekrar deneyin.');
+    }
+    const store = admin.firestore();
     if (!allow(`ip:${clientIp(req)}:lead`, 12, 60 * 60 * 1000)) {
+      return res.status(429).json({ error: 'Çok fazla talep gönderildi. Lütfen biraz bekleyin.' });
+    }
+    if (typeof store.runTransaction === 'function' && !(await allowShared(`lead:${clientIp(req)}`, 12, 60 * 60 * 1000))) {
       return res.status(429).json({ error: 'Çok fazla talep gönderildi. Lütfen biraz bekleyin.' });
     }
     const customerName = textField(body.customerName, 100);
@@ -997,22 +1030,48 @@ function createApp(options = {}) {
     if (customerName.length < 2 || phone.replace(/\D+/g, '').length < 10) {
       throw publicError(400, 'Geçerli bir ad/firma adı ve telefon numarası giriniz.');
     }
-    const refId = `STL-${new Date().getFullYear()}-${require('node:crypto').randomBytes(4).toString('hex').toUpperCase()}`;
-    const trackingPin = require('node:crypto').randomBytes(3).toString('hex').toUpperCase();
+    const email = textField(body.email, 120);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      throw publicError(400, 'Geçerli bir e-posta adresi giriniz.');
+    }
+    const year = new Date().getFullYear();
+    const refId = `STL-${year}-${makeLeadToken(8)}`;
+    const trackingPin = makeLeadToken(6);
     const now = Date.now();
     const dateStr = new Date().toLocaleString('tr-TR', {
-      day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+      day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul',
     });
-    const email = textField(body.email, 120);
     const city = textField(body.city || 'Adana', 80);
     const siteName = textField(body.siteName, 160);
     const productType = textField(body.productType || body.glassType || 'Asansör Keşif & Teklif', 140);
     const dimensions = textField(body.dimensions || city, 160);
     const subject = textField(body.subject || `[${city}] ${productType}`, 180);
     const notes = String(body.notes || body.message || '').trim().slice(0, 1200);
+    const rawQty = Number(body.totalQty ?? body.totalArea ?? 1);
+    const totalQty = Number.isFinite(rawQty) && rawQty > 0 ? Math.min(999, Math.round(rawQty)) : 1;
 
-    const store = admin.firestore();
-    await Promise.all([
+    const orderDocId = `ORDER_${trackingSha256(`stilasansor-order-pin-v2:${refId}:${trackingPin}`)}`;
+    const trackingPayload = {
+      orderId: refId,
+      status: 'new',
+      productionStage: 1,
+      qualityHold: false,
+      systemCategory: productType.toLowerCase().includes('bakım') || productType.toLowerCase().includes('bakim')
+        ? 'Periyodik Bakım & Hızlı Arıza Servisi'
+        : productType.toLowerCase().includes('revizyon') || productType.toLowerCase().includes('modernizasyon')
+          ? 'Asansör Revizyon & Modernizasyon'
+          : productType.toLowerCase().includes('panoramik')
+            ? 'Panoramik Cam Asansör'
+            : productType.toLowerCase().includes('sedye') || productType.toLowerCase().includes('hastane')
+              ? 'Sedye & Hastane Asansörü'
+              : productType.toLowerCase().includes('yük') || productType.toLowerCase().includes('yuk')
+                ? 'Yük & Araç Asansörü'
+                : 'Özel Asansör Projesi',
+      date: dateStr,
+      updatedAt: now,
+    };
+
+    const writes = [
       store.collection('stilasansor_public_leads').doc(refId).set({
         id: refId,
         tenantId: 'stilasansor',
@@ -1026,7 +1085,7 @@ function createApp(options = {}) {
         productType,
         specification: textField(body.specification || body.thickness || 'TS EN 81-20', 100),
         dimensions,
-        totalQty: Number(body.totalQty || body.totalArea || 1),
+        totalQty,
         ...(notes ? { notes } : {}),
         subject,
         trackingPin,
@@ -1037,6 +1096,7 @@ function createApp(options = {}) {
       store.collection('stilasansor_messages').doc(refId).set({
         id: refId,
         tenantId: 'stilasansor',
+        assignedToUid: '',
         name: customerName,
         phone,
         ...(email ? { email } : {}),
@@ -1049,7 +1109,35 @@ function createApp(options = {}) {
         createdAt: now,
         isRead: false,
       }),
-    ]);
+      store.collection('stilasansor_order_tracking').doc(orderDocId).set(trackingPayload),
+    ];
+
+    const phone10 = normalizeTrPhone10(phone);
+    if (phone10 && typeof store.runTransaction === 'function') {
+      const phoneDocId = `PHONE_${trackingSha256(`stilasansor-phone-pin-v2:${phone10}:${trackingPin}`)}`;
+      const phoneRef = store.collection('stilasansor_order_tracking').doc(phoneDocId);
+      writes.push(
+        store.runTransaction(async (tx) => {
+          const snap = await tx.get(phoneRef);
+          if (!snap.exists) {
+            tx.set(phoneRef, {
+              kind: 'phone',
+              latestOrderId: refId,
+              entries: { [refId]: trackingPayload },
+              updatedAt: now,
+            });
+          } else {
+            tx.update(phoneRef, {
+              latestOrderId: refId,
+              [`entries.${refId}`]: trackingPayload,
+              updatedAt: now,
+            });
+          }
+        })
+      );
+    }
+
+    await Promise.all(writes);
 
     const notifyResult = await notifyLead({
       store,

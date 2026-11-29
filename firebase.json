@@ -194,6 +194,11 @@
         "type": 301
       },
       {
+        "source": "/gaziantep-asansor",
+        "destination": "/bolgeler/gaziantep-asansor-servisi",
+        "type": 301
+      },
+      {
         "source": "/nigde-asansor",
         "destination": "/bolgeler/nigde-asansor-hizmetleri",
         "type": 301

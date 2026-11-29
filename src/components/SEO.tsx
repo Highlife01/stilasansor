@@ -58,24 +58,24 @@ const LOCALIZED_PAGE_META: Record<
 > = {
   "/": {
     en: {
-      title: "Stil Asansör | Adana Elevator Installation, 24/7 Maintenance & Modernization",
+      title: "Stil Asansör | Adana Elevator Installation, Maintenance & Modernization",
       description:
-        "Stil Asansör (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) delivers EN 81-20 passenger, panoramic, hospital stretcher, freight and villa elevators, plus 24/7 emergency maintenance and green-tag modernization.",
+        "Stil Asansör (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) has delivered EN 81-20 passenger, panoramic, hospital stretcher, freight and villa elevators plus TSE HYB periodic maintenance and green-tag modernization since 1972.",
     },
     ar: {
-      title: "ستيل للمصاعد (Stil Asansör) | تركيب وصيانة وتحديث المصاعد في أضنة على مدار 24 ساعة",
+      title: "ستيل للمصاعد (Stil Asansör) | تركيب وصيانة وتحديث المصاعد في أضنة",
       description:
-        "شركة ستيل للمصاعد في تشوكوروفا / أضنة — أكثر من 20 عاماً من الخبرة الهندسية في تركيب مصاعد الركاب والبانوراما والمستشفيات والبضائع والفلل مع خدمة صيانة وطوارئ 24/7.",
+        "شركة ستيل للمصاعد في تشوكوروفا / أضنة — جذور هندسية ممتدة منذ عام 1972 في تركيب مصاعد الركاب والبانوراما والمستشفيات والبضائع والفلل مع عقود صيانة شهرية معتمدة.",
     },
   },
   "/hizmetler": {
     en: {
-      title: "Elevator Systems, 24/7 Maintenance & Modernization Services | Stil Asansör Adana",
+      title: "Elevator Systems, Periodic Maintenance & Modernization | Stil Asansör Adana",
       description:
         "Explore Stil Asansör's complete vertical mobility lineup: MRL gearless passenger elevators, hydraulic freight lifts, glass panoramic cabins, stretcher lifts, villa homelifts and CE modernization.",
     },
     ar: {
-      title: "أنظمة المصاعد وخدمات الصيانة والتحديث 24/7 | ستيل للمصاعد أضنة",
+      title: "أنظمة المصاعد وخدمات الصيانة والتحديث | ستيل للمصاعد أضنة",
       description:
         "تصفح جميع أنظمة مصاعد ستيل: مصاعد الركاب بدون غرفة ماكينة، مصاعد البضائع الثقيلة، المصاعد البانورامية، مصاعد المستشفيات، مصاعد الفلل وخدمات التحديث.",
     },
@@ -154,14 +154,14 @@ const LOCALIZED_PAGE_META: Record<
   },
   "/urunler/bakim-ariza-servisi": {
     en: {
-      title: "24/7 Elevator Maintenance & Emergency Breakdown Service | Stil Asansör Adana",
+      title: "Periodic Elevator Maintenance & Rapid Repair Service | Stil Asansör Adana",
       description:
-        "TSE HYB certified monthly periodic elevator maintenance and rapid 24/7 emergency rescue teams across Adana, Çukurova, Seyhan, Yüreğir and Sarıçam.",
+        "TSE HYB certified monthly periodic elevator maintenance and rapid emergency rescue teams across Adana, Çukurova, Seyhan, Yüreğir and Sarıçam.",
     },
     ar: {
-      title: "الصيانة الدورية وخدمة الطوارئ للمصاعد 24/7 | ستيل للمصاعد أضنة",
+      title: "الصيانة الدورية وخدمة إصلاح الأعطال السريعة | ستيل للمصاعد أضنة",
       description:
-        "عقود صيانة شهرية معتمدة وتدخل فوري للأعطال وحالات الاحتجاز على مدار الساعة في أضنة والمناطق المجاورة.",
+        "عقود صيانة شهرية معتمدة TSE HYB وتدخل فني سريع للأعطال وحالات التوقف في أضنة والمناطق المجاورة.",
     },
   },
   "/urunler/revizyon-modernizasyon": {
@@ -178,7 +178,7 @@ const LOCALIZED_PAGE_META: Record<
   },
   "/iletisim": {
     en: {
-      title: "Contact & 24/7 Dispatch Center | Stil Asansör Çukurova / Adana",
+      title: "Contact & Free Technical Survey | Stil Asansör Çukurova / Adana",
       description:
         "Visit Stil Asansör at Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana, call +90 (322) 224 16 16 or message +90 544 675 16 51 on WhatsApp for free shaft inspection.",
     },

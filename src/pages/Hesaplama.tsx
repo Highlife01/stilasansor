@@ -225,7 +225,7 @@ export default function Hesaplama() {
         `Ücretsiz yerinde inceleme ve detaylı fiyat teklifi için dönüşünüzü rica ederim.`
     );
 
-    window.open(`https://wa.me/905446751651?text=${wpMessage}`, "_blank");
+    window.open(`https://wa.me/905446751651?text=${wpMessage}`, "_blank", "noopener,noreferrer");
     setCustomerName("");
     setPhone("");
   };
