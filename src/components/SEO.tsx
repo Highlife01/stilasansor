@@ -38,6 +38,7 @@ interface SEOProps {
 const BASE_URL = "https://www.stilasansor.com.tr";
 const DEFAULT_IMAGE = `${BASE_URL}/assets/stilasansor-hero.jpg`;
 const COMPANY_NAME = "Stil Asansör — Adana Asansör Kurulum, Bakım & Revizyon";
+const LAST_MODIFIED_DATE = "2026-12-18";
 
 const DNS_GOOGLE_VERIFICATION_FALLBACK = "";
 
@@ -188,6 +189,78 @@ const LOCALIZED_PAGE_META: Record<
         "تواصل مع ستيل للمصاعد في تشوكوروفا / أضنة عبر الهاتف 03222241616 أو واتساب 05446751651 لمعاينة مجانية.",
     },
   },
+  "/bolgeler": {
+    en: {
+      title: "Service Regions: Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri & Niğde | Stil Asansör",
+      description:
+        "Regional elevator installation, TSE HYB periodic maintenance and EN 81-80 green-tag modernization across 7 provinces centered in Çukurova, Adana.",
+    },
+    ar: {
+      title: "مناطق الخدمة: أضنة ومرسين وعثمانية وهاتاي وغازي عنتاب وقيصري ونيغدة | ستيل للمصاعد",
+      description:
+        "خدمات تركيب وصيانة وتحديث المصاعد في 7 ولايات تركية انطلاقاً من مركزنا في تشوكوروفا / أضنة.",
+    },
+  },
+  "/rehber": {
+    en: {
+      title: "Elevator Shaft Dimensions, Inspection Tags & Standards Guide | Stil Asansör",
+      description:
+        "EN 81-20 & EN 81-80 elevator guide: 320–2000 kg shaft dimension matrix, red/yellow/blue/green inspection tag rules and 105+ engineering Q&As.",
+    },
+    ar: {
+      title: "دليل مقاسات بئر المصعد وألوان البطاقات والمعايير الفنية | ستيل للمصاعد",
+      description:
+        "دليل شامل لمعايير EN 81-20 وEN 81-80، ومقاسات الآبار، ومعاني البطاقة الحمراء والصفراء والخضراء وأكثر من 105 أسئلة هندسية.",
+    },
+  },
+  "/projeler": {
+    en: {
+      title: "Reference Projects — Residential, Hospitals, Schools, Hotels & Construction | Stil Asansör",
+      description:
+        "Explore 300+ elevator installation and maintenance references across residential complexes, hospitals, universities, hotels and contracting projects in Adana and surrounding provinces.",
+    },
+    ar: {
+      title: "مشاريعنا المرجعية — المجمعات السكنية والمستشفيات والمدارس والفنادق | ستيل للمصاعد",
+      description:
+        "تعرف على أكثر من 300 مشروع مرجعي في تركيب وصيانة المصاعد للمجمعات السكنية والمستشفيات والجامعات والفنادق.",
+    },
+  },
+  "/uretim-teknolojisi": {
+    en: {
+      title: "Elevator Engineering & Safety Technology | Stil Asansör Adana",
+      description:
+        "MRL gearless synchronous motors, VVVF drives, UCM A3 double brakes, UPS floor rescue and laser shaft alignment engineering standards.",
+    },
+    ar: {
+      title: "تكنولوجيا الهندسة وسلامة المصاعد | ستيل للمصاعد أضنة",
+      description:
+        "محركات MRL بدون تروس، لوحات تحكم VVVF، فرامل أمان مزدوجة UCM A3، وأنظمة إنقاذ UPS عند انقطاع الكهرباء.",
+    },
+  },
+  "/hakkimizda": {
+    en: {
+      title: "About Us | STİLL ASANSÖRLERİ® (Established 1972)",
+      description:
+        "Rooted in Istanbul Silivri since 1972 and headquartered in Çukurova, Adana, Stil Asansör delivers certified elevator installation, maintenance and modernization.",
+    },
+    ar: {
+      title: "من نحن | ستيل للمصاعد (منذ عام 1972)",
+      description:
+        "تأسست جذور ستيل للمصاعد عام 1972 وتواصل من مقرها في تشوكوروفا / أضنة تقديم حلول التركيب والصيانة والتحديث المعتمدة.",
+    },
+  },
+  "/siparis-takip": {
+    en: {
+      title: "Live Installation, Modernization & Service Tracking | Stil Asansör",
+      description:
+        "Track your elevator installation, green-tag modernization or maintenance workflow using your STL reference number and 6-digit security PIN.",
+    },
+    ar: {
+      title: "تتبع التركيب والتحديث والصيانة مباشرة | ستيل للمصاعد",
+      description:
+        "تابع مراحل تركيب أو تحديث أو صيانة مصعدك عبر رقم الطلب STL ورمز التحقق المكون من 6 أرقام.",
+    },
+  },
 };
 
 const SERVED_CITIES_SCHEMA = [
@@ -286,7 +359,7 @@ const OFFER_CATALOG_SCHEMA = {
     },
     {
       "@type": "OfferCatalog",
-      name: "Hızlı Periyodik Asansör Bakım & Acil Kurtarma Servisi",
+      name: "Periyodik Asansör Bakım & Hızlı Acil Kurtarma Servisi",
       url: `${BASE_URL}/urunler/bakim-ariza-servisi`,
     },
     {
@@ -335,6 +408,13 @@ export const CANONICAL_PATH_MAP: Record<string, string> = {
   "/fiyat-hesaplama": "/hesaplama",
   "/uretim-ve-kalite": "/uretim-teknolojisi",
   "/asansor-standartlari": "/rehber",
+  "/adana-asansor": "/bolgeler/adana-asansor-firmasi",
+  "/mersin-asansor": "/bolgeler/mersin-asansor-bakim",
+  "/osmaniye-asansor": "/bolgeler/osmaniye-asansor-montaj",
+  "/hatay-asansor": "/bolgeler/hatay-asansor-revizyon",
+  "/gaziantep-asansor": "/bolgeler/gaziantep-asansor-servisi",
+  "/kayseri-asansor": "/bolgeler/kayseri-asansor-sistemleri",
+  "/nigde-asansor": "/bolgeler/nigde-asansor-hizmetleri",
   "/bolgeler/adana": "/bolgeler/adana-asansor-firmasi",
   "/bolgeler/mersin": "/bolgeler/mersin-asansor-bakim",
   "/bolgeler/osmaniye": "/bolgeler/osmaniye-asansor-montaj",
@@ -373,11 +453,10 @@ const absoluteUrl = (value: string) => {
 const KEYWORDS_BY_LANG: Record<SupportedLanguageCode, string[]> = {
   tr: [
     "stil asansör",
-    "stil asansör",
     "adana asansör firması",
     "çukurova asansör servisi",
     "seyhan asansör bakımı",
-    "adana Hızlı asansör arıza",
+    "adana hızlı asansör arıza",
     "mrl dişlisiz insan asansörü",
     "panoramik cam asansör",
     "hastane sedye asansörü adana",
@@ -386,11 +465,12 @@ const KEYWORDS_BY_LANG: Record<SupportedLanguageCode, string[]> = {
     "yeşil etiket asansör revizyon",
     "ts en 81-20 asansör modernizasyonu",
     "adana periyodik asansör bakımı",
+    "gaziantep yük asansörü",
   ],
   en: [
-    "still asansor adana",
+    "stil asansor adana",
     "elevator company adana turkey",
-    "24/7 elevator maintenance adana",
+    "rapid elevator maintenance adana",
     "mrl gearless passenger elevator",
     "panoramic glass elevator turkey",
     "hospital stretcher elevator",
@@ -399,7 +479,7 @@ const KEYWORDS_BY_LANG: Record<SupportedLanguageCode, string[]> = {
   ar: [
     "ستيل للمصاعد أضنة",
     "شركة مصاعد في أضنة",
-    "صيانة مصاعد 24 ساعة أضنة",
+    "صيانة مصاعد سريعة أضنة",
     "مصاعد ركاب وبانوراما تركيا",
     "تحديث وإصلاح المصاعد",
   ],
@@ -496,13 +576,20 @@ export const SEO = ({
     setMeta("og:type", ogType, true);
     setMeta("og:site_name", COMPANY_NAME, true);
     setMeta("og:locale", OG_LOCALE_MAP[activeLang], true);
-    setMeta("og:image", absoluteUrl(ogImage), true);
+    const resolvedImageUrl = absoluteUrl(ogImage);
+    setMeta("og:image", resolvedImageUrl, true);
     setMeta("og:image:alt", ogImageAlt, true);
+    if (resolvedImageUrl === DEFAULT_IMAGE) {
+      setMeta("og:image:type", "image/jpeg", true);
+      setMeta("og:image:width", "1200", true);
+      setMeta("og:image:height", "630", true);
+    }
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", resolvedTitle);
     setMeta("twitter:description", resolvedDescription);
     setMeta("twitter:url", selfCanonicalUrl);
-    setMeta("twitter:image", absoluteUrl(ogImage));
+    setMeta("twitter:image", resolvedImageUrl);
+    setMeta("twitter:image:alt", ogImageAlt);
 
     document.head
       .querySelectorAll('meta[property="og:locale:alternate"]')
@@ -585,21 +672,21 @@ export const SEO = ({
         logo: {
           "@type": "ImageObject",
           url: `${BASE_URL}/assets/stilasansor-logo.png`,
-          width: 512,
-          height: 512,
+          width: 680,
+          height: 257,
         },
-        image: absoluteUrl(ogImage),
+        image: resolvedImageUrl,
         description: resolvedDescription,
         telephone: "+90 322 224 16 16",
         email: "info@stilasansor.com.tr",
         priceRange: "₺₺",
         inLanguage: ["tr", "en", "ar"],
+        knowsLanguage: ["tr", "en", "ar"],
         hasMap: "https://www.google.com/maps?q=37.0422,35.2890",
         sameAs: [
           "https://www.facebook.com/stilhas",
           "https://www.instagram.com/stillasansorleri/",
           "https://www.youtube.com/channel/UCNdXrxx9-HmfZKTSRyH9tOA",
-          "https://www.stilasansor.com.tr/",
         ],
         brand: [{ "@type": "Brand", name: "Stil Asansör" }],
         knowsAbout: [
@@ -647,7 +734,7 @@ export const SEO = ({
             telephone: "+90-544-675-16-51",
             contactType: "technical support",
             contactOption: "WhatsApp",
-            areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38"],
+            areaServed: ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
             availableLanguage: ["Turkish", "English", "Arabic"],
           },
         ],
@@ -660,11 +747,24 @@ export const SEO = ({
             ? "AboutPage"
             : schemaType === "ContactPage"
             ? "ContactPage"
+            : schemaType === "TechArticle"
+            ? "TechArticle"
+            : schemaType === "Article"
+            ? "Article"
             : "WebPage",
         "@id": `${selfCanonicalUrl}#webpage`,
         url: selfCanonicalUrl,
         name: resolvedTitle,
+        ...(schemaType === "TechArticle" || schemaType === "Article"
+          ? {
+              headline: resolvedTitle,
+              author: { "@id": `${BASE_URL}/#organization` },
+              publisher: { "@id": `${BASE_URL}/#organization` },
+              image: resolvedImageUrl,
+            }
+          : {}),
         description: resolvedDescription,
+        dateModified: LAST_MODIFIED_DATE,
         inLanguage: activeLang,
         isPartOf: { "@id": `${BASE_URL}/#website` },
         about: { "@id": `${BASE_URL}/#organization` },
@@ -676,19 +776,30 @@ export const SEO = ({
     ];
 
     if (serviceName) {
-      schemas.push({
-        "@type": schemaType === "Product" ? "Product" : "Service",
-        name: serviceName,
-        description: resolvedDescription,
-        image: [absoluteUrl(ogImage)],
-        url: selfCanonicalUrl,
-        brand: {
-          "@type": "Brand",
-          name: "Stil Asansör • CE • TS EN 81-20",
-        },
-        manufacturer: { "@id": `${BASE_URL}/#organization` },
-        provider: { "@id": `${BASE_URL}/#organization` },
-      });
+      if (schemaType === "Product") {
+        schemas.push({
+          "@type": "Product",
+          name: serviceName,
+          description: resolvedDescription,
+          image: [resolvedImageUrl],
+          url: selfCanonicalUrl,
+          brand: {
+            "@type": "Brand",
+            name: "Stil Asansör • CE • TS EN 81-20",
+          },
+          manufacturer: { "@id": `${BASE_URL}/#organization` },
+        });
+      } else {
+        schemas.push({
+          "@type": "Service",
+          name: serviceName,
+          description: resolvedDescription,
+          image: resolvedImageUrl,
+          url: selfCanonicalUrl,
+          provider: { "@id": `${BASE_URL}/#organization` },
+          areaServed: SERVED_CITIES_SCHEMA,
+        });
+      }
     }
 
     if (breadcrumbs.length > 0) {

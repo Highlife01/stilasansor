@@ -171,7 +171,7 @@ export default function Rehber() {
               bullets: [
                 "Fren balatası, halat çapı ve kasnak yiv kontrolleri",
                 "Kabin alarmı, akülü kurtarma ve acil telefon testleri",
-                "Adana genelinde Hızlı kurtarma ve acil arıza müdahalesi",
+                "Adana genelinde hızlı kurtarma ve acil arıza müdahalesi",
               ],
             },
             {

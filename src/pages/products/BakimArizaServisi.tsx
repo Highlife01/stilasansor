@@ -15,9 +15,9 @@ const faqs: FAQItem[] = [
       "Asansör İşletme ve Bakım Yönetmeliği gereğince tescilli her asansörün ayda en az 1 kez TSE HYB (Hizmet Yeterlilik Belgesi) sahibi yetkili firmaca kontrol edilmesi yasal zorunluluktur ve apartman yönetiminin hukuki güvencesidir.",
   },
   {
-    question: "Adana içi acil kurtarma ve arıza hattınız kaçta açık?",
+    question: "Adana içi acil kurtarma ve arıza hattınıza nasıl ulaşılır?",
     answer:
-      "+90 (322) 224 16 16 merkez numaramız ve +90 544 675 16 51 WhatsApp servis hattımız üzerinden haftanın 7 günü 24 saat kesintisiz arıza ve kurtarma müdahalesi sağlıyoruz.",
+      "Mesai saatlerinde +90 (322) 224 16 16 merkez numaramızdan, tüm arıza ve acil kurtarma çağrılarında ise +90 544 675 16 51 WhatsApp ve mobil servis hattımızdan doğrudan destek ve öncelikli saha yönlendirmesi sağlıyoruz.",
   },
 ];
 
@@ -32,7 +32,7 @@ export default function BakimArizaServisi() {
         serviceName="Hızlı Periyodik Asansör Bakım ve Acil Arıza Müdahalesi"
         keywords={[
           "adana asansör bakımı",
-          "Hızlı asansör arıza servisi",
+          "hızlı asansör arıza servisi",
           "çukurova asansör servisi",
           "periyodik asansör bakım sözleşmesi",
         ]}

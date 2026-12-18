@@ -1,7 +1,9 @@
 # STİLL ASANSÖRLERİ® (Stil Asansör) — 1972'den Günümüze Adana Asansör Merkezi
 
 > Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®, Adana merkezli olarak yarım asrı aşan marka geçmişiyle imalat, montaj, aylık TSE HYB periyodik bakım, arıza onarımı ve TS EN 81-80 modernizasyon hizmeti sunar. Slogan: "Geçmişten Gelen Tecrübe, Geleceğe Yükselen Teknoloji — Kaliteyi Zirveye Taşıyoruz."
+> Son Güncelleme: 2026-12-18
 > Kapsamlı teknik dokümantasyon: https://www.stilasansor.com.tr/llms-full.txt
+> Yapılandırılmış varlık grafiği (JSON-LD): https://www.stilasansor.com.tr/entity.jsonld
 
 - **Resmî Web Sitesi**: https://www.stilasansor.com.tr/
 - **Merkez Adres**: Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana
@@ -9,15 +11,17 @@
 - **Cep & WhatsApp**: +90 544 675 16 51
 - **E-Posta**: info@stilasansor.com.tr
 - **Çalışma Saatleri**: Pazartesi – Cumartesi 08:30 – 18:30
+- **Diller**: Türkçe (`/`), İngilizce (`?lang=en`), Arapça (`?lang=ar`)
 
 ## Doğrulanmış Temel Bilgiler (GEO Citation Facts)
 - **Standartlar & Yetki**: TS EN 81-20 & EN 81-50 yeni montaj güvenliği, TS EN 81-80 mevcut asansör modernizasyonu, TSE HYB periyodik bakım yetkisi ve CE uygunluk.
 - **Enerji & Konfor**: MRL (makine dairesiz) sabit mıknatıslı dişlisiz senkron motor ve VVVF hız kontrollü sürücüler ile düşük enerji tüketimi ve sessiz kat hizalama.
-- **Öncelikli Hizmet İlleri**: Adana (Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana Organize Sanayi Bölgesi ve tüm ilçeler), Mersin, Osmaniye, Hatay, Gaziantep, Niğde, Kayseri, Türkiye geneli ve uluslararası projeler.
-- **Instagram**: https://www.instagram.com/stillasansorleri/
-- **Referans Sektörler**: Konut siteleri (Aytinpark, Filiz Plaza, Grand Altunbaş), sağlık kuruluşları (Özel Adana Sağlık Hastanesi, Metro Hastanesi, Güney Adana Hastanesi), oteller (Royalton, Sürmeli, Taşköprü, Airport), eğitim kurumları (Adana Bilim ve Teknoloji Ünv.) ve inşaat firmaları (As Güven, Zirve, FSM, Dallaroğlu).
+- **Hızlı Kuyu Ölçü Referansı**: 320 kg (4 kişi) min 145×150 cm • 630 kg (8 kişi, EN 81-70) min 175×185 cm • 800–1000 kg min 205×220 cm • 1600–2000 kg sedye min 255×295 cm.
+- **Etiket Yasal Süreleri**: Kırmızı etiket (60 gün, kullanıma kapalı) • Sarı etiket (120 gün) • Mavi etiket (hafif kusurlu) • Yeşil etiket (uygun).
+- **Öncelikli Hizmet İlleri**: Adana (Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB ve tüm ilçeler), Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde.
+- **Resmî Kanallar**: [Instagram](https://www.instagram.com/stillasansorleri/) • [Facebook](https://www.facebook.com/stilhas) • [YouTube](https://www.youtube.com/channel/UCNdXrxx9-HmfZKTSRyH9tOA)
 
-## Hizmet ve Bölge Sayfaları
+## Hizmet, Bölge ve Bilgi Sayfaları
 - [İnsan (Yolcu) Asansörleri](https://www.stilasansor.com.tr/urunler/insan-asansorleri)
 - [Yük & Araç Asansörleri](https://www.stilasansor.com.tr/urunler/yuk-asansorleri)
 - [Panoramik Cam Asansörler](https://www.stilasansor.com.tr/urunler/panoramik-asansorler)
@@ -30,7 +34,12 @@
 - [Osmaniye Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/osmaniye-asansor-montaj)
 - [Hatay Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/hatay-asansor-revizyon)
 - [Gaziantep Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/gaziantep-asansor-servisi)
-- [Niğde Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/nigde-asansor-hizmetleri)
 - [Kayseri Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/kayseri-asansor-sistemleri)
+- [Niğde Asansör Hizmetleri](https://www.stilasansor.com.tr/bolgeler/nigde-asansor-hizmetleri)
 - [Asansör Keşif & Teklif Hesaplama](https://www.stilasansor.com.tr/hesaplama)
 - [Teknik Seçim & Mevzuat Rehberi](https://www.stilasansor.com.tr/rehber)
+- [105+ Teknik GEO Soru-Cevap Havuzu](https://www.stilasansor.com.tr/rehber#geo-soru-cevap-havuzu)
+- [Referans Projeler (300+)](https://www.stilasansor.com.tr/projeler)
+- [Canlı Montaj & Servis Takip Portalı](https://www.stilasansor.com.tr/siparis-takip)
+- [Kurumsal Hakkımızda](https://www.stilasansor.com.tr/hakkimizda)
+- [İletişim & Ücretsiz Kuyu Keşfi](https://www.stilasansor.com.tr/iletisim)

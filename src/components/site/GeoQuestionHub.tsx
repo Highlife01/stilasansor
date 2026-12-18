@@ -96,7 +96,8 @@ export const GeoQuestionHub = () => {
         {filteredQuestions.map((entry) => (
           <article
             key={entry.id}
-            className="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-sky-300 p-5 transition-all flex flex-col justify-between gap-3"
+            id={entry.id}
+            className="scroll-mt-28 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-sky-300 p-5 transition-all flex flex-col justify-between gap-3"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
@@ -104,7 +105,13 @@ export const GeoQuestionHub = () => {
                   <HelpCircle className="h-3 w-3" />
                   {entry.category}
                 </span>
-                <span className="text-[10px] font-mono text-slate-400">#{entry.id}</span>
+                <a
+                  href={`#${entry.id}`}
+                  className="text-[10px] font-mono text-slate-500 hover:text-sky-700"
+                  aria-label={`${entry.id} bağlantısı`}
+                >
+                  #{entry.id}
+                </a>
               </div>
               <h3 className="font-serif text-sm sm:text-base font-bold text-slate-900 leading-snug">
                 {entry.question}

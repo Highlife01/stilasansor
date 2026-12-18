@@ -17,6 +17,7 @@ const distDir = path.join(rootDir, "dist");
 
 const BASE_URL = "https://www.stilasansor.com.tr";
 const DEFAULT_IMAGE = `${BASE_URL}/assets/stilasansor-hero.jpg`;
+const LAST_MODIFIED_DATE = "2026-12-18";
 
 const SERVED_CITIES = [
   { name: "Adana", lat: 37.0422, lng: 35.2890, qid: "Q40939" },
@@ -43,6 +44,40 @@ function buildPrerenderProductSchema(params) {
   };
 }
 
+function buildPrerenderServiceSchema(params) {
+  return {
+    "@type": "Service",
+    name: params.name,
+    description: params.description,
+    serviceType: params.category || "Asansör Mühendislik & Teknik Servis",
+    image: DEFAULT_IMAGE,
+    url: params.url,
+    provider: { "@id": `${BASE_URL}/#organization` },
+    areaServed: SERVED_CITIES.map((c) => ({
+      "@type": "City",
+      name: c.name,
+      sameAs: [
+        `https://tr.wikipedia.org/wiki/${encodeURIComponent(c.name)}`,
+        `https://www.wikidata.org/wiki/${c.qid}`,
+      ],
+    })),
+  };
+}
+
+const OFFER_CATALOG_SCHEMA = {
+  "@type": "OfferCatalog",
+  name: "Stil Asansör — Adana Asansör Sistemleri, Bakım & Revizyon Kataloğu",
+  itemListElement: [
+    { "@type": "OfferCatalog", name: "İnsan (Yolcu) Asansörleri (EN 81-20 MRL & VVVF)", url: `${BASE_URL}/urunler/insan-asansorleri` },
+    { "@type": "OfferCatalog", name: "Yük & Araç Asansörleri (1000–10000 kg)", url: `${BASE_URL}/urunler/yuk-asansorleri` },
+    { "@type": "OfferCatalog", name: "Panoramik Lamine Cam Asansör Sistemleri", url: `${BASE_URL}/urunler/panoramik-asansorler` },
+    { "@type": "OfferCatalog", name: "Sedye & Hijyenik Hastane Asansörleri", url: `${BASE_URL}/urunler/sedye-asansorleri` },
+    { "@type": "OfferCatalog", name: "Villa (Homelift) & Engelli Platform Asansörleri", url: `${BASE_URL}/urunler/villa-engelli-asansorleri` },
+    { "@type": "OfferCatalog", name: "Periyodik Asansör Bakım & Hızlı Acil Kurtarma Servisi", url: `${BASE_URL}/urunler/bakim-ariza-servisi` },
+    { "@type": "OfferCatalog", name: "Yeşil Etiket Odaklı Asansör Revizyon & Kabin Modernizasyonu", url: `${BASE_URL}/urunler/revizyon-modernizasyon` },
+  ],
+};
+
 const ORGANIZATION_BASE_SCHEMA = {
   "@type": ["LocalBusiness", "ProfessionalService", "Organization"],
   "@id": `${BASE_URL}/#organization`,
@@ -56,13 +91,33 @@ const ORGANIZATION_BASE_SCHEMA = {
   logo: {
     "@type": "ImageObject",
     url: `${BASE_URL}/assets/stilasansor-logo.png`,
-    width: 512,
-    height: 220,
+    width: 680,
+    height: 257,
   },
-  image: DEFAULT_IMAGE,
+  image: {
+    "@type": "ImageObject",
+    url: DEFAULT_IMAGE,
+    width: 1200,
+    height: 630,
+  },
   telephone: "+90 322 224 16 16",
   email: "info@stilasansor.com.tr",
   priceRange: "₺₺",
+  knowsLanguage: ["tr", "en", "ar"],
+  hasMap: "https://www.google.com/maps?q=37.0422,35.2890",
+  sameAs: [
+    "https://www.facebook.com/stilhas",
+    "https://www.instagram.com/stillasansorleri/",
+    "https://www.youtube.com/channel/UCNdXrxx9-HmfZKTSRyH9tOA",
+  ],
+  knowsAbout: [
+    "TS EN 81-20 & EN 81-50 Asansör Montaj Standartları",
+    "TS EN 81-80 Kırmızı ve Sarı Etiket Revizyonu",
+    "MRL Makine Dairesiz Dişlisiz Asansör Sistemleri",
+    "TSE HYB Aylık Periyodik Bakım ve Arıza Servisi",
+    "Hastane Sedye, Yük, Araç, Villa ve Engelli Asansörleri",
+  ],
+  hasOfferCatalog: OFFER_CATALOG_SCHEMA,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D",
@@ -118,8 +173,8 @@ const ROUTES = [
     path: "/",
     title: "Stil Asansör | Adana Asansör Montaj, Bakım ve Servis",
     description:
-      "Stil Asansör; Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri'de asansör montajı, bakım, onarım ve modernizasyon çözümleri. Teklif alın.",
-    keywords: "stil asansör, adana asansör firmaları, adana asansör bakım, adana asansör servisi, adana asansör montajı, yeşil etiket revizyon",
+      "Stil Asansör; Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde'de asansör montajı, bakım, onarım ve modernizasyon. Teklif alın.",
+    keywords: "stil asansör, adana asansör firmaları, adana asansör bakım, adana asansör servisi, adana asansör montajı, gaziantep asansör, yeşil etiket revizyon",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
     geoPosition: "37.0422;35.2890",
@@ -132,12 +187,12 @@ const ROUTES = [
       { label: "Merkez Adres", val: "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana" },
       { label: "Sabit Hat & Cep / WhatsApp", val: "+90 (322) 224 16 16 • +90 544 675 16 51" },
       { label: "Standart Uygunluk", val: "TS EN 81-20, EN 81-50, EN 81-80 Revizyon & TSE HYB Bakım" },
-      { label: "Öncelikli Hizmet İlleri", val: "Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri" },
+      { label: "Öncelikli Hizmet İlleri", val: "Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde" },
     ],
     faqs: [
       {
         q: "Stil Asansör hangi hizmetleri ve il kapsama alanını sunar?",
-        a: "İnsan, yük/araç, panoramik cam, hastane sedye ve villa/engelli asansörleri montajı; aylık TSE HYB periyodik bakım, arıza onarımı ve yeşil etiket revizyonu; Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri illerinde sunulmaktadır.",
+        a: "İnsan, yük/araç, panoramik cam, hastane sedye ve villa/engelli asansörleri montajı; aylık TSE HYB periyodik bakım, arıza onarımı ve yeşil etiket revizyonu; Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde illerinde sunulmaktadır.",
       },
       {
         q: "Kırmızı etiket alan asansörler nasıl yeşil etikete geçirilir?",
@@ -179,8 +234,8 @@ const ROUTES = [
     path: "/hizmetler",
     title: "Asansör Sistemleri, Bakım & Revizyon Kataloğu | Stil Asansör",
     description:
-      "İnsan, yük/araç, panoramik cam, hastane sedye ve villa asansörleri kurulumu, 12 kabin kaplama alternatifi ve Hızlı TSE HYB bakım hizmetlerimiz.",
-    keywords: "stil asansör hizmetleri, mrl asansör modelleri, Hızlı asansör servisi, kabin tasarımları",
+      "İnsan, yük/araç, panoramik cam, hastane sedye ve villa asansörleri kurulumu, 12 kabin kaplama alternatifi ve hızlı TSE HYB bakım hizmetlerimiz.",
+    keywords: "stil asansör hizmetleri, mrl asansör modelleri, hızlı asansör servisi, kabin tasarımları",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
     geoPosition: "37.0422;35.2890",
@@ -194,7 +249,16 @@ const ROUTES = [
       { label: "Bakım & Servis", val: "4500+ Bakım Tecrübesi, Hızlı Mobil Acil Kurtarma" },
       { label: "Kabin Seçenekleri", val: "12 Paslanmaz İnox, Titanyum PVD, Cam & Laminat Tasarım" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Stil Asansör hangi tip asansörlerin kurulum ve bakımını yapıyor?",
+        a: "İnsan (yolcu), yük/araç, panoramik cam, hastane sedye ve villa/engelli asansörleri kurulumu ile tüm markalar için TSE HYB periyodik bakım ve EN 81-80 yeşil etiket revizyonu yapıyoruz.",
+      },
+      {
+        q: "Keşif ve avan proje hazırlığı ücretli mi?",
+        a: "Adana ve hizmet bölgelerimizdeki mevcut kuyu veya yeni şantiye ön keşifleri ve teknik reçete yönlendirmeleri ücretsizdir.",
+      },
+    ],
   },
   {
     path: "/urunler/insan-asansorleri",
@@ -245,7 +309,16 @@ const ROUTES = [
       { label: "Tonaj Aralığı", val: "1000 kg – 10.000 kg (Yük, Forklift, Araç & Monşarj)" },
       { label: "Tahrik Seçenekleri", val: "Çift Pistonlu Hidrolik veya Ağır Hizmet Elektrikli Halatlı" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Yük ve araç asansörlerinde hidrolik mi elektrikli halatlı sistem mi tercih edilmelidir?",
+        a: "Düşük ve orta seyir mesafeli ağır tonajlarda (1–10 ton) çift pistonlu hidrolik sistemler yüksek taşıma rijitliği sunar; çok katlı yüksek hızlı lojistik tesislerde ağır hizmet halatlı tahrik tercih edilir.",
+      },
+      {
+        q: "Forklift ile yüklenen platformlarda hangi güvenlik donanımları yer alır?",
+        a: "3 mm baklava sac taban, hidrolik hortum patlama valfi, tampon koruması ve kapı kilitleme güvenlik devreleri standart olarak planlanır.",
+      },
+    ],
   },
   {
     path: "/urunler/panoramik-asansorler",
@@ -268,7 +341,12 @@ const ROUTES = [
       { label: "Cam Güvenliği", val: "10+10 mm PVB Çift Lamine Temperli Güvenlik Camı (EN 81-20)" },
       { label: "Form Seçenekleri", val: "1 Cephe Camlı, Köşeli Çokgen ve 360° Dairesel Kapsül" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Panoramik cam asansörlerde hangi güvenlik camı kullanılır?",
+        a: "TS EN 81-20 uyumlu 10+10 mm PVB çift lamine temperli emniyet camı kullanılır; şeffaf, füme veya solar reflekte cam seçenekleri dış cephe ısı kontrolüne göre planlanır.",
+      },
+    ],
   },
   {
     path: "/urunler/sedye-asansorleri",
@@ -291,7 +369,12 @@ const ROUTES = [
       { label: "Kabin Ölçüsü", val: "110×210 cm (1600 kg) veya 140×240 cm (2000 kg)" },
       { label: "Özel Sistemler", val: "Antibakteriyel PVC Zemin, Sedye Çarpma Bandı, UPS Kurtarma" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Hastane sedye asansöründe minimum kabin ölçüsü nedir?",
+        a: "Standart sedye ve refakatçi geçişi için 1600 kg modelde 110×210 cm, yoğun bakım ve ekipman transferi için 2000 kg modelde 140×240 cm kabin ve 110–130 cm kapı genişliği önerilir.",
+      },
+    ],
   },
   {
     path: "/urunler/villa-engelli-asansorleri",
@@ -314,14 +397,19 @@ const ROUTES = [
       { label: "Besleme & Kapasite", val: "220V Ev Elektriği • 250–400 kg • Akülü Acil İniş" },
       { label: "Erişim Standardı", val: "TS EN 81-70 Kabartmalı Butonlar & 90×140 cm Platform" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Villa asansörü için derin kuyu kazılması gerekir mi?",
+        a: "Hayır. Kompakt Homelift ve engelli platform sistemleri yalnızca 10–15 cm kuyu dibi ve standart 220V ev elektriğiyle kurulabilir.",
+      },
+    ],
   },
   {
     path: "/urunler/bakim-ariza-servisi",
     title: "Hızlı Asansör Bakım & Acil Arıza Servisi (TSE HYB) | Stil Asansör",
     description:
       "4500+ bakım tecrübesiyle Adana geneli TSE HYB belgeli aylık periyodik asansör bakımı, orijinal yedek parça ve hızlı kurtarma servisi.",
-    keywords: "adana asansör bakımı, Hızlı asansör arıza, tse hyb yetkili asansör servisi",
+    keywords: "adana asansör bakımı, hızlı asansör arıza, tse hyb yetkili asansör servisi",
     geoRegion: "TR-01",
     geoPlacename: "Adana",
     geoPosition: "37.0422;35.2890",
@@ -329,7 +417,7 @@ const ROUTES = [
       { name: "Hizmetlerimiz", path: "/hizmetler" },
       { name: "Bakım & Arıza", path: "/urunler/bakim-ariza-servisi" },
     ],
-    h1: "Aylık TSE HYB Periyodik Bakım & Hızlı Arıza Müdahale Müdahalesi",
+    h1: "Aylık TSE HYB Periyodik Bakım & Hızlı Arıza Müdahalesi",
     summary:
       "Her marka asansör için yasal aylık 28 nokta koruyucu bakım kontrolü ve Adana genelinde hızlı mobil acil kurtarma hizmeti.",
     specsTitle: "Bakım Güvencesi",
@@ -337,7 +425,16 @@ const ROUTES = [
       { label: "Hizmet Kapsamı", val: "4500+ Bakım Tecrübesi • Marka Bağımsız Sözleşme" },
       { label: "Acil Çağrı Hatları", val: "(322) 224 16 16 • WhatsApp: 0544 675 16 51" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Asansör aylık periyodik bakımı neden yasal olarak zorunludur?",
+        a: "Asansör İşletme ve Bakım Yönetmeliği gereğince tescilli her asansörün ayda en az 1 kez TSE HYB sahibi yetkili firmaca kontrol edilmesi yasal zorunluluktur.",
+      },
+      {
+        q: "Arıza ve mahsur kalma çağrıları için hangi numaraya ulaşılmalı?",
+        a: "Mesai saatlerinde +90 (322) 224 16 16 merkez hattımızdan, acil arıza ve kurtarma yönlendirmeleri için +90 544 675 16 51 WhatsApp ve mobil hattımızdan ulaşabilirsiniz.",
+      },
+    ],
   },
   {
     path: "/urunler/revizyon-modernizasyon",
@@ -360,7 +457,16 @@ const ROUTES = [
       { label: "Güvenlik Kalemleri", val: "Kabin İç Kapısı, Boydan Fotosel, Çift Yönlü Regülatör, Pano" },
       { label: "Teslim Süresi", val: "2–7 İş Günü • A-Tipi Takip Muayene Refakati" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Kırmızı etiket alan asansörün revizyon süresi kaç gündür?",
+        a: "Mevzuat gereği kırmızı etiketli asansörlerin 60 gün içinde, sarı etiketli asansörlerin ise 120 gün içinde EN 81-80 standartlarına göre revize edilmesi zorunludur.",
+      },
+      {
+        q: "Revizyon sonrası tekrar muayene takibini Stil Asansör yapıyor mu?",
+        a: "Evet. Tüm emniyet kalemleri tamamlandıktan sonra A-Tipi muayene kuruluşu takip kontrolüne refakat ederek yeşil etiket sürecini sonuçlandırıyoruz.",
+      },
+    ],
   },
   {
     path: "/bolgeler",
@@ -380,7 +486,12 @@ const ROUTES = [
       { label: "Ana Üs", val: "Adana (Çukurova, Seyhan, Yüreğir, Sarıçam, Ceyhan, Kozan)" },
       { label: "Çevre İller", val: "Mersin, Osmaniye, Hatay, Gaziantep, Kayseri & Niğde" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Stil Asansör hangi illerde hizmet veriyor?",
+        a: "Merkezimiz Adana (Çukurova) olmak üzere Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde illerinde montaj, bakım ve modernizasyon hizmeti veriyoruz.",
+      },
+    ],
   },
   {
     path: "/bolgeler/adana-asansor-firmasi",
@@ -429,7 +540,12 @@ const ROUTES = [
       "Mersin sahil ikliminin korozyon etkisine tam dayanıklı AISI 304 paslanmaz kabinler ve 1.6–2.0 m/sn yüksek katlı grup asansör çözümleri.",
     specsTitle: "Mersin Bölge Özellikleri",
     specs: [{ label: "Koruma Normu", val: "IP54 Nem Koruması & AISI 304 Paslanmaz Çelik Kabin" }],
-    faqs: [],
+    faqs: [
+      {
+        q: "Mersin sahil iklimi için hangi kabin ve malzeme önerilir?",
+        a: "Yüksek nem ve tuzlu hava korozyonuna karşı AISI 304 paslanmaz çelik kabin ve IP54 korumalı ekipmanlar önerilmektedir.",
+      },
+    ],
   },
   {
     path: "/bolgeler/osmaniye-asansor-montaj",
@@ -449,7 +565,12 @@ const ROUTES = [
       "EN 81-77 sismik sensörlü konut asansörleri, müteahhit şantiye çözümleri ve Osmaniye OSB sanayi yük platformları.",
     specsTitle: "Osmaniye Bölge Özellikleri",
     specs: [{ label: "Sismik Güvence", val: "EN 81-77 Deprem Sensörü & UPS Katta Bırakma Ünitesi" }],
-    faqs: [],
+    faqs: [
+      {
+        q: "Osmaniye projelerinde deprem güvenliği nasıl sağlanır?",
+        a: "EN 81-77 sismik sensörlü kontrol sistemleri, takviyeli ray bağlantıları ve elektrik kesintisinde UPS katta bırakma ünitesi uygulanır.",
+      },
+    ],
   },
   {
     path: "/bolgeler/hatay-asansor-revizyon",
@@ -469,7 +590,12 @@ const ROUTES = [
       "Antakya, İskenderun ve Dörtyol'da yeni inşa edilen konut, kamu ve liman tesislerine takviyeli ray kılavuzlu EN 81-20 & EN 81-77 asansör sistemleri.",
     specsTitle: "Hatay Bölge Özellikleri",
     specs: [{ label: "Güvenlik Normu", val: "TS EN 81-20 & EN 81-77 Sismik Dayanım Paketi" }],
-    faqs: [],
+    faqs: [
+      {
+        q: "Hatay ve İskenderun'da hangi asansör standartları önceliklidir?",
+        a: "Yeni konut ve kamu binalarında TS EN 81-20 ile birlikte EN 81-77 sismik koruma paketi ve sahil nem dayanımı uygulanır.",
+      },
+    ],
   },
   {
     path: "/bolgeler/gaziantep-asansor-servisi",
@@ -489,7 +615,12 @@ const ROUTES = [
       "Sanayi kuruluşlarına ağır yük forklift/palet asansörleri ve yüksek hızlı ticari asansör kurulumları.",
     specsTitle: "Gaziantep Endüstri Çözümleri",
     specs: [{ label: "Sanayi Kapasitesi", val: "2000 – 10.000 kg Çift Halat & Hidrolik Yük Asansörleri" }],
-    faqs: [],
+    faqs: [
+      {
+        q: "Gaziantep Başpınar OSB fabrikaları için hangi kapasiteler kuruluyor?",
+        a: "2000 kg ile 10.000 kg arası ağır hizmet hidrolik ve halatlı forklift/palet yük asansörleri projelendirilmektedir.",
+      },
+    ],
   },
   {
     path: "/bolgeler/kayseri-asansor-sistemleri",
@@ -509,7 +640,12 @@ const ROUTES = [
       "Kış şartlarına dayanıklı karter ısıtmalı hidrolik sistemler ve çok daireli Talas/Melikgazi kuleleri için grup kumandalı 1.6–2.0 m/sn MRL çözümler.",
     specsTitle: "Kayseri Teknik Standart",
     specs: [{ label: "Grup & İklim", val: "Dubleks/Tripleks Grup Kumanda & Soğuk İklim Koruması" }],
-    faqs: [],
+    faqs: [
+      {
+        q: "Kayseri soğuk iklim koşullarına karşı hangi teknik önlemler alınır?",
+        a: "Hidrolik sistemlerde karter ısıtıcılar ve yüksek katlı Talas/Melikgazi projelerinde dubleks/tripleks grup kumandalı 1.6–2.0 m/sn MRL sürücüler kullanılır.",
+      },
+    ],
   },
   {
     path: "/bolgeler/nigde-asansor-hizmetleri",
@@ -529,7 +665,12 @@ const ROUTES = [
       "Adana–Niğde otoyol bağlantısıyla hızlı ekip desteği, müstakil villa Homelift çözümleri ve apartman revizyon hizmetleri.",
     specsTitle: "Niğde Hizmet Paketi",
     specs: [{ label: "Kapsam", val: "Konut MRL, 220V Villa Homelift, Bakım & EN 81-80 Revizyon" }],
-    faqs: [],
+    faqs: [
+      {
+        q: "Niğde ve Bor bölgesinde hangi hizmetleri sağlıyorsunuz?",
+        a: "Adana–Niğde otoyol bağlantısıyla konut MRL montajı, 220V villa Homelift kurulumu, aylık bakım ve EN 81-80 yeşil etiket revizyonu sunuyoruz.",
+      },
+    ],
   },
   {
     path: "/rehber",
@@ -550,7 +691,20 @@ const ROUTES = [
       { label: "13 Kişi (1000 kg)", val: "Net Kuyu min 210×220 cm • 100 cm Merkezi Kapı" },
       { label: "Etiket Süreleri", val: "Kırmızı Etiket: 60 Gün • Sarı Etiket: 120 Gün Onarım Süresi" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Kırmızı, sarı, mavi ve yeşil asansör etiketlerinin yasal anlamları nelerdir?",
+        a: "Yeşil etiket uygunluğu, mavi etiket hafif kusuru ifade eder. Sarı etiket (Kusurlu) 120 gün içinde onarım gerektirir. Kırmızı etiket (Güvensiz) ise kullanıma kapatılır ve 60 gün içinde EN 81-80 revizyonu yapılmalıdır.",
+      },
+      {
+        q: "630 kg (8 kişilik) asansör için standart net kuyu ölçüsü kaç cm olmalıdır?",
+        a: "Tek kapılı MRL dişlisiz 630 kg konut asansörlerinde standart betonarme net kuyu iç ölçüsü minimum 175×185 cm, kuyu dibi derinliği min 115 cm ve son kat yüksekliği min 350 cm planlanmalıdır.",
+      },
+      {
+        q: "Asansör periyodik bakımı her ay yapılmazsa ne olur?",
+        a: "Asansör İşletme ve Bakım Yönetmeliği gereği aylık bakım yapılmaması halinde can güvenliği riskinin yanı sıra bina yöneticisi hukuki açıdan sorumlu tutulur ve yıllık A-Tipi muayenede kusur yazılır.",
+      },
+    ],
   },
   {
     path: "/projeler",
@@ -595,23 +749,28 @@ const ROUTES = [
   },
   {
     path: "/hakkimizda",
-    title: "Hakkımızda & Kurumsal | Stil Asansör — Adana",
+    title: "Hakkımızda & Kurumsal | STİLL ASANSÖRLERİ® (1972'den Günümüze)",
     description:
-      "20+ yıllık sektörel deneyim, 300+ müşteri, 100+ sıfır kurulum ve 4500+ bakım tecrübesiyle Adana Çukurova merkezli Stil Asansör kurumsal bilgileri.",
-    keywords: "stil asansör hakkında, adana stil asansörleri kurumsal, tse hyb ce belgeleri",
+      "Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®; 300+ müşteri, 100+ kurulum ve 4500+ bakım tecrübesiyle Adana Çukurova merkezli hizmet verir.",
+    keywords: "stil asansör hakkında, adana stil asansörleri kurumsal, tse hyb ce belgeleri, 1972 stil asansör",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
     geoPosition: "37.0422;35.2890",
     breadcrumbs: [{ name: "Hakkımızda / Kurumsal", path: "/hakkimizda" }],
-    h1: "Stil Asansör: 20+ Yıllık Mühendislik & Güven Tarihi",
+    h1: "STİLL Asansörleri®: 1972'den Günümüze Mühendislik & Güven Tarihi",
     summary:
-      "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana merkezimizde kalite, dürüstlük ve önce insan sağlığı ilkeleriyle hizmet veriyoruz.",
+      "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana merkezimizde yarım asrı aşan marka geçmişimizle kalite, dürüstlük ve önce insan sağlığı ilkeleriyle hizmet veriyoruz.",
     specsTitle: "Kurumsal Bilgiler",
     specs: [
-      { label: "Deneyim & Hacim", val: "20+ Yıl • 15.000+ Saat • 4500+ Bakım • 100+ Kurulum" },
+      { label: "Marka Geçmişi & Hacim", val: "Kuruluş 1972 • 15.000+ Saat • 4500+ Bakım • 100+ Kurulum" },
       { label: "E-Posta & Hat", val: "info@stilasansor.com.tr • +90 (322) 224 16 16" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "STİLL Asansörleri ne zaman kuruldu ve merkezi nerededir?",
+        a: "Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®, günümüzde Çukurova / Adana merkez ofisinden Türkiye geneline hizmet vermektedir.",
+      },
+    ],
   },
   {
     path: "/iletisim",
@@ -632,7 +791,12 @@ const ROUTES = [
       { label: "Merkez & WhatsApp", val: "+90 (322) 224 16 16 • +90 544 675 16 51" },
       { label: "E-Posta", val: "info@stilasansor.com.tr" },
     ],
-    faqs: [],
+    faqs: [
+      {
+        q: "Stil Asansör çalışma saatleri ve iletişim bilgileri nelerdir?",
+        a: "Hafta içi ve Cumartesi 08:30–18:30 saatleri arasında Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana adresimizden, +90 (322) 224 16 16 sabit hattımızdan ve +90 544 675 16 51 WhatsApp hattımızdan ulaşabilirsiniz.",
+      },
+    ],
   },
   {
     path: "/siparis-takip",
@@ -732,7 +896,7 @@ const ROUTES = [
     ],
     h1: "Otel & Turizm Tesisleri (Royalton • Sürmeli • Taşköprü • Airport Otel)",
     summary:
-      "Konaklama tesislerinde sessiz MRL konforu, Altın PVD / cam panoramik kabinler ve Hızlı teknik servis desteği.",
+      "Konaklama tesislerinde sessiz MRL konforu, Altın PVD / cam panoramik kabinler ve hızlı teknik servis desteği.",
     specsTitle: "Otel Referansları",
     specs: [{ label: "Oteller", val: "Royalton Hotel, Sürmeli Otel, Taşköprü Otel & Airport Otel" }],
     faqs: [],
@@ -843,7 +1007,7 @@ function buildSemanticHTML(route) {
           <h1 style="font-size:2.25rem;font-weight:800;color:#0f172a;letter-spacing:-0.03em;margin-top:0.25rem;line-height:1.2;">
             ${route.h1}
           </h1>
-          <p style="font-size:1.15rem;color:#475569;margin-top:1rem;max-width:900px;">
+          <p class="geo-summary" style="font-size:1.15rem;color:#475569;margin-top:1rem;max-width:900px;">
             ${route.summary}
           </p>
         </header>
@@ -851,6 +1015,8 @@ function buildSemanticHTML(route) {
         ${specsMarkup}
 
         ${faqsMarkup}
+
+        ${buildRelatedLinksMarkup(route)}
       </article>
 
       <section class="prerender-cta" style="margin-top:3.5rem;padding:2.5rem;background:#0f172a;border-radius:1rem;color:#ffffff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
@@ -908,8 +1074,62 @@ function buildSemanticHTML(route) {
   `;
 }
 
+function getRelatedLinks(route) {
+  if (route.path.startsWith("/urunler/")) {
+    return [
+      { href: "/hesaplama", label: "Online Keşif & Teklif Hesaplama" },
+      { href: "/rehber", label: "Kuyu Ölçüleri & Etiket Rehberi" },
+      { href: "/hizmetler", label: "Tüm Asansör Sistemleri" },
+      { href: "/bolgeler/adana-asansor-firmasi", label: "Adana Asansör Hizmetleri" },
+      { href: "/projeler", label: "300+ Referans Projeler" },
+    ];
+  }
+  if (route.path.startsWith("/bolgeler/")) {
+    return [
+      { href: "/urunler/insan-asansorleri", label: "İnsan (Yolcu) Asansörleri" },
+      { href: "/urunler/yuk-asansorleri", label: "Yük & Araç Asansörleri" },
+      { href: "/urunler/bakim-ariza-servisi", label: "Periyodik Bakım & Arıza Servisi" },
+      { href: "/urunler/revizyon-modernizasyon", label: "Yeşil Etiket Revizyon" },
+      { href: "/bolgeler", label: "7 İl Hizmet Ağımız" },
+    ];
+  }
+  return [
+    { href: "/hizmetler", label: "Asansör Sistemleri & Bakım" },
+    { href: "/bolgeler", label: "7 İl Hizmet Ağımız" },
+    { href: "/rehber", label: "Mevzuat & 105+ GEO Rehberi" },
+    { href: "/hesaplama", label: "Online Keşif & Teklif Robotu" },
+    { href: "/projeler", label: "Referans Projeler" },
+  ];
+}
+
+function buildRelatedLinksMarkup(route) {
+  const links = getRelatedLinks(route).filter((l) => l.href !== route.path);
+  return `<nav aria-label="İlgili Sayfalar" class="prerender-related" style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
+    <h2 style="font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:0.85rem;">İlgili Sayfalar ve Hızlı Bağlantılar</h2>
+    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0.65rem;">
+      ${links
+        .map(
+          (l) =>
+            `<li><a href="${l.href}" style="display:inline-block;padding:0.45rem 0.9rem;border:1px solid #cbd5e1;border-radius:9999px;color:#0369a1;text-decoration:none;font-size:0.875rem;font-weight:600;background:#f8fafc;">${l.label}</a></li>`
+        )
+        .join("")}
+    </ul>
+  </nav>`;
+}
+
 function buildJSONLDSchemas(route) {
   const canonicalUrl = `${BASE_URL}${route.path === "/" ? "/" : route.path}`;
+  const pageType =
+    route.path === "/hizmetler" || route.path === "/bolgeler" || route.path === "/projeler"
+      ? "CollectionPage"
+      : route.path === "/hakkimizda"
+      ? "AboutPage"
+      : route.path === "/iletisim"
+      ? "ContactPage"
+      : route.path === "/rehber"
+      ? "TechArticle"
+      : "WebPage";
+
   const schemas = [
     {
       "@type": "WebSite",
@@ -926,20 +1146,64 @@ function buildJSONLDSchemas(route) {
     },
     ORGANIZATION_BASE_SCHEMA,
     {
-      "@type": "WebPage",
+      "@type": pageType,
       "@id": `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: route.title,
+      ...(pageType === "TechArticle"
+        ? {
+            headline: route.h1,
+            author: { "@id": `${BASE_URL}/#organization` },
+            publisher: { "@id": `${BASE_URL}/#organization` },
+            image: DEFAULT_IMAGE,
+          }
+        : {}),
       description: route.description,
+      dateModified: LAST_MODIFIED_DATE,
       inLanguage: "tr",
       isPartOf: { "@id": `${BASE_URL}/#website` },
       about: { "@id": `${BASE_URL}/#organization` },
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: ["h1", ".prerender-specs", ".prerender-faqs"],
+        cssSelector: ["h1", ".geo-summary", ".prerender-specs", ".prerender-faqs"],
       },
     },
   ];
+
+  if (route.path === "/hizmetler") {
+    schemas.push({
+      "@type": "ItemList",
+      name: "Stil Asansör Sistem ve Servis Listesi",
+      itemListElement: ROUTES.filter((r) => r.path.startsWith("/urunler/")).map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: r.h1,
+        url: `${BASE_URL}${r.path}`,
+      })),
+    });
+  } else if (route.path === "/bolgeler") {
+    schemas.push({
+      "@type": "ItemList",
+      name: "Stil Asansör 7 İl Hizmet Ağı",
+      itemListElement: ROUTES.filter((r) => r.path.startsWith("/bolgeler/")).map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: r.h1,
+        url: `${BASE_URL}${r.path}`,
+      })),
+    });
+  } else if (route.path === "/projeler") {
+    schemas.push({
+      "@type": "ItemList",
+      name: "Stil Asansör Referans Sektörleri",
+      itemListElement: ROUTES.filter((r) => r.path.startsWith("/projeler/")).map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: r.h1,
+        url: `${BASE_URL}${r.path}`,
+      })),
+    });
+  }
 
   if (route.breadcrumbs && route.breadcrumbs.length > 0) {
     schemas.push({
@@ -985,7 +1249,16 @@ function buildJSONLDSchemas(route) {
     });
   }
 
-  if (route.path.startsWith("/urunler/")) {
+  if (route.path === "/urunler/bakim-ariza-servisi" || route.path === "/urunler/revizyon-modernizasyon" || route.path.startsWith("/bolgeler/")) {
+    schemas.push(
+      buildPrerenderServiceSchema({
+        name: route.h1,
+        description: route.description,
+        category: route.h1,
+        url: canonicalUrl,
+      })
+    );
+  } else if (route.path.startsWith("/urunler/")) {
     schemas.push(
       buildPrerenderProductSchema({
         name: route.h1,

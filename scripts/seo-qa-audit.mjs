@@ -15,6 +15,9 @@ const BASE_URL = "https://www.stilasansor.com.tr";
 const FORBIDDEN_UNVERIFIED_REGEX =
   /yetkili\s*(?:üretici\s*)?bayi|resmi\s*yetkili|authorized\s*dealer|aggregaterating/i;
 
+const FORBIDDEN_COPY_REGRESSION_REGEX =
+  /müdahale\s+müdahalesi|20\+\s*yıllık|20\+\s*yıl\b/i;
+
 const failures = [];
 const warnings = [];
 const passes = [];
@@ -148,8 +151,21 @@ function auditHtmlFiles() {
       const match = html.match(FORBIDDEN_UNVERIFIED_REGEX);
       fail(`${route}: Doğrulanmamış ifade tespit edildi: "${match?.[0]}"`);
     }
+
+    if (FORBIDDEN_COPY_REGRESSION_REGEX.test(html)) {
+      const match = html.match(FORBIDDEN_COPY_REGRESSION_REGEX);
+      fail(`${route}: Tutarsız/hatalı metin kalıntısı tespit edildi: "${match?.[0]}"`);
+    }
+
+    if (!/property=["']og:image:width["']\s+content=["']1200["']/i.test(html) || !/property=["']og:image:height["']\s+content=["']630["']/i.test(html)) {
+      fail(`${route}: og:image:width/height (1200x630) meta etiketleri eksik.`);
+    }
+
+    if (!/class=["']geo-summary["']/i.test(html)) {
+      fail(`${route}: Speakable uyumlu .geo-summary sınıfı eksik.`);
+    }
   }
-  pass(`Prerender kontrolü: ${expectedRoutes.length} kamusal rota benzersiz title, H1=1, canonical, hreflang ve geçerli JSON-LD ile doğrulandı.`);
+  pass(`Prerender kontrolü: ${expectedRoutes.length} kamusal rota benzersiz title, H1=1, canonical, hreflang, OG 1200x630, geo-summary ve geçerli JSON-LD ile doğrulandı.`);
 
   // /admin/index.html check
   const adminHtmlPath = path.join(distDir, "admin", "index.html");
@@ -218,8 +234,12 @@ function auditSitemapAndCrawlers() {
   }
   if (FORBIDDEN_UNVERIFIED_REGEX.test(sitemap)) {
     fail("public/sitemap.xml içinde doğrulanmamış yetkili bayi ifadesi bulundu.");
+  } else if (!/xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/i.test(sitemap) || !/<xhtml:link\s+rel="alternate"\s+hreflang="en"/i.test(sitemap)) {
+    fail("public/sitemap.xml içinde xhtml:link hreflang tanımları eksik.");
+  } else if (!/2026-12-\d{2}/.test(sitemap)) {
+    fail("public/sitemap.xml lastmod güncel değil (2026-12-XX bekleniyor).");
   } else {
-    pass(`public/sitemap.xml (${locs.length} URL) kanonik alan adı ve temiz meta açısından doğrulandı.`);
+    pass(`public/sitemap.xml (${locs.length} URL) kanonik alan adı, güncel lastmod ve xhtml hreflang açısından doğrulandı.`);
   }
 
   for (const fname of ["robots.txt", "llms.txt", "llms-full.txt", "ai.txt"]) {
@@ -235,8 +255,46 @@ function auditSitemapAndCrawlers() {
     if (fname === "robots.txt" && !/Disallow:\s*\/admin/i.test(content)) {
       fail("public/robots.txt içinde 'Disallow: /admin' eksik.");
     }
+    if (fname === "ai.txt" && !/Gaziantep/i.test(content)) {
+      fail("public/ai.txt Service-Regions alanında Gaziantep eksik.");
+    }
   }
   pass("robots.txt, llms.txt, llms-full.txt ve ai.txt tarayıcı ve yapay zeka uyumu doğrulandı.");
+
+  const entityPath = path.join(publicDir, "entity.jsonld");
+  if (!fs.existsSync(entityPath)) {
+    fail("public/entity.jsonld eksik.");
+  } else {
+    const entity = JSON.parse(readUtf8(entityPath));
+    const org = (entity["@graph"] || []).find((n) => n["@id"] === `${BASE_URL}/#organization`);
+    if (!org) {
+      fail("public/entity.jsonld içinde #organization düğümü eksik.");
+    } else {
+      if (!Array.isArray(org.areaServed) || org.areaServed.length < 7) {
+        fail("public/entity.jsonld içinde areaServed (>=7 bölge) eksik.");
+      }
+      if (!org.hasOfferCatalog) {
+        fail("public/entity.jsonld içinde hasOfferCatalog eksik.");
+      }
+      if (Array.isArray(org.sameAs) && org.sameAs.some((u) => u === `${BASE_URL}/` || u === BASE_URL)) {
+        fail("public/entity.jsonld sameAs alanında self-URL bulunmamalı.");
+      }
+      if (org.logo?.width !== 680 || org.logo?.height !== 257) {
+        fail(`public/entity.jsonld logo boyutları 680x257 olmalı (bulunan: ${org.logo?.width}x${org.logo?.height}).`);
+      }
+      pass("public/entity.jsonld areaServed, hasOfferCatalog, temiz sameAs ve 680x257 logo boyutlarıyla doğrulandı.");
+    }
+  }
+
+  const heroPath = path.join(publicDir, "assets", "stilasansor-hero.jpg");
+  if (fs.existsSync(heroPath)) {
+    const size = fs.statSync(heroPath).size;
+    if (size > 250 * 1024) {
+      fail(`public/assets/stilasansor-hero.jpg çok büyük (${Math.round(size / 1024)} KB > 250 KB).`);
+    } else {
+      pass(`public/assets/stilasansor-hero.jpg optimize (${Math.round(size / 1024)} KB <= 250 KB).`);
+    }
+  }
 }
 
 function loadTsModule(relPath) {

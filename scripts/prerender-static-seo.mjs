@@ -25,9 +25,15 @@ if (fs.existsSync(sitemapPath)) {
   const sitemapUrls = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].trim());
   const routePaths = new Set(ROUTES.map((r) => `${BASE_URL}${r.path === "/" ? "/" : r.path}`));
 
+  const sitemapUrlSet = new Set(sitemapUrls);
   for (const url of sitemapUrls) {
     if (!routePaths.has(url)) {
       console.warn(`[Static SEO Prerender Uyarı] Sitemap URL'si rota tablosunda bulunamadı: ${url}`);
+    }
+  }
+  for (const url of routePaths) {
+    if (!sitemapUrlSet.has(url)) {
+      console.warn(`[Static SEO Prerender Uyarı] Prerender rotası sitemap.xml içinde eksik: ${url}`);
     }
   }
 }

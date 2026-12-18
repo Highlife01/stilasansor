@@ -1,4 +1,5 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import NotFound from "@/pages/NotFound";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { SEO } from "@/components/SEO";
@@ -25,7 +26,7 @@ export default function BolgeDetay() {
   const region = getRegionBySlug(slug);
 
   if (!region) {
-    return <Navigate to="/bolgeler" replace />;
+    return <NotFound />;
   }
 
   const otherRegions = REGIONS_DATA.filter((r) => r.slug !== region.slug);
@@ -153,7 +154,7 @@ export default function BolgeDetay() {
               <ShieldCheck className="h-4 w-4" /> Neden {region.city} Projelerinde Stil Asansör?
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
-              20+ Yıllık Mühendislik Kalitesiyle {region.city} Projelerine Çözüm Ortağınız
+              1972&apos;den Günümüze Mühendislik Kalitesiyle {region.city} Projelerine Çözüm Ortağınız
             </h2>
             <ul className="space-y-3.5 pt-2">
               {region.highlights.map((item, i) => (

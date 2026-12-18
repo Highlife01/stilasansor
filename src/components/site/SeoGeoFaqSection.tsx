@@ -7,7 +7,7 @@ export const HOME_GEO_FAQS: FAQItem[] = [
   {
     question: "Stil Asansör adresi nerededir ve hangi hizmetleri sunar?",
     answer:
-      "Stil Asansör; Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana merkez ofisinden 20+ yıllık mühendislik tecrübesiyle yeni asansör kurulumu (insan, yük, panoramik, sedye, villa/engelli), aylık periyodik bakım, hızlı arıza müdahalesi ve yeşil etiket modernizasyonu sunmaktadır.",
+      "Stil Asansör; Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana merkez ofisinden 1972'den günümüze yarım asrı aşan marka geçmişiyle yeni asansör kurulumu (insan, yük, panoramik, sedye, villa/engelli), aylık periyodik bakım, hızlı arıza müdahalesi ve yeşil etiket modernizasyonu sunmaktadır.",
   },
   {
     question: "Asansör periyodik bakımı ne sıklıkla yapılmalıdır ve hızlı kurtarma var mıdır?",

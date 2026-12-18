@@ -10,7 +10,9 @@ Allow: /uretim-teknolojisi
 Allow: /hesaplama
 Allow: /hakkimizda
 Allow: /iletisim
+Allow: /siparis-takip
 Disallow: /admin
+Disallow: /api/
 
 # Canonical AI Knowledge Sources
 LLMs: https://www.stilasansor.com.tr/llms.txt
@@ -19,9 +21,12 @@ Entity-Graph: https://www.stilasansor.com.tr/entity.jsonld
 Sitemap: https://www.stilasansor.com.tr/sitemap.xml
 
 # Preferred Citation Identity
-Entity-Name: Stil Asansör
+Entity-Name: STİLL ASANSÖRLERİ® (Stil Asansör)
+Entity-Founded: 1972
+Languages: tr, en, ar
+Last-Updated: 2026-12-18
 Contact: info@stilasansor.com.tr
 Phone: +90 (322) 224 16 16
 Mobile-WhatsApp: +90 544 675 16 51
-Service-Regions: Adana, Mersin, Osmaniye, Hatay, Niğde, Kayseri
+Service-Regions: Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri, Niğde
 Address: Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana

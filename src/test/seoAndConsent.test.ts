@@ -69,6 +69,9 @@ describe("2. Search Engine Verification & Hreflang", () => {
     expect(indexContent).toContain("stilasansor.firebaseapp.com");
     expect(indexContent).toContain('"https://www.stilasansor.com.tr"');
     expect(indexContent).toContain("window.location.replace(");
+    expect(indexContent).toContain('"/gaziantep-asansor": "/bolgeler/gaziantep-asansor-servisi"');
+    expect(indexContent).toContain('property="og:image:width" content="1200"');
+    expect(indexContent).toContain('property="og:image:height" content="630"');
     expect(indexContent).not.toContain('hreflang="de"');
     expect(indexContent).not.toContain('hreflang="ru"');
     expect(indexContent).not.toMatch(/acarpen|firatpen|pimapen|winsa/i);
@@ -118,7 +121,12 @@ describe("4. International SEO & GEO (AI Search Engines)", () => {
     expect(fullContent).toContain("+90 (322) 224 16 16");
     expect(fullContent).toContain("+90 544 675 16 51");
     expect(fullContent).toContain("EN 81-20");
+    expect(fullContent).toContain("Gaziantep");
     expect(fullContent).not.toMatch(/acarpen|firatpen|winsa|pimapen/i);
+
+    const aiContent = fs.readFileSync(aiTxtPath, "utf-8");
+    expect(aiContent).toContain("Gaziantep");
+    expect(aiContent).toContain("Entity-Founded: 1972");
   });
 
   it("robots.txt should permit AI search crawlers (GEO) and reference llms.txt & ai.txt", () => {
@@ -169,13 +177,14 @@ describe("4. International SEO & GEO (AI Search Engines)", () => {
     const content = fs.readFileSync(sitemapPath, "utf-8");
     const locs = [...content.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 
-    expect(locs.length).toBeGreaterThanOrEqual(27);
+    expect(locs.length).toBeGreaterThanOrEqual(29);
     expect(locs.every((u) => u.startsWith("https://www.stilasansor.com.tr/"))).toBe(true);
     expect(content).toContain("<loc>https://www.stilasansor.com.tr/</loc>");
     expect(content).toContain("<loc>https://www.stilasansor.com.tr/hesaplama</loc>");
     expect(content).toContain("<loc>https://www.stilasansor.com.tr/urunler/insan-asansorleri</loc>");
     expect(content).toContain("<loc>https://www.stilasansor.com.tr/bolgeler/adana-asansor-firmasi</loc>");
-    expect(content).toMatch(/2026-11-\d{2}/);
+    expect(content).toContain('xhtml:link rel="alternate" hreflang="en"');
+    expect(content).toMatch(/2026-12-\d{2}/);
     expect(content).not.toMatch(/acarpen/i);
   });
 
@@ -186,6 +195,14 @@ describe("4. International SEO & GEO (AI Search Engines)", () => {
     const json = JSON.parse(content);
     expect(json["@context"]).toBe("https://schema.org");
     expect(content).toContain("https://www.stilasansor.com.tr/");
+    const org = json["@graph"].find(
+      (node: { "@id"?: string }) => node["@id"] === "https://www.stilasansor.com.tr/#organization"
+    );
+    expect(org.areaServed.length).toBeGreaterThanOrEqual(7);
+    expect(org.hasOfferCatalog).toBeDefined();
+    expect(org.logo.width).toBe(680);
+    expect(org.logo.height).toBe(257);
+    expect(org.sameAs).not.toContain("https://www.stilasansor.com.tr/");
     expect(content).not.toMatch(/acarpen/i);
   });
 
@@ -311,6 +328,11 @@ describe("6. SEO + GEO Master Audit, Keyword Strategy & CRO Conversion Gating", 
     const homeHtml = fs.readFileSync(homeHtmlPath, "utf-8");
     expect(homeHtml).not.toMatch(/yetkili\s*(?:üretici\s*)?bayi/i);
     expect(homeHtml).not.toContain("AggregateRating");
+    expect(homeHtml).not.toMatch(/müdahale\s+müdahalesi|20\+\s*yıl/i);
+    expect(homeHtml).toContain("Gaziantep");
+
+    const heroAssetPath = path.resolve(__dirname, "../../public/assets/stilasansor-hero.jpg");
+    expect(fs.statSync(heroAssetPath).size).toBeLessThan(250 * 1024);
   });
 
   it("CRO conversionTracker forwards to GA only with consent and never stores counters locally", () => {

@@ -40,7 +40,7 @@ E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
 5. VİLLA (HOMELİFT) & ENGELLİ ERİŞİM PLATFORMLARI
 - Minimum 10-15 cm Kuyu Dibi • 220V Ev Elektriği • EN 81-70 / 81-41 Uyumlu
 
-6. Hızlı PERİYODİK BAKIM, ARIZA & YEŞİL ETİKET REVİZYONU
+6. PERİYODİK BAKIM, HIZLI ARIZA & YEŞİL ETİKET REVİZYONU
 - TSE HYB Yetkili Aylık 28 Nokta Kontrol • Hızlı Acil Kurtarma
 - Kırmızı ve Sarı Etiket Eksiklerinin TS EN 81-80 Kapsamında Giderilmesi
 ====================================================================`;
@@ -62,7 +62,7 @@ E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
     <main className="min-h-screen bg-slate-50 text-slate-900 pt-28 lg:pt-32">
       <SEO
         title="Asansör Sistemleri, Bakım & Yeşil Etiket Hizmetleri | Stil Asansör Adana"
-        description="Stil Asansör hizmet kataloğu: İnsan (Yolcu), Yük/Araç, Panoramik, Hastane Sedye ve Villa asansörleri kurulumu ile Hızlı TSE HYB bakım ve EN 81-80 yeşil etiket revizyonu."
+        description="Stil Asansör hizmet kataloğu: İnsan (Yolcu), Yük/Araç, Panoramik, Hastane Sedye ve Villa asansörleri kurulumu ile hızlı TSE HYB bakım ve EN 81-80 yeşil etiket revizyonu."
         canonicalPath="/hizmetler"
         schemaType="CollectionPage"
         breadcrumbs={[{ name: "Hizmetlerimiz", path: "/hizmetler" }]}

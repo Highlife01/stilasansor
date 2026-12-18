@@ -331,7 +331,7 @@ export default function Hesaplama() {
     const footerDiv = doc.createElement("div");
     footerDiv.className = "footer";
     footerDiv.textContent =
-      "Stil Asansör — TS EN 81-20 & EN 81-80 standartlarında montaj, revizyon ve TSE HYB Hızlı periyodik bakım. WhatsApp: 0544 675 16 51 | info@stilasansor.com.tr";
+      "Stil Asansör — TS EN 81-20 & EN 81-80 standartlarında montaj, revizyon ve TSE HYB aylık periyodik bakım. WhatsApp: 0544 675 16 51 | info@stilasansor.com.tr";
     body.appendChild(footerDiv);
 
     printWin.focus();

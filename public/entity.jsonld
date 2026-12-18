@@ -32,18 +32,23 @@
       "logo": {
         "@type": "ImageObject",
         "url": "https://www.stilasansor.com.tr/assets/stilasansor-logo.png",
-        "width": 512,
-        "height": 220
+        "width": 680,
+        "height": 257
       },
-      "image": "https://www.stilasansor.com.tr/assets/stilasansor-hero.jpg",
-      "description": "Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®, Adana merkezli olarak Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB, Mersin, Osmaniye, Hatay, Niğde ve Kayseri ile Türkiye genelinde montaj, imalat, aylık TSE HYB periyodik bakım ve TS EN 81-80 modernizasyon hizmeti sunar.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.stilasansor.com.tr/assets/stilasansor-hero.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "description": "Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®, Adana merkezli olarak Çukurova, Seyhan, Sarıçam, Yüreğir, Ceyhan, Adana OSB, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde ile Türkiye genelinde montaj, imalat, aylık TSE HYB periyodik bakım ve TS EN 81-80 modernizasyon hizmeti sunar.",
       "telephone": "+90 322 224 16 16",
       "email": "info@stilasansor.com.tr",
       "priceRange": "₺₺",
       "inLanguage": ["tr", "en", "ar"],
+      "knowsLanguage": ["tr", "en", "ar"],
       "hasMap": "https://www.google.com/maps?q=37.0422,35.2890",
       "sameAs": [
-        "https://www.stilasansor.com.tr/",
         "https://www.facebook.com/stilhas",
         "https://www.instagram.com/stillasansorleri/",
         "https://www.youtube.com/channel/UCNdXrxx9-HmfZKTSRyH9tOA"
@@ -55,6 +60,47 @@
         "TSE HYB Aylık Periyodik Bakım ve Arıza Servisi",
         "Hastane Sedye, Yük, Araç, Villa ve Engelli Asansörleri"
       ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Stil Asansör — Adana Asansör Sistemleri, Bakım & Revizyon Kataloğu",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "İnsan (Yolcu) Asansörleri (EN 81-20 MRL & VVVF)",
+            "url": "https://www.stilasansor.com.tr/urunler/insan-asansorleri"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Yük & Araç Asansörleri (1000–10000 kg)",
+            "url": "https://www.stilasansor.com.tr/urunler/yuk-asansorleri"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Panoramik Lamine Cam Asansör Sistemleri",
+            "url": "https://www.stilasansor.com.tr/urunler/panoramik-asansorler"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Sedye & Hijyenik Hastane Asansörleri",
+            "url": "https://www.stilasansor.com.tr/urunler/sedye-asansorleri"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Villa (Homelift) & Engelli Platform Asansörleri",
+            "url": "https://www.stilasansor.com.tr/urunler/villa-engelli-asansorleri"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Periyodik Asansör Bakım & Hızlı Acil Kurtarma Servisi",
+            "url": "https://www.stilasansor.com.tr/urunler/bakim-ariza-servisi"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Yeşil Etiket Odaklı Asansör Revizyon & Kabin Modernizasyonu",
+            "url": "https://www.stilasansor.com.tr/urunler/revizyon-modernizasyon"
+          }
+        ]
+      },
       "hasCredential": [
         { "@type": "EducationalOccupationalCredential", "credentialCategory": "TSE Hizmet Yeterlilik Belgesi (TSE HYB)" },
         { "@type": "EducationalOccupationalCredential", "credentialCategory": "CE Uygunluk & TS EN 81-20 / 81-50" },
@@ -73,6 +119,70 @@
         "latitude": 37.0422,
         "longitude": 35.2890
       },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Adana",
+          "sameAs": ["https://tr.wikipedia.org/wiki/Adana", "https://www.wikidata.org/wiki/Q40939"],
+          "geo": { "@type": "GeoCoordinates", "latitude": 37.0422, "longitude": 35.2890 }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Çukurova, Adana",
+          "sameAs": "https://tr.wikipedia.org/wiki/%C3%87ukurova,_Adana"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Seyhan, Adana",
+          "sameAs": "https://tr.wikipedia.org/wiki/Seyhan"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Yüreğir, Adana",
+          "sameAs": "https://tr.wikipedia.org/wiki/Y%C3%BCre%C4%9Fir"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Sarıçam, Adana",
+          "sameAs": "https://tr.wikipedia.org/wiki/Sar%C4%B1%C3%A7am"
+        },
+        {
+          "@type": "City",
+          "name": "Mersin",
+          "sameAs": ["https://tr.wikipedia.org/wiki/Mersin", "https://www.wikidata.org/wiki/Q134267"],
+          "geo": { "@type": "GeoCoordinates", "latitude": 36.8121, "longitude": 34.6415 }
+        },
+        {
+          "@type": "City",
+          "name": "Osmaniye",
+          "sameAs": ["https://tr.wikipedia.org/wiki/Osmaniye", "https://www.wikidata.org/wiki/Q185806"],
+          "geo": { "@type": "GeoCoordinates", "latitude": 37.0742, "longitude": 36.2478 }
+        },
+        {
+          "@type": "City",
+          "name": "Hatay",
+          "sameAs": ["https://tr.wikipedia.org/wiki/Hatay", "https://www.wikidata.org/wiki/Q79865"],
+          "geo": { "@type": "GeoCoordinates", "latitude": 36.2021, "longitude": 36.1606 }
+        },
+        {
+          "@type": "City",
+          "name": "Gaziantep",
+          "sameAs": ["https://tr.wikipedia.org/wiki/Gaziantep", "https://www.wikidata.org/wiki/Q93338"],
+          "geo": { "@type": "GeoCoordinates", "latitude": 37.0662, "longitude": 37.3833 }
+        },
+        {
+          "@type": "City",
+          "name": "Kayseri",
+          "sameAs": ["https://tr.wikipedia.org/wiki/Kayseri", "https://www.wikidata.org/wiki/Q48338"],
+          "geo": { "@type": "GeoCoordinates", "latitude": 38.7312, "longitude": 35.4787 }
+        },
+        {
+          "@type": "City",
+          "name": "Niğde",
+          "sameAs": ["https://tr.wikipedia.org/wiki/Ni%C4%9Fde", "https://www.wikidata.org/wiki/Q200780"],
+          "geo": { "@type": "GeoCoordinates", "latitude": 37.9667, "longitude": 34.6833 }
+        }
+      ],
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -86,7 +196,7 @@
           "@type": "ContactPoint",
           "telephone": "+90-322-224-16-16",
           "contactType": "customer service",
-          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
+          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
           "availableLanguage": ["Turkish", "English", "Arabic"]
         },
         {
@@ -94,7 +204,7 @@
           "telephone": "+90-544-675-16-51",
           "contactType": "technical support",
           "contactOption": "WhatsApp",
-          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-51", "TR-38", "TR-27"],
+          "areaServed": ["TR-01", "TR-33", "TR-80", "TR-31", "TR-27", "TR-38", "TR-51"],
           "availableLanguage": ["Turkish", "English", "Arabic"]
         }
       ]

@@ -64,7 +64,7 @@ export interface ClusterSpec {
   >;
 }
 
-const REVIEW_DATE = "2026-11-27";
+const REVIEW_DATE = "2026-12-18";
 
 const CLUSTER_SPECS: readonly ClusterSpec[] = [
   {
@@ -98,7 +98,7 @@ const CLUSTER_SPECS: readonly ClusterSpec[] = [
     defaultRelevance: 5,
     rows: [
       ["adana asansör bakımı tse hyb", "primary", "ticari", "P0", "Çok Yüksek"],
-      ["adana Hızlı asansör arıza servisi", "primary", "islem", "P0", "Çok Yüksek"],
+      ["adana hızlı asansör arıza servisi", "primary", "islem", "P0", "Çok Yüksek"],
       ["aylık periyodik asansör bakım sözleşmesi", "secondary", "ticari", "P0", "Çok Yüksek"],
       ["çukurova apartman asansör bakımı", "secondary", "ticari", "P0", "Çok Yüksek"],
       ["seyhan acil asansör arıza ve kurtarma", "secondary", "islem", "P1", "Çok Yüksek"],
@@ -296,7 +296,7 @@ const DISTRICT_SERVICE_EXPANSION: ReadonlyArray<
     ["Çukurova", "Seyhan", "Yüreğir", "Sarıçam", "Ceyhan", "Kozan", "İmamoğlu", "Karaisalı", "Karataş", "Pozantı"],
     [
       ["asansör firması ve kurulum", "/bolgeler/adana-asansor-firmasi", "/bolgeler/adana-asansor-firmasi"],
-      ["Hızlı periyodik asansör bakımı", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi"],
+      ["hızlı periyodik asansör bakımı", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi"],
       ["yeşil etiket asansör revizyonu", "/urunler/revizyon-modernizasyon", "/urunler/revizyon-modernizasyon"],
       ["mrl dişlisiz yolcu asansörü", "/urunler/insan-asansorleri", "/urunler/insan-asansorleri"],
       ["apartman ve site asansör servisi", "/urunler/bakim-ariza-servisi", "/urunler/bakim-ariza-servisi"],

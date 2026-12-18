@@ -18,7 +18,7 @@ const Index = () => {
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SEO
         title="Stil Asansör | Adana Asansör Montaj, Bakım ve Servis"
-        description="Stil Asansör; Adana, Mersin, Osmaniye, Hatay, Niğde ve Kayseri'de asansör montajı, bakım, onarım ve modernizasyon çözümleri. Teklif alın."
+        description="Stil Asansör; Adana, Mersin, Osmaniye, Hatay, Gaziantep, Niğde ve Kayseri'de asansör montajı, bakım, onarım ve modernizasyon çözümleri. Teklif alın."
         canonicalPath="/"
         keywords={[
           "stil asansör",
@@ -30,7 +30,7 @@ const Index = () => {
           "adana asansör fiyatları",
           "mersin asansör bakım servisi",
           "yeşil etiket asansör revizyon",
-          "osmaniye hatay niğde kayseri asansör",
+          "osmaniye hatay gaziantep niğde kayseri asansör",
         ]}
         faqs={HOME_GEO_FAQS}
       />

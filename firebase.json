@@ -278,7 +278,7 @@
           },
           {
             "key": "Link",
-            "value": "<https://www.stilasansor.com.tr/llms.txt>; rel=\"llms-txt\", <https://www.stilasansor.com.tr/llms-full.txt>; rel=\"llms-full-txt\""
+            "value": "<https://www.stilasansor.com.tr/llms.txt>; rel=\"llms-txt\", <https://www.stilasansor.com.tr/llms-full.txt>; rel=\"llms-full-txt\", <https://www.stilasansor.com.tr/entity.jsonld>; rel=\"describedby\", <https://www.stilasansor.com.tr/sitemap.xml>; rel=\"sitemap\""
           }
         ]
       },
