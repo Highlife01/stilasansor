@@ -23,7 +23,7 @@ export default function Iletisim() {
           <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.025em] text-slate-900">
             Bize <span className="text-gradient">Ulaşın</span>
           </h1>
-          <p className="mt-3 text-slate-600 max-w-2xl text-sm sm:text-base">
+          <p className="geo-summary mt-3 text-slate-600 max-w-2xl text-sm sm:text-base">
             Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana • Tel: +90 (322) 224 16 16 • WhatsApp: 0544 675 16 51
           </p>
         </div>

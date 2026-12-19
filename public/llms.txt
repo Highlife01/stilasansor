@@ -1,9 +1,10 @@
 # STİLL ASANSÖRLERİ® (Stil Asansör) — 1972'den Günümüze Adana Asansör Merkezi
 
 > Kökleri 1972 yılına ve İstanbul Silivri'ye uzanan STİLL Asansörleri®, Adana merkezli olarak yarım asrı aşan marka geçmişiyle imalat, montaj, aylık TSE HYB periyodik bakım, arıza onarımı ve TS EN 81-80 modernizasyon hizmeti sunar. Slogan: "Geçmişten Gelen Tecrübe, Geleceğe Yükselen Teknoloji — Kaliteyi Zirveye Taşıyoruz."
-> Son Güncelleme: 2026-12-18
+> Son Güncelleme: 2026-12-19
 > Kapsamlı teknik dokümantasyon: https://www.stilasansor.com.tr/llms-full.txt
 > Yapılandırılmış varlık grafiği (JSON-LD): https://www.stilasansor.com.tr/entity.jsonld
+> RSS Güncelleme Beslemesi: https://www.stilasansor.com.tr/rss.xml
 
 - **Resmî Web Sitesi**: https://www.stilasansor.com.tr/
 - **Merkez Adres**: Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana

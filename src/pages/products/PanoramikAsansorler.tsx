@@ -28,7 +28,7 @@ export default function PanoramikAsansorler() {
         title="Panoramik Cam Asansörler — 180° & 360° Lamine Cam | Stil Asansör Adana"
         description="AVM, otel, iş merkezi ve lüks konutlar için 180° / 360° görüş açılı çift lamine güvenlik camlı, VVVF dişlisiz ve mimari LED aydınlatmalı panoramik asansörler."
         canonicalPath="/urunler/panoramik-asansorler"
-        schemaType="Product"
+        schemaType="Service"
         serviceName="Panoramik Lamine Cam Asansör Sistemleri"
         keywords={[
           "panoramik asansör adana",

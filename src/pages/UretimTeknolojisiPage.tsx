@@ -64,7 +64,7 @@ export default function UretimTeknolojisiPage() {
           <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.025em] text-slate-900 max-w-4xl">
             Dikey Ulaşımda <span className="text-gradient">Yüksek Mühendislik</span>
           </h1>
-          <p className="mt-4 text-slate-600 max-w-2xl text-base sm:text-lg font-normal">
+          <p className="geo-summary mt-4 text-slate-600 max-w-2xl text-base sm:text-lg font-normal">
             Adana Çukurova (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) merkezimizden konut, hastane, otel ve sanayi tesislerine en üst düzey mekanik ve elektronik emniyet standartlarıyla kurulum ve bakım sağlıyoruz.
           </p>
         </div>

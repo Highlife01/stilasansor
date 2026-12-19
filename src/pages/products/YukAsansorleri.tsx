@@ -33,7 +33,7 @@ export default function YukAsansorleri() {
         title="Yük & Araç Asansörleri (1000 – 10.000 kg) | Stil Asansör Adana"
         description="Adana, Mersin ve Gaziantep OSB sanayi tesisleri, depolar ve otoparklar için ağır hizmet hidrolik ve halatlı yük asansörleri, forklift platformları ve monşarj sistemleri."
         canonicalPath="/urunler/yuk-asansorleri"
-        schemaType="Product"
+        schemaType="Service"
         serviceName="Ağır Hizmet Yük & Araç Asansörleri"
         keywords={[
           "yük asansörü adana",

@@ -358,7 +358,7 @@ export default function Hesaplama() {
             <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] text-slate-900">
               Proje &amp; Bakım <span className="text-gradient">Teklif Robotu</span>
             </h1>
-            <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-2xl">
+            <p className="geo-summary mt-3 text-slate-600 text-sm sm:text-base max-w-2xl">
               Sıfır bina kurulumu, aylık apartman bakım sözleşmesi veya kırmızı etiket revizyonu için bloklarınızı/asansörlerinizi ekleyin; tek tıkla A4 çıktı alın veya WhatsApp’tan fiyat isteyin.
             </p>
           </div>

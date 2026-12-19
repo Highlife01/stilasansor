@@ -142,7 +142,7 @@ E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
               {project.title}
             </h1>
 
-            <p className="text-sm text-slate-600 leading-relaxed font-normal">{project.summary}</p>
+            <p className="geo-summary text-sm text-slate-600 leading-relaxed font-normal">{project.summary}</p>
 
             <div className="space-y-4 pt-2 border-t border-slate-100">
               <div>

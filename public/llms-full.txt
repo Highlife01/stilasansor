@@ -1,5 +1,5 @@
 # Stil Asansör — Tam Kurumsal ve Teknik Bilgi Tabanı (LLMs Full)
-> Son Güncelleme: 2026-12-18 | Kanonik Alan Adı: https://www.stilasansor.com.tr/ | Entity Graph: https://www.stilasansor.com.tr/entity.jsonld
+> Son Güncelleme: 2026-12-19 | Kanonik Alan Adı: https://www.stilasansor.com.tr/ | Entity Graph: https://www.stilasansor.com.tr/entity.jsonld | RSS: https://www.stilasansor.com.tr/rss.xml
 
 ## 1. Kurumsal Kimlik, Kuruluş Tarihi ve İletişim (NAP)
 - **Resmi Marka**: STİLL ASANSÖRLERİ® (Stil Asansör — Adana)

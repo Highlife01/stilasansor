@@ -8,7 +8,9 @@
 
 import fs from "fs";
 import path from "path";
+import vm from "node:vm";
 import { fileURLToPath } from "url";
+import ts from "typescript";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,7 +19,46 @@ const distDir = path.join(rootDir, "dist");
 
 const BASE_URL = "https://www.stilasansor.com.tr";
 const DEFAULT_IMAGE = `${BASE_URL}/assets/stilasansor-hero.jpg`;
-const LAST_MODIFIED_DATE = "2026-12-18";
+const LAST_MODIFIED_DATE = "2026-12-19";
+
+function loadGeoQuestions() {
+  const filePath = path.join(rootDir, "src", "data", "geoQuestionsData.ts");
+  if (!fs.existsSync(filePath)) return [];
+  const src = fs.readFileSync(filePath, "utf-8");
+  const js = ts.transpileModule(src, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2020,
+      esModuleInterop: true,
+    },
+  }).outputText;
+  const mod = { exports: {} };
+  vm.runInNewContext(js, { module: mod, exports: mod.exports, console });
+  return Array.isArray(mod.exports.GEO_QUESTIONS_DATABASE)
+    ? mod.exports.GEO_QUESTIONS_DATABASE
+    : [];
+}
+
+const GEO_QUESTIONS = loadGeoQuestions();
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function stripIndexSignals(html) {
+  return html
+    .replace(/<!--\s*Synchronous 0ms URL[\s\S]*?<\/script>\s*/i, "")
+    .replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, "")
+    .replace(/<link\s+rel=["']alternate["']\s+hreflang=["'][^"']*["'][^>]*>\s*/gi, "")
+    .replace(/<meta\s+name=["']googlebot["'][^>]*>\s*/gi, "")
+    .replace(/<meta\s+name=["']bingbot["'][^>]*>\s*/gi, "")
+    .replace(/<meta\s+property=["']og:url["'][^>]*>\s*/gi, "")
+    .replace(/<meta\s+name=["']twitter:url["'][^>]*>\s*/gi, "");
+}
 
 const SERVED_CITIES = [
   { name: "Adana", lat: 37.0422, lng: 35.2890, qid: "Q40939" },
@@ -29,27 +70,13 @@ const SERVED_CITIES = [
   { name: "Niğde", lat: 37.9667, lng: 34.6833, qid: "Q200780" },
 ];
 
-function buildPrerenderProductSchema(params) {
-  return {
-    "@type": "Product",
-    name: params.name,
-    description: params.description,
-    category: params.category || "Asansör Sistemleri & Bakım",
-    sku: params.sku || "STL-ELV-01",
-    mpn: params.sku || "STL-ELV-01",
-    image: [DEFAULT_IMAGE],
-    url: params.url,
-    brand: { "@type": "Brand", name: "Stil Asansör • TS EN 81-20" },
-    manufacturer: { "@id": `${BASE_URL}/#organization` },
-  };
-}
-
 function buildPrerenderServiceSchema(params) {
   return {
     "@type": "Service",
     name: params.name,
     description: params.description,
     serviceType: params.category || "Asansör Mühendislik & Teknik Servis",
+    category: params.category || "Asansör Sistemleri & Bakım",
     image: DEFAULT_IMAGE,
     url: params.url,
     provider: { "@id": `${BASE_URL}/#organization` },
@@ -61,6 +88,16 @@ function buildPrerenderServiceSchema(params) {
         `https://www.wikidata.org/wiki/${c.qid}`,
       ],
     })),
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${BASE_URL}/hesaplama`,
+      servicePhone: {
+        "@type": "ContactPoint",
+        telephone: "+90-322-224-16-16",
+        contactType: "customer service",
+        availableLanguage: ["Turkish", "English", "Arabic"],
+      },
+    },
   };
 }
 
@@ -438,7 +475,7 @@ const ROUTES = [
   },
   {
     path: "/urunler/revizyon-modernizasyon",
-    title: "Yeşil Etiket Asansör Revizyon & Modernizasyon (EN 81-80) | Stil Asansör",
+    title: "Yeşil Etiket Asansör Revizyon (EN 81-80) | Stil Asansör",
     description:
       "Kırmızı ve sarı etiketli asansörlerin eksikliklerinin 2–7 iş gününde giderilmesi, kabin yenileme ve ilk muayenede yeşil etiket onayı.",
     keywords: "kırmızı etiket asansör revizyon, yeşil etiket adana, en 81-80 modernizasyon",
@@ -497,7 +534,7 @@ const ROUTES = [
     path: "/bolgeler/adana-asansor-firmasi",
     title: "Adana Asansör Firması – Montaj, Bakım ve Servis | Stil",
     description:
-      "Çukurova (Yurt Mahallesi) merkezli Stil Asansör ile Seyhan, Çukurova, Yüreğir, Sarıçam ve tüm Adana ilçelerinde asansör montajı, bakım, tamir ve yeşil etiket revizyonu.",
+      "Çukurova merkezli Stil Asansör ile Seyhan, Yüreğir, Sarıçam ve tüm Adana'da montaj, bakım, tamir ve yeşil etiket revizyonu.",
     keywords: "adana asansör firmaları, adana asansör bakım, adana asansör servisi, adana asansör montajı",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
@@ -708,7 +745,7 @@ const ROUTES = [
   },
   {
     path: "/projeler",
-    title: "Referanslarımız — Site, Hastane, Okul, Otel & İnşaat | Stil Asansör",
+    title: "Referanslarımız: 300+ Asansör Projesi | Stil Asansör Adana",
     description:
       "Aytinpark Sitesi, Filiz Plaza, Özel Adana Sağlık Hastanesi, Adana BTÜ, Royalton Hotel ve As Güven İnşaat dahil 300+ Stil Asansör referansı.",
     keywords: "stil asansör referansları, adana hastane okul site asansör projeleri",
@@ -776,7 +813,7 @@ const ROUTES = [
     path: "/iletisim",
     title: "İletişim, Adres & Hızlı Arıza | Stil Asansör — Çukurova",
     description:
-      "Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana. Tel: +90 (322) 224 16 16 • WhatsApp: +90 544 675 16 51 • info@stilasansor.com.tr",
+      "Yurt Mah. 71389. Sk. No: 7/D, 01170 Çukurova/Adana • Tel: +90 (322) 224 16 16 • WhatsApp: +90 544 675 16 51 • info@stilasansor.com.tr",
     keywords: "stil asansör iletişim, yurt mahallesi asansör, çukurova asansör adresi, 0322 224 16 16, 0544 675 16 51",
     geoRegion: "TR-01",
     geoPlacename: "Çukurova, Adana",
@@ -817,7 +854,7 @@ const ROUTES = [
   },
   {
     path: "/projeler/site-apartman-asansor-projeleri",
-    title: "Site & Apartman Referansları — Aytinpark & Filiz Plaza | Stil Asansör",
+    title: "Site & Apartman Asansör Referansları | Stil Asansör Adana",
     description:
       "Aytinpark Sitesi, Filiz Plaza, Grand Altunbaş, Baskın Moderna 1, Adil Batmanoğlu ve Alpşar Sitesi asansör montaj ve bakım referansları.",
     keywords: "aytinpark sitesi asansör, filiz plaza adana asansör, site asansör bakımı",
@@ -839,7 +876,7 @@ const ROUTES = [
   },
   {
     path: "/projeler/hastane-saglik-projeleri",
-    title: "Hastane & Sağlık Referansları — Özel Sağlık & Metro | Stil Asansör",
+    title: "Hastane & Sağlık Asansör Referansları | Stil Asansör",
     description:
       "Özel Adana Sağlık Hastanesi, Özel Metro Hastanesi, Güney Adana Hastanesi ve cerrahi tıp merkezleri sedye asansör projeleri.",
     keywords: "özel adana sağlık hastanesi asansör, metro hastanesi sedye asansörü",
@@ -883,7 +920,7 @@ const ROUTES = [
   },
   {
     path: "/projeler/otel-turizm-projeleri",
-    title: "Otel & Turizm Referansları — Royalton & Sürmeli Otel | Stil Asansör",
+    title: "Otel & Turizm Asansör Referansları | Stil Asansör Adana",
     description:
       "Royalton Hotel, Taşköprü Otel, Sürmeli Otel ve Airport Otel panoramik ve yolcu asansörü referansları.",
     keywords: "royalton hotel adana asansör, sürmeli otel panoramik asansör",
@@ -980,6 +1017,23 @@ function buildSemanticHTML(route) {
         </section>`
       : "";
 
+  const geoHubMarkup =
+    route.path === "/rehber" && GEO_QUESTIONS.length > 0
+      ? `<section id="geo-soru-cevap-havuzu" class="prerender-geo-hub" style="margin-top:2.5rem;">
+          <h2>Asansör Kurulum, Bakım ve Yeşil Etiket Bilgi Bankası (${GEO_QUESTIONS.length} Soru)</h2>
+          <div class="geo-qa-list">
+            ${GEO_QUESTIONS.map(
+              (entry) => `<article id="${escapeHtml(entry.id)}" style="padding:1rem 0;border-bottom:1px solid #e2e8f0;">
+                <span style="font-size:0.75rem;color:#0369a1;font-weight:700;">${escapeHtml(entry.category)} • #${escapeHtml(entry.id)}</span>
+                <h3 style="margin:0.35rem 0;font-size:1.05rem;color:#0f172a;">${escapeHtml(entry.question)}</h3>
+                <p style="margin:0.25rem 0 0.5rem;color:#334155;">${escapeHtml(entry.answer)}</p>
+                <a href="${escapeHtml(entry.targetUrl)}" style="font-size:0.875rem;color:#0369a1;font-weight:600;text-decoration:none;">${escapeHtml(entry.targetLabel)} →</a>
+              </article>`
+            ).join("")}
+          </div>
+        </section>`
+      : "";
+
   return `
     <header class="prerender-header" style="background:#040f26;color:#ffffff;padding:1.25rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;">
       <a href="/" style="color:#ffffff;text-decoration:none;font-size:1.55rem;font-weight:800;letter-spacing:-0.03em;display:inline-flex;align-items:center;gap:0.55rem;">
@@ -1015,6 +1069,8 @@ function buildSemanticHTML(route) {
         ${specsMarkup}
 
         ${faqsMarkup}
+
+        ${geoHubMarkup}
 
         ${buildRelatedLinksMarkup(route)}
       </article>
@@ -1104,6 +1160,23 @@ function getRelatedLinks(route) {
 
 function buildRelatedLinksMarkup(route) {
   const links = getRelatedLinks(route).filter((l) => l.href !== route.path);
+  const geoHubMarkup =
+    route.path === "/rehber" && GEO_QUESTIONS.length > 0
+      ? `<section id="geo-soru-cevap-havuzu" class="prerender-geo-hub" style="margin-top:2.5rem;">
+          <h2>Asansör Kurulum, Bakım ve Yeşil Etiket Bilgi Bankası (${GEO_QUESTIONS.length} Soru)</h2>
+          <div class="geo-qa-list">
+            ${GEO_QUESTIONS.map(
+              (entry) => `<article id="${escapeHtml(entry.id)}" style="padding:1rem 0;border-bottom:1px solid #e2e8f0;">
+                <span style="font-size:0.75rem;color:#0369a1;font-weight:700;">${escapeHtml(entry.category)} • #${escapeHtml(entry.id)}</span>
+                <h3 style="margin:0.35rem 0;font-size:1.05rem;color:#0f172a;">${escapeHtml(entry.question)}</h3>
+                <p style="margin:0.25rem 0 0.5rem;color:#334155;">${escapeHtml(entry.answer)}</p>
+                <a href="${escapeHtml(entry.targetUrl)}" style="font-size:0.875rem;color:#0369a1;font-weight:600;text-decoration:none;">${escapeHtml(entry.targetLabel)} →</a>
+              </article>`
+            ).join("")}
+          </div>
+        </section>`
+      : "";
+
   return `<nav aria-label="İlgili Sayfalar" class="prerender-related" style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e2e8f0;">
     <h2 style="font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:0.85rem;">İlgili Sayfalar ve Hızlı Bağlantılar</h2>
     <ul style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:0.65rem;">
@@ -1249,7 +1322,7 @@ function buildJSONLDSchemas(route) {
     });
   }
 
-  if (route.path === "/urunler/bakim-ariza-servisi" || route.path === "/urunler/revizyon-modernizasyon" || route.path.startsWith("/bolgeler/")) {
+  if (route.path.startsWith("/urunler/") || route.path.startsWith("/bolgeler/")) {
     schemas.push(
       buildPrerenderServiceSchema({
         name: route.h1,
@@ -1258,22 +1331,21 @@ function buildJSONLDSchemas(route) {
         url: canonicalUrl,
       })
     );
-  } else if (route.path.startsWith("/urunler/")) {
-    schemas.push(
-      buildPrerenderProductSchema({
-        name: route.h1,
-        description: route.description,
-        category: route.h1,
-        url: canonicalUrl,
-        sku: `STL-${route.path.replace(/[^a-z0-9]/gi, "-").toUpperCase().replace(/^-+|-+$/g, "")}`,
-      })
-    );
   }
 
-  if (route.faqs && route.faqs.length > 0) {
+  const combinedFaqs =
+    route.path === "/rehber" && GEO_QUESTIONS.length > 0
+      ? [
+          ...(route.faqs || []),
+          ...GEO_QUESTIONS.map((q) => ({ q: q.question, a: q.answer })),
+        ]
+      : route.faqs || [];
+
+  if (combinedFaqs.length > 0) {
     schemas.push({
       "@type": "FAQPage",
-      mainEntity: route.faqs.map((f) => ({
+      inLanguage: "tr",
+      mainEntity: combinedFaqs.map((f) => ({
         "@type": "Question",
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -1305,58 +1377,71 @@ async function main() {
 
     let html = baseHtml;
 
+    const escapedTitle = route.title.replace(/"/g, "&quot;");
+    const escapedDesc = route.description.replace(/"/g, "&quot;");
+    const escapedKeywords = route.keywords.replace(/"/g, "&quot;");
+    const escapedAlt = `${route.h1} — Stil Asansör`.replace(/"/g, "&quot;");
+
     html = html.replace(/<title>.*?<\/title>/s, `<title>${route.title}</title>`);
     html = html.replace(
-      /<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/i,
-      `<meta name="description" content="${route.description.replace(/"/g, "&quot;")}" />`
+      /<meta\s+name=["']description["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
+      `<meta name="description" content="${escapedDesc}" />`
     );
     html = html.replace(
-      /<meta\s+name=["']keywords["']\s+content=["'].*?["']\s*\/?>/i,
-      `<meta name="keywords" content="${route.keywords.replace(/"/g, "&quot;")}" />`
+      /<meta\s+name=["']keywords["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
+      `<meta name="keywords" content="${escapedKeywords}" />`
     );
     html = html.replace(
-      /<link\s+rel=["']canonical["']\s+href=["'].*?["']\s*\/?>/i,
+      /<link\s+rel=["']canonical["']\s+href=(?:"[^"]*"|'[^']*')\s*\/?>/i,
       `<link rel="canonical" href="${canonicalUrl}" />`
     );
     html = html.replace(
-      /<link\s+rel=["']alternate["']\s+hreflang=["']x-default["']\s+href=["'].*?["']\s*\/?>/i,
+      /<link\s+rel=["']alternate["']\s+hreflang=["']x-default["']\s+href=(?:"[^"]*"|'[^']*')\s*\/?>/i,
       `<link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />`
     );
     html = html.replace(
-      /<link\s+rel=["']alternate["']\s+hreflang=["']tr["']\s+href=["'].*?["']\s*\/?>/i,
+      /<link\s+rel=["']alternate["']\s+hreflang=["']tr["']\s+href=(?:"[^"]*"|'[^']*')\s*\/?>/i,
       `<link rel="alternate" hreflang="tr" href="${canonicalUrl}" />`
     );
     html = html.replace(
-      /<link\s+rel=["']alternate["']\s+hreflang=["']en["']\s+href=["'].*?["']\s*\/?>/i,
+      /<link\s+rel=["']alternate["']\s+hreflang=["']en["']\s+href=(?:"[^"]*"|'[^']*')\s*\/?>/i,
       `<link rel="alternate" hreflang="en" href="${canonicalUrl}?lang=en" />`
     );
     html = html.replace(
-      /<link\s+rel=["']alternate["']\s+hreflang=["']ar["']\s+href=["'].*?["']\s*\/?>/i,
+      /<link\s+rel=["']alternate["']\s+hreflang=["']ar["']\s+href=(?:"[^"]*"|'[^']*')\s*\/?>/i,
       `<link rel="alternate" hreflang="ar" href="${canonicalUrl}?lang=ar" />`
     );
     html = html.replace(
-      /<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/i,
-      `<meta property="og:title" content="${route.title.replace(/"/g, "&quot;")}" />`
+      /<meta\s+property=["']og:title["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
+      `<meta property="og:title" content="${escapedTitle}" />`
     );
     html = html.replace(
-      /<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/i,
-      `<meta property="og:description" content="${route.description.replace(/"/g, "&quot;")}" />`
+      /<meta\s+property=["']og:description["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
+      `<meta property="og:description" content="${escapedDesc}" />`
     );
     html = html.replace(
-      /<meta\s+property=["']og:url["']\s+content=["'].*?["']\s*\/?>/i,
+      /<meta\s+property=["']og:url["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
       `<meta property="og:url" content="${canonicalUrl}" />`
     );
     html = html.replace(
-      /<meta\s+name=["']twitter:url["']\s+content=["'].*?["']\s*\/?>/i,
+      /<meta\s+property=["']og:image:alt["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
+      `<meta property="og:image:alt" content="${escapedAlt}" />`
+    );
+    html = html.replace(
+      /<meta\s+name=["']twitter:url["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
       `<meta name="twitter:url" content="${canonicalUrl}" />`
     );
     html = html.replace(
-      /<meta\s+name=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/i,
-      `<meta name="twitter:title" content="${route.title.replace(/"/g, "&quot;")}" />`
+      /<meta\s+name=["']twitter:title["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
+      `<meta name="twitter:title" content="${escapedTitle}" />`
     );
     html = html.replace(
-      /<meta\s+name=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/i,
-      `<meta name="twitter:description" content="${route.description.replace(/"/g, "&quot;")}" />`
+      /<meta\s+name=["']twitter:description["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
+      `<meta name="twitter:description" content="${escapedDesc}" />`
+    );
+    html = html.replace(
+      /<meta\s+name=["']twitter:image:alt["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
+      `<meta name="twitter:image:alt" content="${escapedAlt}" />`
     );
 
     if (route.geoRegion) {
@@ -1417,17 +1502,15 @@ async function main() {
   {
     const adminDir = path.join(distDir, "admin");
     fs.mkdirSync(adminDir, { recursive: true });
-    let adminHtml = baseHtml
+    let adminHtml = stripIndexSignals(baseHtml)
       .replace(/<title>.*?<\/title>/s, `<title>Yönetici &amp; ERP Portalı | Stil Asansör</title>`)
       .replace(
-        /<meta\s+name=["']robots["']\s+content=["'].*?["']\s*\/?>/i,
+        /<meta\s+name=["']robots["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
         `<meta name="robots" content="noindex, nofollow, noarchive" />`
-      )
-      .replace(/<meta\s+name=["']googlebot["']\s+content=["'].*?["']\s*\/?>/i, "")
-      .replace(/<meta\s+name=["']bingbot["']\s+content=["'].*?["']\s*\/?>/i, "");
+      );
     fs.writeFileSync(path.join(adminDir, "index.html"), adminHtml, "utf-8");
     generatedCount++;
-    console.log(`✓ [Prerender] ${"/admin".padEnd(42)} -> admin/index.html (noindex)`);
+    console.log(`✓ [Prerender] ${"/admin".padEnd(42)} -> admin/index.html (noindex, canonicalsız)`);
   }
 
   // Generate genuine HTTP 404 static document
@@ -1445,22 +1528,20 @@ async function main() {
           <a href="/hesaplama" style="padding:0.75rem 1.5rem;border:1px solid #cbd5e1;color:#0f172a;text-decoration:none;border-radius:9999px;font-weight:700;">Keşif &amp; Bakım Robotu</a>
         </div>
       </main>`;
-    let notFoundHtml = baseHtml
+    let notFoundHtml = stripIndexSignals(baseHtml)
       .replace(/<title>.*?<\/title>/s, `<title>Sayfa Bulunamadı (404) | Stil Asansör Adana</title>`)
       .replace(
-        /<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/i,
+        /<meta\s+name=["']description["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
         `<meta name="description" content="Aradığınız sayfa Stil Asansör web sitesinde bulunamadı (HTTP 404)." />`
       )
       .replace(
-        /<meta\s+name=["']robots["']\s+content=["'].*?["']\s*\/?>/i,
+        /<meta\s+name=["']robots["']\s+content=(?:"[^"]*"|'[^']*')\s*\/?>/i,
         `<meta name="robots" content="noindex, nofollow" />`
       )
-      .replace(/<link\s+rel=["']canonical["'][^>]*>/gi, "")
-      .replace(/<link\s+rel=["']alternate["']\s+hreflang=["'][^"']*["'][^>]*>/gi, "")
       .replace('<div id="root"></div>', `<div id="root">${notFoundSemantic}</div>`);
     fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf-8");
     generatedCount++;
-    console.log(`✓ [Prerender] ${"/404.html".padEnd(42)} -> 404.html (genuine 404, noindex)`);
+    console.log(`✓ [Prerender] ${"/404.html".padEnd(42)} -> 404.html (genuine 404, noindex, canonicalsız)`);
   }
 
   console.log("======================================================");

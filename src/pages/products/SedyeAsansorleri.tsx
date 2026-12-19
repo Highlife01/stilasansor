@@ -28,7 +28,7 @@ export default function SedyeAsansorleri() {
         title="Sedye & Hijyenik Hastane Asansörleri (1600 – 2500 kg) | Stil Asansör"
         description="Hastane, tıp merkezi ve bakım yurtları için AISI 304 antibakteriyel paslanmaz kabinli, sedye çarpma bandlı, milimetrik seviyelemeli ve UPS'li sedye asansörleri."
         canonicalPath="/urunler/sedye-asansorleri"
-        schemaType="Product"
+        schemaType="Service"
         serviceName="Hastane & Sedye Asansör Sistemleri"
         keywords={[
           "sedye asansörü adana",

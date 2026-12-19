@@ -38,7 +38,7 @@ interface SEOProps {
 const BASE_URL = "https://www.stilasansor.com.tr";
 const DEFAULT_IMAGE = `${BASE_URL}/assets/stilasansor-hero.jpg`;
 const COMPANY_NAME = "Stil Asansör — Adana Asansör Kurulum, Bakım & Revizyon";
-const LAST_MODIFIED_DATE = "2026-12-18";
+const LAST_MODIFIED_DATE = "2026-12-19";
 
 const DNS_GOOGLE_VERIFICATION_FALLBACK = "";
 
@@ -259,6 +259,150 @@ const LOCALIZED_PAGE_META: Record<
       title: "تتبع التركيب والتحديث والصيانة مباشرة | ستيل للمصاعد",
       description:
         "تابع مراحل تركيب أو تحديث أو صيانة مصعدك عبر رقم الطلب STL ورمز التحقق المكون من 6 أرقام.",
+    },
+  },
+  "/bolgeler/adana-asansor-firmasi": {
+    en: {
+      title: "Adana Elevator Company — Installation & Maintenance | Stil Asansör",
+      description:
+        "Headquartered in Çukurova, Adana, Stil Asansör serves Seyhan, Yüreğir, Sarıçam, Ceyhan and Adana OSB with EN 81-20 installation, TSE HYB maintenance and green-tag modernization.",
+    },
+    ar: {
+      title: "شركة مصاعد في أضنة — تركيب وصيانة وتحديث | ستيل للمصاعد",
+      description:
+        "انطلاقاً من تشوكوروفا أضنة، تقدم ستيل للمصاعد خدمات التركيب والصيانة الشهرية والتحديث في سيهان ويوريغير وساريجام والمنطقة الصناعية.",
+    },
+  },
+  "/bolgeler/mersin-asansor-bakim": {
+    en: {
+      title: "Mersin Elevator Installation & Coastal Maintenance | Stil Asansör",
+      description:
+        "Humidity-resistant AISI 304 stainless steel elevators, MRL installations and monthly maintenance across Mersin, Mezitli, Yenişehir, Tarsus and Erdemli.",
+    },
+    ar: {
+      title: "تركيب وصيانة المصاعد في مرسين وطرطوس | ستيل للمصاعد",
+      description:
+        "مصاعد مقاومة لرطوبة الساحل من الفولاذ AISI 304 مع عقود صيانة وتحديث في مرسين وميزيتلي وينيشهر وطرطوس.",
+    },
+  },
+  "/bolgeler/osmaniye-asansor-montaj": {
+    en: {
+      title: "Osmaniye Elevator Installation & Seismic Safety | Stil Asansör",
+      description:
+        "EN 81-77 seismic-ready residential elevators, Osmaniye OSB freight lifts and green-tag modernization across Osmaniye, Kadirli and Düziçi.",
+    },
+    ar: {
+      title: "تركيب وصيانة المصاعد المقاومة للزلازل في عثمانية | ستيل للمصاعد",
+      description:
+        "مصاعد سكنية وصناعية مزودة بحساسات زلازل EN 81-77 وخدمات صيانة وتحديث في عثمانية وقادرلي.",
+    },
+  },
+  "/bolgeler/hatay-asansor-revizyon": {
+    en: {
+      title: "Hatay & İskenderun Elevator Installation & Modernization | Stil Asansör",
+      description:
+        "Seismic-reinforced EN 81-20 & EN 81-77 passenger and freight elevators across Antakya, İskenderun, Defne, Arsuz and Dörtyol.",
+    },
+    ar: {
+      title: "تركيب وتحديث المصاعد في هاتاي وإسكندرون | ستيل للمصاعد",
+      description:
+        "مصاعد حديثة مقاومة للزلازل وفق معايير EN 81-20 وEN 81-77 في أنطاكيا وإسكندرون ودورتيول.",
+    },
+  },
+  "/bolgeler/gaziantep-asansor-servisi": {
+    en: {
+      title: "Gaziantep Industrial Freight & Commercial Elevators | Stil Asansör",
+      description:
+        "2–10 ton forklift freight elevators for Gaziantep Başpınar OSB factories plus high-speed commercial and panoramic lifts.",
+    },
+    ar: {
+      title: "مصاعد البضائع الثقيلة والمصاعد التجارية في غازي عنتاب | ستيل للمصاعد",
+      description:
+        "مصاعد بضائع بقدرة 2 إلى 10 أطنان لمصانع المنطقة الصناعية باشبينار ومصاعد ركاب وبانوراما في غازي عنتاب.",
+    },
+  },
+  "/bolgeler/kayseri-asansor-sistemleri": {
+    en: {
+      title: "Kayseri High-Rise Passenger & Industrial Elevators | Stil Asansör",
+      description:
+        "Cold-climate protected hydraulic lifts and duplex/triplex 1.6–2.0 m/s MRL passenger elevators for Melikgazi, Kocasinan and Talas.",
+    },
+    ar: {
+      title: "مصاعد الأبراج السكنية والصناعية في قيصري | ستيل للمصاعد",
+      description:
+        "أنظمة مصاعد سريعة MRL وحلول هيدروليكية محمية من البرودة في مليك غازي وكوجاسينان وتالاس.",
+    },
+  },
+  "/bolgeler/nigde-asansor-hizmetleri": {
+    en: {
+      title: "Niğde Elevator Maintenance, Installation & Homelifts | Stil Asansör",
+      description:
+        "Fast highway support from Adana for MRL residential lifts, 220V villa homelifts and green-tag modernization in Niğde and Bor.",
+    },
+    ar: {
+      title: "صيانة وتركيب المصاعد ومصاعد الفلل في نيغدة | ستيل للمصاعد",
+      description:
+        "تركيب وصيانة المصاعد السكنية ومصاعد الفلل 220 فولت وخدمات التحديث في نيغدة وبور.",
+    },
+  },
+  "/projeler/site-apartman-asansor-projeleri": {
+    en: {
+      title: "Residential Complex Elevator References | Stil Asansör Adana",
+      description:
+        "MRL installation, green-tag modernization and monthly maintenance references including Aytinpark, Filiz Plaza, Grand Altunbaş and Baskın Moderna.",
+    },
+    ar: {
+      title: "مشاريع مصاعد المجمعات السكنية في أضنة | ستيل للمصاعد",
+      description:
+        "مرجعياتنا في تركيب وصيانة مصاعد المجمعات السكنية ومنها أيتين بارك وفيليز بلازا وغراند ألتونباش.",
+    },
+  },
+  "/projeler/hastane-saglik-projeleri": {
+    en: {
+      title: "Hospital & Healthcare Stretcher Elevator References | Stil Asansör",
+      description:
+        "AISI 304 antibacterial stretcher elevator projects for Özel Adana Sağlık, Metro, Güney Adana hospitals and surgical centers.",
+    },
+    ar: {
+      title: "مشاريع مصاعد المستشفيات والأسرة الطبية | ستيل للمصاعد",
+      description:
+        "مصاعد طبية مضادة للبكتيريا لمستشفيات أضنة الصحية الخاصة وميترو وجنوب أضنة والمراكز الجراحية.",
+    },
+  },
+  "/projeler/okul-universite-projeleri": {
+    en: {
+      title: "School & University Elevator References | Stil Asansör Adana",
+      description:
+        "Accessible EN 81-70 and heavy-duty campus elevator references including Adana Science and Technology University (BTÜ).",
+    },
+    ar: {
+      title: "مشاريع مصاعد المدارس والجامعات في أضنة | ستيل للمصاعد",
+      description:
+        "أنظمة مصاعد متوافقة مع ذوي الاحتياجات الخاصة لجامعة أضنة للعلوم والتكنولوجيا والمؤسسات التعليمية.",
+    },
+  },
+  "/projeler/otel-turizm-projeleri": {
+    en: {
+      title: "Hotel & Hospitality Elevator References | Stil Asansör Adana",
+      description:
+        "Quiet MRL passenger and PVD/panoramic glass elevator installations for Royalton, Sürmeli, Taşköprü and Airport Hotels.",
+    },
+    ar: {
+      title: "مشاريع مصاعد الفنادق والمنشآت السياحية | ستيل للمصاعد",
+      description:
+        "مصاعد هادئة وبانورامية فاخرة لفنادق رويالتون وسورميلي وطاشكوبرو وإيربورت.",
+    },
+  },
+  "/projeler/insaat-mutahhit-projeleri": {
+    en: {
+      title: "Construction & Contractor Elevator References | Stil Asansör",
+      description:
+        "Turnkey new-build elevator projects from preliminary engineering to green-tag licensing with As Güven, Zirve, FSM and Dallaroğlu Construction.",
+    },
+    ar: {
+      title: "مشاريع مصاعد شركات الإنشاءات والمقاولين | ستيل للمصاعد",
+      description:
+        "تنفيذ متكامل لمشاريع البناء الجديدة من التصميم الهندسي حتى استخراج البطاقة الخضراء.",
     },
   },
 };
@@ -776,30 +920,27 @@ export const SEO = ({
     ];
 
     if (serviceName) {
-      if (schemaType === "Product") {
-        schemas.push({
-          "@type": "Product",
-          name: serviceName,
-          description: resolvedDescription,
-          image: [resolvedImageUrl],
-          url: selfCanonicalUrl,
-          brand: {
-            "@type": "Brand",
-            name: "Stil Asansör • CE • TS EN 81-20",
+      schemas.push({
+        "@type": "Service",
+        name: serviceName,
+        description: resolvedDescription,
+        serviceType: serviceName,
+        category: schemaType === "Product" ? "Asansör Sistemleri" : "Asansör Teknik Servis & Bakım",
+        image: resolvedImageUrl,
+        url: selfCanonicalUrl,
+        provider: { "@id": `${BASE_URL}/#organization` },
+        areaServed: SERVED_CITIES_SCHEMA,
+        availableChannel: {
+          "@type": "ServiceChannel",
+          serviceUrl: `${BASE_URL}/hesaplama`,
+          servicePhone: {
+            "@type": "ContactPoint",
+            telephone: "+90-322-224-16-16",
+            contactType: "customer service",
+            availableLanguage: ["Turkish", "English", "Arabic"],
           },
-          manufacturer: { "@id": `${BASE_URL}/#organization` },
-        });
-      } else {
-        schemas.push({
-          "@type": "Service",
-          name: serviceName,
-          description: resolvedDescription,
-          image: resolvedImageUrl,
-          url: selfCanonicalUrl,
-          provider: { "@id": `${BASE_URL}/#organization` },
-          areaServed: SERVED_CITIES_SCHEMA,
-        });
-      }
+        },
+      });
     }
 
     if (breadcrumbs.length > 0) {

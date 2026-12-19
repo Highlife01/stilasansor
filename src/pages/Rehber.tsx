@@ -2,6 +2,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { SEO, FAQItem } from "@/components/SEO";
 import { GeoQuestionHub } from "@/components/site/GeoQuestionHub";
+import { GEO_QUESTIONS_DATABASE } from "@/data/geoQuestionsData";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import {
@@ -36,6 +37,14 @@ const guideFaqs: FAQItem[] = [
   },
 ];
 
+const allGuideFaqs: FAQItem[] = [
+  ...guideFaqs,
+  ...GEO_QUESTIONS_DATABASE.map((item) => ({
+    question: item.question,
+    answer: item.answer,
+  })),
+];
+
 export default function Rehber() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900 pt-28 lg:pt-32">
@@ -51,7 +60,7 @@ export default function Rehber() {
           "ts en 81-20 standartları",
           "aylık asansör bakım kontrol listesi",
         ]}
-        faqs={guideFaqs}
+        faqs={allGuideFaqs}
         breadcrumbs={[{ name: "Asansör Mevzuat & Seçim Rehberi", path: "/rehber" }]}
       />
       <Navbar />

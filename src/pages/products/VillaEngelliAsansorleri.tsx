@@ -28,7 +28,7 @@ export default function VillaEngelliAsansorleri() {
         title="Villa (Homelift) & Engelli Asansörleri — 220V Düşük Kuyu | Stil Asansör"
         description="Müstakil villa, dubleks ve kamu yapıları için kuyu dibi gerektirmeyen 220V Homelift ev asansörleri ve TS EN 81-70/81-41 engelli erişim platformları."
         canonicalPath="/urunler/villa-engelli-asansorleri"
-        schemaType="Product"
+        schemaType="Service"
         serviceName="Villa (Homelift) & Engelli Erişim Asansörleri"
         keywords={[
           "villa asansörü adana",

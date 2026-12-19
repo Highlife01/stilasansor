@@ -171,7 +171,7 @@ export default function SiparisTakip() {
           <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] text-slate-900">
             Montaj &amp; Servis <span className="text-gradient">Takip Portalı</span>
           </h1>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-normal">
+          <p className="geo-summary text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-normal">
             Başvuru sonrası size iletilen Talep Numarası (<span className="font-mono font-bold">STL-...</span> veya Telefon Numarası) ve{" "}
             <strong className="text-slate-800">6 Haneli Takip Güvenlik Kodunuzu (PIN)</strong>{" "}
             girerek asansör kurulum veya revizyon aşamanızı gizlilik içinde sorgulayın.

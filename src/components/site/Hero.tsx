@@ -82,6 +82,7 @@ export const Hero = () => {
               height={720}
               loading={index === 0 ? "eager" : "lazy"}
               decoding={index === 0 ? "sync" : "async"}
+              {...({ fetchpriority: index === 0 ? "high" : "low" } as Record<string, string>)}
               className="w-full h-full object-cover object-center brightness-[0.90] contrast-[1.12] saturate-[1.06]"
             />
           </div>
@@ -119,7 +120,7 @@ export const Hero = () => {
               {t("heroTitle2", "Montaj & Bakım")} {t("heroTitleHighlight2", "Çözümleri")}
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-100 font-normal max-w-xl leading-relaxed [text-shadow:0_2px_12px_rgba(2,8,23,0.9)]">
+            <p className="geo-summary text-sm sm:text-base text-slate-100 font-normal max-w-xl leading-relaxed [text-shadow:0_2px_12px_rgba(2,8,23,0.9)]">
               {t(
                 "heroDesc",
                 "Konut, hastane, otel ve sanayi yapıları için EN 81-20 standartlarında yeni asansör montajı, aylık TSE HYB periyodik bakım ve yeşil etiket modernizasyonu sunuyoruz."
@@ -156,6 +157,8 @@ export const Hero = () => {
                   alt={activeSlide.badge}
                   width={1280}
                   height={720}
+                  loading="eager"
+                  decoding="async"
                   className="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.08] transition-all duration-700"
                 />
                 <div

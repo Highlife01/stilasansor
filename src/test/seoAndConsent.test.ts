@@ -320,10 +320,21 @@ describe("6. SEO + GEO Master Audit, Keyword Strategy & CRO Conversion Gating", 
 
     const notFoundHtml = fs.readFileSync(notFoundPath, "utf-8");
     expect(notFoundHtml).toContain("noindex");
-    expect(notFoundHtml).not.toMatch(/<link\b[^>]*rel=["']canonical["']/i);
+    expect(notFoundHtml).not.toMatch(/rel=["']canonical["']|hreflang=|property=["']og:url["']|ALIAS_MAP/i);
 
     const adminHtml = fs.readFileSync(adminPath, "utf-8");
     expect(adminHtml).toContain("noindex, nofollow, noarchive");
+    expect(adminHtml).not.toMatch(/rel=["']canonical["']|hreflang=|ALIAS_MAP/i);
+
+    const rehberPath = path.resolve(__dirname, "../../dist/rehber/index.html");
+    const rehberHtml = fs.readFileSync(rehberPath, "utf-8");
+    expect(rehberHtml).toContain("GEO-001");
+    expect(rehberHtml).toContain("GEO-105");
+    expect((rehberHtml.match(/"@type":\s*"Question"/g) || []).length).toBeGreaterThanOrEqual(105);
+
+    const rssPath = path.resolve(__dirname, "../../public/rss.xml");
+    expect(fs.existsSync(rssPath)).toBe(true);
+    expect(fs.readFileSync(rssPath, "utf-8")).toContain("https://www.stilasansor.com.tr/rss.xml");
 
     const homeHtml = fs.readFileSync(homeHtmlPath, "utf-8");
     expect(homeHtml).not.toMatch(/yetkili\s*(?:üretici\s*)?bayi/i);

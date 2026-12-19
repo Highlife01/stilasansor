@@ -4,14 +4,43 @@
   "description": "Adana Çukurova merkezli Stil Asansör: İnsan, Yük, Panoramik, Sedye ve Villa Asansörleri montaj, periyodik bakım, arıza servisi ve modernizasyon.",
   "start_url": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#040f26",
   "theme_color": "#040f26",
   "lang": "tr",
+  "dir": "ltr",
+  "categories": ["business", "utilities", "productivity"],
   "icons": [
     { "src": "/favicon-32x32.png", "sizes": "32x32", "type": "image/png" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
     { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Keşif & Teklif Hesapla",
+      "short_name": "Teklif",
+      "url": "/hesaplama",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Teknik & Mevzuat Rehberi",
+      "short_name": "Rehber",
+      "url": "/rehber",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Montaj & Servis Takip",
+      "short_name": "Takip",
+      "url": "/siparis-takip",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "İletişim & Adres",
+      "short_name": "İletişim",
+      "url": "/iletisim",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    }
   ]
 }

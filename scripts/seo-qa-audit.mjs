@@ -75,6 +75,7 @@ function auditHtmlFiles() {
   ];
 
   const seenTitles = new Map();
+  const seenOgAlts = new Map();
 
   for (const route of expectedRoutes) {
     const htmlPath =
@@ -100,15 +101,27 @@ function auditHtmlFiles() {
       } else {
         seenTitles.set(title, route);
       }
-      if (title.length > 88) {
-        warn(`${route}: Başlık 88 karakterden uzun (${title.length} kar.): "${title}"`);
+      if (title.length > 65) {
+        fail(`${route}: Başlık 65 karakterden uzun (SERP'te kırpılır, ${title.length} kar.): "${title}"`);
       }
     }
 
     const descMatch = html.match(/<meta\s+name=["']description["']\s+content=(?:"([^"]*)"|'([^']*)')/is);
     const desc = (descMatch?.[1] ?? descMatch?.[2] ?? "").trim();
-    if (desc.length < 40) {
-      fail(`${route}: Meta description çok kısa veya eksik (${desc.length} kar.).`);
+    if (desc.length < 100) {
+      fail(`${route}: Meta description çok kısa (${desc.length} kar., min 100).`);
+    } else if (desc.length > 165) {
+      warn(`${route}: Meta description 165 karakterden uzun (${desc.length} kar.).`);
+    }
+
+    const ogAltMatch = html.match(/<meta\s+property=["']og:image:alt["']\s+content=(?:"([^"]*)"|'([^']*)')/is);
+    const ogAlt = (ogAltMatch?.[1] ?? ogAltMatch?.[2] ?? "").trim();
+    if (!ogAlt) {
+      fail(`${route}: og:image:alt etiketi eksik.`);
+    } else if (seenOgAlts.has(ogAlt)) {
+      fail(`${route}: Tekrarlanan og:image:alt (${seenOgAlts.get(ogAlt)} ile aynı): ${ogAlt}`);
+    } else {
+      seenOgAlts.set(ogAlt, route);
     }
 
     if (/content=(?:"\s*"|'\s*')/i.test(html.match(/<meta\s+name=["'](?:google-site-verification|msvalidate\.01|yandex-verification)["'][^>]*>/i)?.[0] || "")) {
@@ -142,6 +155,22 @@ function auditHtmlFiles() {
         if (!Array.isArray(parsed["@graph"]) || parsed["@graph"].length < 2) {
           fail(`${route}: JSON-LD @graph geçersiz.`);
         }
+        const bareProducts = parsed["@graph"].filter(
+          (n) => n["@type"] === "Product" && !n.offers && !n.review && !n.aggregateRating
+        );
+        if (bareProducts.length > 0) {
+          fail(`${route}: offers/review/aggregateRating içermeyen Product şeması bulundu (GSC uyarısı).`);
+        }
+        if (route === "/rehber") {
+          const faqNode = parsed["@graph"].find((n) => n["@type"] === "FAQPage");
+          const qCount = Array.isArray(faqNode?.mainEntity) ? faqNode.mainEntity.length : 0;
+          if (qCount < 105) {
+            fail(`/rehber: FAQPage JSON-LD içinde en az 105 soru beklenirken ${qCount} bulundu.`);
+          }
+          if (!html.includes("GEO-001") || !html.includes("GEO-105")) {
+            fail("/rehber: Prerender HTML içinde GEO-001..GEO-105 soru havuzu eksik.");
+          }
+        }
       } catch (err) {
         fail(`${route}: JSON-LD parse hatası: ${err.message}`);
       }
@@ -165,7 +194,7 @@ function auditHtmlFiles() {
       fail(`${route}: Speakable uyumlu .geo-summary sınıfı eksik.`);
     }
   }
-  pass(`Prerender kontrolü: ${expectedRoutes.length} kamusal rota benzersiz title, H1=1, canonical, hreflang, OG 1200x630, geo-summary ve geçerli JSON-LD ile doğrulandı.`);
+  pass(`Prerender kontrolü: ${expectedRoutes.length} kamusal rota benzersiz title (<=65 kar.), desc (100-165), unique og:image:alt, H1=1, canonical, hreflang, OG 1200x630, geo-summary, 105+ rehber GEO Q&A ve GSC-uyumlu JSON-LD ile doğrulandı.`);
 
   // /admin/index.html check
   const adminHtmlPath = path.join(distDir, "admin", "index.html");
@@ -175,8 +204,10 @@ function auditHtmlFiles() {
     const adminHtml = readUtf8(adminHtmlPath);
     if (!/noindex,\s*nofollow,\s*noarchive/i.test(adminHtml)) {
       fail("dist/admin/index.html içinde 'noindex, nofollow, noarchive' robots etiketi eksik.");
+    } else if (/rel=["']canonical["']|hreflang=|ALIAS_MAP/i.test(adminHtml)) {
+      fail("dist/admin/index.html içinde çelişkili canonical/hreflang/ALIAS_MAP kalıntısı bulundu.");
     } else {
-      pass("dist/admin/index.html noindex, nofollow, noarchive doğrulandı.");
+      pass("dist/admin/index.html noindex, nofollow, noarchive ve canonical/hreflang temizliği doğrulandı.");
     }
   }
 
@@ -188,10 +219,10 @@ function auditHtmlFiles() {
     const notFoundHtml = readUtf8(notFoundPath);
     if (!/noindex/i.test(notFoundHtml)) {
       fail("dist/404.html içinde noindex robots meta etiketi eksik.");
-    } else if (/<link\s+rel=["']canonical["']/i.test(notFoundHtml)) {
-      fail("dist/404.html üzerinde hatalı canonical bağlantısı bulundu.");
+    } else if (/rel=["']canonical["']|hreflang=|property=["']og:url["']|ALIAS_MAP/i.test(notFoundHtml)) {
+      fail("dist/404.html üzerinde hatalı canonical/hreflang/og:url/ALIAS_MAP kalıntısı bulundu.");
     } else {
-      pass("dist/404.html gerçek HTTP 404 yapısı (noindex + canonicalsız) doğrulandı.");
+      pass("dist/404.html gerçek HTTP 404 yapısı (noindex + canonical/hreflang/og:url temiz) doğrulandı.");
     }
   }
 }
@@ -293,6 +324,19 @@ function auditSitemapAndCrawlers() {
       fail(`public/assets/stilasansor-hero.jpg çok büyük (${Math.round(size / 1024)} KB > 250 KB).`);
     } else {
       pass(`public/assets/stilasansor-hero.jpg optimize (${Math.round(size / 1024)} KB <= 250 KB).`);
+    }
+  }
+
+  const rssPath = path.join(publicDir, "rss.xml");
+  if (!fs.existsSync(rssPath)) {
+    fail("public/rss.xml eksik.");
+  } else {
+    const rss = readUtf8(rssPath);
+    const items = (rss.match(/<item>/g) || []).length;
+    if (!rss.includes("<rss version=\"2.0\"") || items < 8 || !rss.includes(BASE_URL)) {
+      fail(`public/rss.xml geçersiz veya eksik öğe içeriyor (${items} öğe).`);
+    } else {
+      pass(`public/rss.xml (${items} öğe) RSS 2.0 formatında doğrulandı.`);
     }
   }
 }

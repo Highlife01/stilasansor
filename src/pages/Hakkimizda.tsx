@@ -29,7 +29,7 @@ export default function Hakkimizda() {
             Geçmişten Gelen Tecrübe,{" "}
             <span className="text-sky-700">Geleceğe Yükselen Teknoloji.</span>
           </h1>
-          <p className="mt-4 text-slate-600 max-w-3xl text-base sm:text-lg leading-relaxed">
+          <p className="geo-summary mt-4 text-slate-600 max-w-3xl text-base sm:text-lg leading-relaxed">
             Kökleri <strong>1972 yılına</strong> ve <strong>İstanbul Silivri’ye</strong> uzanan{" "}
             <strong className="text-slate-900">STİLL Asansörleri</strong>, bugün{" "}
             <strong>Adana merkezli</strong> olarak asansör sektöründe kalite, güvenlik ve mühendislik anlayışıyla hizmet vermektedir.
@@ -46,6 +46,10 @@ export default function Hakkimizda() {
                 <img
                   src={corporateImg}
                   alt="STİLL Asansörleri Kurumsal Proje ve Montaj Merkezi — Adana"
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
@@ -138,7 +142,7 @@ export default function Hakkimizda() {
 
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm aspect-[16/10]">
-              <img src={serviceImg} alt="STİLL Asansörleri Teknik Bakım ve Montaj Ekibi" className="w-full h-full object-cover" />
+              <img src={serviceImg} alt="STİLL Asansörleri Teknik Bakım ve Montaj Ekibi" width={1280} height={720} loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </div>
             {[
               {

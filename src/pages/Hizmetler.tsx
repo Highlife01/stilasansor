@@ -79,7 +79,7 @@ E-Posta: info@stilasansor.com.tr | Web: https://www.stilasansor.com.tr
             <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.025em] text-slate-900 max-w-3xl">
               Asansör Sistemleri &amp; <span className="text-gradient">Mühendislik Çözümleri</span>
             </h1>
-            <p className="mt-4 text-slate-600 max-w-2xl text-base sm:text-lg font-normal">
+            <p className="geo-summary mt-4 text-slate-600 max-w-2xl text-base sm:text-lg font-normal">
               Çukurova / Adana merkezli mühendislik kadromuzla TS EN 81-20 yeni asansör montajından 4500+ aylık periyodik bakıma ve yeşil etiket modernizasyonuna kadar tüm dikey ulaşım çözümlerini tek merkezden sunuyoruz.
             </p>
           </div>

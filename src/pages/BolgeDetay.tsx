@@ -69,7 +69,7 @@ export default function BolgeDetay() {
                 {region.title}
               </h1>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+              <p className="geo-summary text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
                 {region.summary}
               </p>
 

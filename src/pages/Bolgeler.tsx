@@ -14,7 +14,7 @@ const SECTORS = [
   },
   {
     title: "Hastane & Tıp Merkezleri",
-    desc: "Özel Sağlık, Metro ve Güney Adana Hastaneleri standartlarında 2000 kg AISI 304 antibakteriyel sedye asansörleri ve Hızlı öncelikli servis.",
+    desc: "Özel Sağlık, Metro ve Güney Adana Hastaneleri standartlarında 2000 kg AISI 304 antibakteriyel sedye asansörleri ve hızlı öncelikli servis.",
   },
   {
     title: "Okul, Üniversite & Kamu",
@@ -33,6 +33,7 @@ export default function Bolgeler() {
         title="Hizmet Bölgelerimiz: Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri, Niğde | Stil Asansör"
         description="Adana Çukurova (Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D, 01170 Çukurova/Adana) merkezimizden Adana, Mersin, Osmaniye, Hatay, Gaziantep, Kayseri ve Niğde illerine asansör montaj, periyodik bakım ve yeşil etiket revizyonu."
         canonicalPath="/bolgeler"
+        schemaType="CollectionPage"
         keywords={[
           "adana asansör firması",
           "çukurova asansör servisi",
@@ -70,7 +71,7 @@ export default function Bolgeler() {
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-[-0.025em]">
                 Bölgesel Servis &amp; <span className="text-gradient">Proje Ağımız</span>
               </h1>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+              <p className="geo-summary text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
                 Adana Çukurova&apos;daki (<strong>Yurt Mahallesi, 71389. Sokak, Yalman Life Apartmanı, Zemin Kat, No: 7/D</strong>) merkez mühendislik üssümüzden 7 ilde sıfır MRL/hidrolik asansör montajı, kırmızı etiket revizyonu ve aylık periyodik bakım organizasyonu yürütüyoruz.
               </p>
             </div>

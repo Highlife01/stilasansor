@@ -25,7 +25,7 @@ export default function Projeler() {
           <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.025em] text-slate-900">
             Referans <span className="text-gradient">Projelerimiz</span>
           </h1>
-          <p className="mt-4 text-slate-600 max-w-2xl text-base sm:text-lg font-normal">
+          <p className="geo-summary mt-4 text-slate-600 max-w-2xl text-base sm:text-lg font-normal">
             Adana ve çevre illerde site/apartmanlar, hastaneler, okullar, oteller ve inşaat müteahhit firmalarında Stil Asansör güvencesiyle hizmet verdiğimiz referans kurumlar.
           </p>
         </div>

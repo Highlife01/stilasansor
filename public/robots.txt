@@ -110,6 +110,7 @@ Disallow: /api/
 # LLMs Full Knowledge Base: https://www.stilasansor.com.tr/llms-full.txt
 # AI Policy: https://www.stilasansor.com.tr/ai.txt
 # Knowledge Graph Entity: https://www.stilasansor.com.tr/entity.jsonld
+# RSS Feed: https://www.stilasansor.com.tr/rss.xml
 
 Sitemap: https://www.stilasansor.com.tr/sitemap.xml
 Host: https://www.stilasansor.com.tr

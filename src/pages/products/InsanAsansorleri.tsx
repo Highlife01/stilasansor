@@ -64,7 +64,7 @@ export default function InsanAsansorleri() {
         title="İnsan (Yolcu) Asansörleri — MRL Dişlisiz VVVF Kurulum | Stil Asansör Adana"
         description="Adana & Çukurova'da TS EN 81-20 normlarında 4–21 kişilik MRL dişlisiz senkron motorlu yolcu asansörü kurulumu, AISI 304 paslanmaz kabin ve yeşil etiket garantisi."
         canonicalPath="/urunler/insan-asansorleri"
-        schemaType="Product"
+        schemaType="Service"
         serviceName="MRL Dişlisiz İnsan (Yolcu) Asansörleri"
         keywords={[
           "insan asansörü adana",
