@@ -15,7 +15,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { toast } from "sonner";
-import { submitPublicLead } from "@/lib/adminStorage";
+import { submitPublicLead } from "@/lib/publicLeadSubmit";
 import {
   checkSubmissionCooldown,
   isHoneypotTripped,

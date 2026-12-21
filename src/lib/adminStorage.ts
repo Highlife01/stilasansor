@@ -69,6 +69,11 @@ import {
   toPublicOrderTrackingItem,
 } from "./orderTracking";
 import { upgradeLegacyKeys } from "./legacyFieldMigration";
+import {
+  submitPublicLead,
+  type PublicLeadSubmissionInput,
+  type PublicLeadSubmissionResult,
+} from "./publicLeadSubmit";
 
 export {
   ROLE_DEFINITIONS,
@@ -84,7 +89,10 @@ export {
   generateTrackingPin,
   toProductionOrderItem,
   toPublicOrderTrackingItem,
+  submitPublicLead,
 };
+
+export type { PublicLeadSubmissionInput, PublicLeadSubmissionResult };
 
 export type {
   UserRole,
@@ -129,34 +137,6 @@ export interface AdminSyncState {
   lastSyncedAt: number | null;
   lastError: string | null;
   failedCount: number;
-}
-
-export interface PublicLeadSubmissionInput {
-  kind: "quote" | "contact";
-  customerName: string;
-  phone: string;
-  email?: string;
-  city?: string;
-  siteName?: string;
-  leadSource?: string;
-  productType?: string;
-  specification?: string;
-  dimensions?: string;
-  totalQty?: number;
-  notes?: string;
-  subject?: string;
-  message?: string;
-  website?: string;
-  formElapsedMs?: number;
-}
-
-export interface PublicLeadSubmissionResult {
-  ok: boolean;
-  id?: string;
-  messageId?: string;
-  trackingPin?: string;
-  date?: string;
-  error?: string;
 }
 
 const TENANT_ID = "stilasansor";
@@ -3528,114 +3508,6 @@ export const getAdminSyncState = () => liveStore.getSyncState();
 export const clearAdminSyncError = () => liveStore.clearSyncError();
 export const subscribeAdminSyncState = (cb: (state: AdminSyncState) => void) =>
   liveStore.subscribeSyncState(cb);
-
-/**
- * Submit a public website quote or contact inquiry through the hardened HTTPS Cloud Function
- * (`stilasansorSubmitPublicLead`) when configured, with isolated Firestore `stilasansor_public_leads`
- * and Spark-safe reference/PIN fallback when Cloud Functions are not yet deployed.
- */
-export async function submitPublicLead(
-  input: PublicLeadSubmissionInput
-): Promise<PublicLeadSubmissionResult> {
-  const configuredEndpoint =
-    (typeof import.meta !== "undefined" && import.meta.env?.VITE_PUBLIC_LEAD_ENDPOINT) || "";
-  const isTestEnv = Boolean(typeof import.meta !== "undefined" && import.meta.env?.VITEST);
-  const sameOriginEndpoint =
-    !isTestEnv && typeof window !== "undefined" && /^https?:$/i.test(window.location.protocol)
-      ? "/api/public-lead"
-      : "";
-  const leadEndpoint = configuredEndpoint || sameOriginEndpoint;
-
-  if (leadEndpoint) {
-    try {
-      const response = await fetch(leadEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ ...input, tenantId: TENANT_ID }),
-      });
-
-      const data = (await response.json().catch(() => null)) as PublicLeadSubmissionResult | null;
-      if (response.ok && data && data.ok) {
-        return data;
-      }
-      if (!response.ok && data?.error) {
-        return { ok: false, error: data.error };
-      }
-    } catch {
-      // Fall through to isolated Firestore public_leads or Spark-safe reference fallback
-    }
-  }
-
-  if (input.website && input.website.trim().length > 0) {
-    return { ok: false, error: "Güvenlik doğrulaması başarısız." };
-  }
-
-  const refId = generateOrderId();
-  const trackingPin = generateTrackingPin();
-  const date = formatTrNow();
-  const now = Date.now();
-
-  if (isFirebaseConfigured) {
-    try {
-      await setDoc(
-        doc(db, COLLECTIONS.PUBLIC_LEADS, refId),
-        stripUndefined({
-          id: refId,
-          tenantId: TENANT_ID,
-          kind: input.kind,
-          customerName: (input.customerName || "").trim().slice(0, 100),
-          phone: (input.phone || "").trim().slice(0, 24),
-          email: (input.email || "").trim().slice(0, 120) || undefined,
-          city: (input.city || "Adana").trim().slice(0, 80),
-          siteName: (input.siteName || "").trim().slice(0, 160) || undefined,
-          leadSource: (input.leadSource || "web-form").trim().slice(0, 80),
-          productType: (input.productType || "Asansör Keşif & Teklif").trim().slice(0, 140),
-          specification: (input.specification || "Standart").trim().slice(0, 100),
-          dimensions: (input.dimensions || "Adana / Çukurova").trim().slice(0, 160),
-          totalQty: Number(input.totalQty || 1),
-          notes: (input.notes || input.message || "").trim().slice(0, 1200) || undefined,
-          subject: (input.subject || "").trim().slice(0, 180) || undefined,
-          trackingPin,
-          status: "new",
-          date,
-          createdAt: now,
-        })
-      );
-      return {
-        ok: true,
-        id: refId,
-        messageId: input.kind === "contact" ? refId : undefined,
-        trackingPin,
-        date,
-      };
-    } catch {
-      if (!isTestEnv) {
-        return {
-          ok: false,
-          error:
-            "Talebiniz sunucuya kaydedilemedi. Lütfen internet bağlantınızı kontrol edin veya +90 (322) 224 16 16 / 0544 675 16 51 üzerinden bize ulaşın.",
-        };
-      }
-    }
-  }
-
-  if (!isTestEnv) {
-    return {
-      ok: false,
-      error: "Sunucu bağlantısı bulunamadı. Lütfen telefon veya WhatsApp hattımızdan bize ulaşın.",
-    };
-  }
-
-  return {
-    ok: true,
-    id: refId,
-    messageId: input.kind === "contact" ? refId : undefined,
-    trackingPin,
-    date,
-  };
-}
 
 /**
  * Resolve sanitized public order tracking status from Firestore (`stilasansor_order_tracking`)

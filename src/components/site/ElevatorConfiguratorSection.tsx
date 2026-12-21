@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Calculator, CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { submitPublicLead } from "@/lib/adminStorage";
+import { submitPublicLead } from "@/lib/publicLeadSubmit";
 import {
   checkSubmissionCooldown,
   isHoneypotTripped,

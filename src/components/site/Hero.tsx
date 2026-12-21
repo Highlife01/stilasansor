@@ -46,9 +46,27 @@ const heroSlides = [
 export const Hero = () => {
   const { t, isRTL } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState<Set<number>>(() => new Set([0]));
 
   useEffect(() => {
+    setLoadedSlides((prev) => {
+      const nextIdx = (currentSlide + 1) % heroSlides.length;
+      if (prev.has(currentSlide) && prev.has(nextIdx)) return prev;
+      const updated = new Set(prev);
+      updated.add(currentSlide);
+      updated.add(nextIdx);
+      return updated;
+    });
+  }, [currentSlide]);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const timer = setInterval(() => {
+      if (typeof document !== "undefined" && document.hidden) return;
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
     }, 5500);
     return () => clearInterval(timer);
@@ -68,25 +86,30 @@ export const Hero = () => {
     <section className="relative min-h-[560px] lg:min-h-[76vh] flex items-center overflow-x-hidden overflow-y-hidden pt-24 sm:pt-28 lg:pt-32 pb-12 lg:pb-16 bg-[#020817]">
       {/* Vivid Background Slide with Directional High-Contrast Scrim */}
       <div className="absolute inset-0 z-0">
-        {heroSlides.map((slide, index) => (
-          <div
-            key={slide.badge}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              index === currentSlide ? "opacity-100 scale-100" : "opacity-0 scale-105"
-            }`}
-          >
-            <img
-              src={slide.image}
-              alt={slide.badge}
-              width={1280}
-              height={720}
-              loading={index === 0 ? "eager" : "lazy"}
-              decoding={index === 0 ? "sync" : "async"}
-              {...({ fetchpriority: index === 0 ? "high" : "low" } as Record<string, string>)}
-              className="w-full h-full object-cover object-center brightness-[0.90] contrast-[1.12] saturate-[1.06]"
-            />
-          </div>
-        ))}
+        {heroSlides.map((slide, index) => {
+          const isActive = index === currentSlide;
+          const shouldMount = isActive || loadedSlides.has(index);
+          if (!shouldMount) return null;
+          return (
+            <div
+              key={slide.badge}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <img
+                src={slide.image}
+                alt={slide.badge}
+                width={1280}
+                height={714}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding={index === 0 ? "sync" : "async"}
+                {...({ fetchpriority: index === 0 ? "high" : "low" } as Record<string, string>)}
+                className="w-full h-full object-cover object-center brightness-[0.90] contrast-[1.12] saturate-[1.06]"
+              />
+            </div>
+          );
+        })}
         <div
           className="absolute inset-0 lg:hidden"
           style={{
@@ -156,7 +179,7 @@ export const Hero = () => {
                   src={activeSlide.image}
                   alt={activeSlide.badge}
                   width={1280}
-                  height={720}
+                  height={714}
                   loading="eager"
                   decoding="async"
                   className="w-full h-full object-cover object-center brightness-[1.03] contrast-[1.08] transition-all duration-700"

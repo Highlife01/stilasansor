@@ -196,6 +196,14 @@ function auditHtmlFiles() {
   }
   pass(`Prerender kontrolü: ${expectedRoutes.length} kamusal rota benzersiz title (<=65 kar.), desc (100-165), unique og:image:alt, H1=1, canonical, hreflang, OG 1200x630, geo-summary, 105+ rehber GEO Q&A ve GSC-uyumlu JSON-LD ile doğrulandı.`);
 
+  // Homepage bundle hygiene: ensure heavy Firebase SDK chunks are never eagerly modulepreloaded
+  const homeHtml = readUtf8(path.join(distDir, "index.html"));
+  if (/modulepreload[^>]+vendor-firebase-/i.test(homeHtml)) {
+    fail("dist/index.html içinde Firebase paketi (vendor-firebase-*) başlangıçta modulepreload ediliyor.");
+  } else {
+    pass("dist/index.html başlangıç yükü Firebase SDK'sından tamamen arındırıldı (lazy-only).");
+  }
+
   // /admin/index.html check
   const adminHtmlPath = path.join(distDir, "admin", "index.html");
   if (!fs.existsSync(adminHtmlPath)) {

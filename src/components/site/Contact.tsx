@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Send, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { submitPublicLead } from "@/lib/adminStorage";
+import { submitPublicLead } from "@/lib/publicLeadSubmit";
 import { trackConversion } from "@/lib/conversionTracker";
 import {
   checkSubmissionCooldown,
